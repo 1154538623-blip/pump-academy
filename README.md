@@ -4,13 +4,27 @@
 
 ## 打开方式
 
-- 直接双击 `index.html` 即可（Chrome / Edge / Safari 均可）。
-- 或运行本地服务（手机在同一局域网也能看）：
+- **线上地址（推荐，手机也能开）**：https://1154538623-blip.github.io/pump-academy/
+  - 仓库：https://github.com/1154538623-blip/pump-academy（公开）
+- 本地：直接双击 `index.html` 即可（Chrome / Edge / Safari 均可）。
+- 或运行本地服务（同一局域网手机也能看）：
 
   ```
   python serve.py          # http://127.0.0.1:8766
   ```
   或双击 `start-pump-site.bat`。
+
+## 更新线上站点
+
+改完内容（`content.js` / `schematics.js` / `template.html`）或收课刷新进度后：
+
+```
+cd pump-academy
+../mentor site          # 重新打包 index.html（内含最新 data.js）
+python deploy.py "更新说明"   # 提交并推送到 GitHub Pages（令牌从系统凭据管理器读取）
+```
+
+约 30 秒后 https://1154538623-blip.github.io/pump-academy/ 生效。
 
 ## 页面结构
 
