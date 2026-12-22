@@ -1,5 +1,5 @@
 window.PUMP_DATA = {
- "generated_at": "2026-12-22 12:37",
+ "generated_at": "2026-12-23 03:04",
  "meta": {
   "goal_title": "一个月认泵 + 懂市场：看到泵能认出类型、说出区别与需求（自贡工业泵 · 采购）",
   "curriculum": "custom",
@@ -9,7 +9,7 @@ window.PUMP_DATA = {
   "daily_minutes": 30.0,
   "reminder_time": "20:00",
   "start_date": "2026-12-20",
-  "day_no": 3
+  "day_no": 4
  },
  "stats": {
   "counts": {
@@ -20,16 +20,25 @@ window.PUMP_DATA = {
   },
   "total_concepts": 14,
   "total_minutes": 77,
-  "streak": 2,
-  "due": [],
+  "streak": 0,
+  "due": [
+   {
+    "id": "pump_families",
+    "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系",
+    "overdue_days": 0.15,
+    "r": 0.755
+   },
+   {
+    "id": "axial_id",
+    "title": "认出轴流泵：长什么样、干什么用",
+    "overdue_days": 0.14,
+    "r": 0.919
+   }
+  ],
   "acc_7d": 0.778,
   "hint_7d": 0.0,
   "brier_7d": 0.545,
   "minutes_7d": [
-   {
-    "date": "2026-12-16",
-    "minutes": 0.0
-   },
    {
     "date": "2026-12-17",
     "minutes": 0.0
@@ -53,15 +62,33 @@ window.PUMP_DATA = {
    {
     "date": "2026-12-22",
     "minutes": 0.0
+   },
+   {
+    "date": "2026-12-23",
+    "minutes": 0.0
    }
   ]
  },
  "today": {
-  "date": "2026-12-22",
-  "state": "planned",
+  "date": "2026-12-23",
+  "state": null,
   "actual_minutes": 0.0,
   "summary": "",
   "plan": [
+   {
+    "kind": "retrieval",
+    "concept_id": "pump_families",
+    "minutes": 2.0,
+    "reason": "FSRS 到期（逾期 0.2 天，当前检索概率 0.75）；先无提示回忆",
+    "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
+   },
+   {
+    "kind": "retrieval",
+    "concept_id": "axial_id",
+    "minutes": 2.0,
+    "reason": "FSRS 到期（逾期 0.1 天，当前检索概率 0.92）；先无提示回忆",
+    "title": "认出轴流泵：长什么样、干什么用"
+   },
    {
     "kind": "teach",
     "concept_id": "centrifugal_id",
@@ -75,23 +102,11 @@ window.PUMP_DATA = {
     "minutes": 5.0,
     "reason": "当堂检索练习：零提示，评分标准先定好再作答",
     "title": "认出离心泵：长什么样、干什么用"
-   },
-   {
-    "kind": "transfer",
-    "concept_id": "pump_families",
-    "minutes": 5.0,
-    "reason": "p_known 0.90 ≥ 0.85；需要在新情境里用一次才算掌握（迁移）",
-    "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
-   },
-   {
-    "kind": "practice",
-    "concept_id": "axial_id",
-    "minutes": 5.0,
-    "reason": "最弱的未掌握概念（p_known 0.97）；与其他概念交错练",
-    "title": "认出轴流泵：长什么样、干什么用"
    }
   ],
-  "notes": []
+  "notes": [
+   "还剩 9 分钟缓冲：没有更合适的概念了（不硬凑时长）。"
+  ]
  },
  "concepts": [
   {
@@ -103,7 +118,7 @@ window.PUMP_DATA = {
    "prereqs": [],
    "prereq_titles": [],
    "p": 0.971,
-   "r": 1.0,
+   "r": 0.974,
    "label": "mastered",
    "transfer": true,
    "attempts": 3,
@@ -125,14 +140,14 @@ window.PUMP_DATA = {
     "泵是干什么的：一句话 + 采购常听到的几个词"
    ],
    "p": 0.904,
-   "r": 1.0,
+   "r": 0.755,
    "label": "review",
    "transfer": false,
    "attempts": 7,
    "failures_streak": 0,
    "unlocked": true,
    "due": "2026-12-22",
-   "due_flag": false
+   "due_flag": true
   },
   {
    "id": "centrifugal_id",
@@ -169,14 +184,14 @@ window.PUMP_DATA = {
     "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
    ],
    "p": 0.968,
-   "r": 1.0,
+   "r": 0.919,
    "label": "review",
    "transfer": false,
    "attempts": 3,
    "failures_streak": 0,
    "unlocked": true,
    "due": "2026-12-22",
-   "due_flag": false
+   "due_flag": true
   },
   {
    "id": "slurry_id",

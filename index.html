@@ -316,6 +316,33 @@
     .photo-main{height:240px}
     .hero .hs{gap:12px}
   }
+  /* ---------- 继续学习入口 ---------- */
+  .btn.go{background:linear-gradient(135deg,#2f6fed,#0d9488);color:#fff;box-shadow:0 6px 16px rgba(47,111,237,.28)}
+  .btn.go:hover{filter:brightness(1.06);text-decoration:none}
+  .btn.big{padding:11px 22px;font-size:15.5px;border-radius:13px}
+  .tb-go{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;background:linear-gradient(135deg,#2f6fed,#0d9488);color:#fff;white-space:nowrap;cursor:pointer}
+  .tb-go:hover{filter:brightness(1.06)}
+  .today-hero{background:linear-gradient(135deg,#12294a 0%,#17406e 55%,#0d5c5a 100%);color:#fff;border-radius:18px;padding:20px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .today-hero .th-l{flex:1;min-width:240px}
+  .today-hero .kicker{color:#9fc0ff}
+  .today-hero h2{margin:5px 0 6px;font-size:22px;line-height:1.3}
+  .today-hero p{margin:0;font-size:13px;color:#cbd9f0}
+  .today-hero .th-r{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .today-hero .hint{font-size:11.5px;color:#cbd9f0;max-width:340px;line-height:1.55}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{position:relative;padding:0 0 16px 46px;border-left:2px solid var(--line);margin-left:16px}
+  .steps li:last-child{border-left-color:transparent;padding-bottom:2px}
+  .step-no{position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;background:var(--card);border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .step-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+  .step-card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .step-card b.t{font-size:14.5px}
+  .step-card .why{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .step-links{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:13px;font-size:13.5px;z-index:300;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.22s;max-width:90vw;text-align:center;line-height:1.55}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  html[data-theme="dark"] .toast{background:#e8eef8;color:#0c1320}
+  .copyline{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border-radius:9px;padding:4px 11px;font-size:13px;font-weight:700;color:var(--ink)}
+  @media(max-width:920px){ .tb-go{padding:6px 10px;font-size:12px} .today-hero{padding:16px} .today-hero h2{font-size:19px} }
 </style>
 </head>
 <body>
@@ -332,6 +359,7 @@
     <header class="topbar">
       <div class="tb-l"><h2 id="tbTitle">总览</h2><span id="tbSub"></span></div>
       <div class="tb-r">
+        <button class="tb-go" data-go="today" title="打开今日课堂">▶ 继续学习</button>
         <span class="pill" id="pillDay">第 0 / 30 天</span>
         <span class="pill" id="pillUpd">数据更新 —</span>
         <button class="icon-btn" id="themeBtn" title="切换深浅色">🌙</button>
@@ -341,9 +369,10 @@
   </div>
 </div>
 <div class="modal" id="modal"><div class="modal-bg" data-close="1"></div><div class="modal-card" id="modalCard"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>window.PUMP_DATA = {
- "generated_at": "2026-12-22 12:37",
+ "generated_at": "2026-12-23 03:04",
  "meta": {
   "goal_title": "一个月认泵 + 懂市场：看到泵能认出类型、说出区别与需求（自贡工业泵 · 采购）",
   "curriculum": "custom",
@@ -353,7 +382,7 @@
   "daily_minutes": 30.0,
   "reminder_time": "20:00",
   "start_date": "2026-12-20",
-  "day_no": 3
+  "day_no": 4
  },
  "stats": {
   "counts": {
@@ -364,16 +393,25 @@
   },
   "total_concepts": 14,
   "total_minutes": 77,
-  "streak": 2,
-  "due": [],
+  "streak": 0,
+  "due": [
+   {
+    "id": "pump_families",
+    "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系",
+    "overdue_days": 0.15,
+    "r": 0.755
+   },
+   {
+    "id": "axial_id",
+    "title": "认出轴流泵：长什么样、干什么用",
+    "overdue_days": 0.14,
+    "r": 0.919
+   }
+  ],
   "acc_7d": 0.778,
   "hint_7d": 0.0,
   "brier_7d": 0.545,
   "minutes_7d": [
-   {
-    "date": "2026-12-16",
-    "minutes": 0.0
-   },
    {
     "date": "2026-12-17",
     "minutes": 0.0
@@ -397,15 +435,33 @@
    {
     "date": "2026-12-22",
     "minutes": 0.0
+   },
+   {
+    "date": "2026-12-23",
+    "minutes": 0.0
    }
   ]
  },
  "today": {
-  "date": "2026-12-22",
-  "state": "planned",
+  "date": "2026-12-23",
+  "state": null,
   "actual_minutes": 0.0,
   "summary": "",
   "plan": [
+   {
+    "kind": "retrieval",
+    "concept_id": "pump_families",
+    "minutes": 2.0,
+    "reason": "FSRS 到期（逾期 0.2 天，当前检索概率 0.75）；先无提示回忆",
+    "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
+   },
+   {
+    "kind": "retrieval",
+    "concept_id": "axial_id",
+    "minutes": 2.0,
+    "reason": "FSRS 到期（逾期 0.1 天，当前检索概率 0.92）；先无提示回忆",
+    "title": "认出轴流泵：长什么样、干什么用"
+   },
    {
     "kind": "teach",
     "concept_id": "centrifugal_id",
@@ -419,23 +475,11 @@
     "minutes": 5.0,
     "reason": "当堂检索练习：零提示，评分标准先定好再作答",
     "title": "认出离心泵：长什么样、干什么用"
-   },
-   {
-    "kind": "transfer",
-    "concept_id": "pump_families",
-    "minutes": 5.0,
-    "reason": "p_known 0.90 ≥ 0.85；需要在新情境里用一次才算掌握（迁移）",
-    "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
-   },
-   {
-    "kind": "practice",
-    "concept_id": "axial_id",
-    "minutes": 5.0,
-    "reason": "最弱的未掌握概念（p_known 0.97）；与其他概念交错练",
-    "title": "认出轴流泵：长什么样、干什么用"
    }
   ],
-  "notes": []
+  "notes": [
+   "还剩 9 分钟缓冲：没有更合适的概念了（不硬凑时长）。"
+  ]
  },
  "concepts": [
   {
@@ -447,7 +491,7 @@
    "prereqs": [],
    "prereq_titles": [],
    "p": 0.971,
-   "r": 1.0,
+   "r": 0.974,
    "label": "mastered",
    "transfer": true,
    "attempts": 3,
@@ -469,14 +513,14 @@
     "泵是干什么的：一句话 + 采购常听到的几个词"
    ],
    "p": 0.904,
-   "r": 1.0,
+   "r": 0.755,
    "label": "review",
    "transfer": false,
    "attempts": 7,
    "failures_streak": 0,
    "unlocked": true,
    "due": "2026-12-22",
-   "due_flag": false
+   "due_flag": true
   },
   {
    "id": "centrifugal_id",
@@ -513,14 +557,14 @@
     "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
    ],
    "p": 0.968,
-   "r": 1.0,
+   "r": 0.919,
    "label": "review",
    "transfer": false,
    "attempts": 3,
    "failures_streak": 0,
    "unlocked": true,
    "due": "2026-12-22",
-   "due_flag": false
+   "due_flag": true
   },
   {
    "id": "slurry_id",
@@ -1682,6 +1726,7 @@ window.PUMP_SVG = (function () {
   /* ---------------- nav ---------------- */
   var NAV = [
     ["home","总览","M3 11.5 12 4l9 7.5M5.5 10v9h13v-9","M9.5 19v-5h5v5"],
+    ["today","今日课堂","M8 5.5v13l10.5-6.5z",""],
     ["path","学习地图","M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z M9 4.5v13 M15 6.5v13",""],
     ["atlas","泵型图鉴","M4 5.5c3-1 6-1 8 .5 2-1.5 5-1.5 8-.5v13c-3-1-6-1-8 .5-2-1.5-5-1.5-8-.5z M12 6v13",""],
     ["scenes","实际工况","M3 20h18 M5 20V9l4 2V9l4 2V9l3 1.5V20 M9 16h2 M14 16h2",""],
@@ -1705,7 +1750,7 @@ window.PUMP_SVG = (function () {
 
   /* ---------------- views ---------------- */
   var VIEWS = {};
-  var TITLES = { home:["总览","化工泵识泵 · 30 天第一阶段"], path:["学习地图","14 个概念 · 4 层 · 前置依赖"], atlas:["泵型图鉴","离心 · 轴流 · 混流 · 渣浆：看流向、看壳、看叶轮"], scenes:["实际工况","把泵放回工艺流程里看"], compare:["对比 · 速查","三大泵型对比 + 采购/市场速查"], quiz:["认泵测验","看图认泵 + 快问快答"], progress:["我的进度","数据来自 learning.db"] };
+  var TITLES = { home:["总览","化工泵识泵 · 30 天第一阶段"], today:["今日课堂",""], path:["学习地图","14 个概念 · 4 层 · 前置依赖"], atlas:["泵型图鉴","离心 · 轴流 · 混流 · 渣浆：看流向、看壳、看叶轮"], scenes:["实际工况","把泵放回工艺流程里看"], compare:["对比 · 速查","三大泵型对比 + 采购/市场速查"], quiz:["认泵测验","看图认泵 + 快问快答"], progress:["我的进度","数据来自 learning.db"] };
 
   /* ----- HOME ----- */
   VIEWS.home = function(){
@@ -1745,11 +1790,11 @@ window.PUMP_SVG = (function () {
       '<div class="kicker">自贡工业泵 · 采购学习 · 第一阶段</div>' +
       '<h1>化工泵识泵 <em>30 天</em></h1>' +
       '<p class="sub">看懂 轴流泵 / 离心泵 / 渣浆泵 的区别 —— 看到实物能认出来，放回工况能说清为什么。</p>' +
-      '<div class="cta"><button class="btn primary" data-go="atlas">进入泵型图鉴</button><button class="btn ghost" data-go="quiz">测一测：看图认泵</button><button class="btn ghost" data-go="path">学习地图</button></div>' +
+      '<div class="cta"><button class="btn go big" data-go="today">▶ 继续学习</button><button class="btn ghost" data-go="atlas">进入泵型图鉴</button><button class="btn ghost" data-go="quiz">测一测：看图认泵</button></div>' +
       '<div class="hs"><div><b>' + dayNo + ' / ' + total + '</b>学习进度（天）</div><div><b>' + (c.mastered || 0) + ' / ' + (s.total_concepts || 0) + '</b>已掌握概念</div><div><b>' + Math.round(s.total_minutes || 0) + '′</b>累计学习</div><div><b>' + (s.streak || 0) + ' 天</b>连续学习</div></div>' +
       '</div></section>' +
       '<div class="grid g2 mt">' +
-        '<div class="card"><h3>📅 今日学习 <span class="small" style="font-weight:400">· ' + esc(D && D.today ? D.today.date : "") + '</span></h3>' + planHtml + '<div class="small mt">对导师说「开始学习 / 继续学习 / 今天学什么」即可开课。</div></div>' +
+        '<div class="card"><h3>📅 今日学习 <span class="small" style="font-weight:400">· ' + esc(D && D.today ? D.today.date : "") + '</span></h3>' + planHtml + '<div class="row mt"><button class="btn go small" data-copy="继续学习">▶ 继续学习</button><button class="btn small line" data-go="today">打开今日课堂 →</button></div><div class="small mt">点「继续学习」会复制口令；回到 Hermes 对话框粘贴发送，导师就按计划开课。</div></div>' +
         '<div class="card"><h3>📊 学习进度</h3><div class="row mb"><span class="badge b-g">已掌握 ' + (c.mastered || 0) + '</span><span class="badge b-a">复习中 ' + (c.review || 0) + '</span><span class="badge b-b">学习中 ' + (c.learning || 0) + '</span><span class="badge b-n">未开始 ' + (c.new || 0) + '</span></div>' + '<div class="layerbars">' + layerBars + '</div><div class="small mt">按层看：深色条 = 已开始/掌握的比例（左侧数字为已掌握 / 本层概念数）。</div></div>' +
       '</div>' +
       '<h2 class="sec">30 秒认泵口诀</h2><p class="sec-sub">先记出口方向，再看壳和叶轮 —— 点卡片去图鉴看实物。</p><div class="mnem">' + mn + '</div>' +
@@ -1764,6 +1809,85 @@ window.PUMP_SVG = (function () {
       return '<li><span class="kind k-' + esc(a.kind) + '">' + esc(KIND[a.kind] || a.kind) + '</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(a.title || (conceptById(a.concept_id) || {}).title || a.concept_id) + '</b><div class="why">' + esc(a.reason) + '</div></div><span class="mins">' + Math.round(a.minutes) + ' 分钟</span></li>';
     }).join("") + '</ul>';
   }
+
+  /* ----- TODAY（今日课堂 · 继续学习入口） ----- */
+  var CONCEPT_LINK = {
+    pump_what: { go:"atlas", label:"泵型图鉴" },
+    pump_families: { go:"compare", label:"对比·速查：流向总表" },
+    centrifugal_id: { go:"atlas", focus:"type-centrifugal", label:"图鉴：离心泵" },
+    axial_id: { go:"atlas", focus:"type-axial", label:"图鉴：轴流泵" },
+    slurry_id: { go:"atlas", focus:"type-slurry", label:"图鉴：渣浆泵" },
+    mixed_id: { go:"atlas", focus:"type-mixed", label:"图鉴：混流泵" },
+    company_map: { go:"home", label:"首页：公司一瞥" },
+    fields_id: { go:"quiz", label:"认泵测验" },
+    market_demand: { go:"compare", label:"对比·速查：需求从哪来" },
+    market_landscape: { go:"compare", label:"对比·速查：行业格局" },
+    market_price: { go:"compare", label:"对比·速查：价格与成本" },
+    market_trends: { go:"compare", label:"对比·速查：需求趋势" },
+    market_research: { go:"compare", label:"对比·速查：信息源" },
+    recognition_drill: { go:"quiz", label:"认泵测验" }
+  };
+  function copyText(text){
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand("copy"); } catch(e){}
+        document.body.removeChild(ta); return ok;
+      } catch(e){ return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+  var toastTimer = null;
+  function toast(html){
+    var el = $("#toast"); if (!el) return;
+    el.innerHTML = html; el.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 3600);
+  }
+  function startLearning(){
+    try {
+      if (window.hermes && typeof window.hermes.send === "function"){
+        window.hermes.send("继续学习");
+        toast('已把 <b>「继续学习」</b> 发给导师，课程马上开始');
+        return;
+      }
+    } catch(e){}
+    copyText("继续学习").then(function(ok){
+      if (ok) toast('已复制口令 <b>「继续学习」</b><br>回到 Hermes 对话框粘贴发送，导师就开始今天的课');
+      else toast('请对 Hermes 对话框里的导师说：<b>「继续学习」</b>');
+    });
+  }
+  VIEWS.today = function(){
+    var m = (D && D.meta) || {};
+    var plan = todayPlan();
+    var t = (D && D.today) || {};
+    var closed = t.state === "day_closed";
+    var mins = 0; plan.forEach(function(a){ mins += a.minutes || 0; });
+    var topic = plan.length ? String(plan[0].title || "").replace(/：.*$/, "") : "";
+    var steps = plan.map(function(a, i){
+      var link = CONCEPT_LINK[a.concept_id];
+      return '<li><span class="step-no">' + (i + 1) + '</span><div class="step-card"><div class="top"><span class="kind k-' + esc(a.kind) + '">' + esc(KIND[a.kind] || a.kind) + '</span><b class="t">' + esc(a.title || (conceptById(a.concept_id) || {}).title || a.concept_id) + '</b><span class="mins small" style="margin-left:auto">' + Math.round(a.minutes || 0) + ' 分钟</span></div><div class="why">' + esc(a.reason) + '</div>' + (link ? '<div class="step-links"><button class="btn small line" data-go="' + link.go + '"' + (link.focus ? ' data-focus="' + link.focus + '"' : '') + '>先看图：' + esc(link.label) + ' →</button></div>' : '') + '</div></li>';
+    }).join("");
+    var head;
+    if (closed){
+      head = '<div class="kicker">' + esc(t.date || "") + ' · 今日已收课</div><h2>✅ 今天的课已收尾（' + Math.round(t.actual_minutes || 0) + ' 分钟）</h2><p>' + esc(t.summary || "明天继续。可以先去图鉴或测验里自由复习。") + '</p>';
+    } else {
+      head = '<div class="kicker">第 ' + (m.day_no || 1) + ' 天 / ' + (m.cycle_days || 30) + ' · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟</div><h2>今日课堂' + (topic ? ' · ' + esc(topic) : '') + '</h2><p>' + (plan.length ? '共 ' + plan.length + ' 步 · 约 ' + Math.round(mins) + ' 分钟，按你的节奏来' : '今天还没有排课。对导师说「今天学什么」就会生成计划。') + '</p>';
+    }
+    return '' +
+      '<div class="today-hero"><div class="th-l">' + head + '</div>' +
+      (closed ? '<div class="th-r"><button class="btn ghost" data-go="quiz">去认泵测验 →</button></div>' : '<div class="th-r"><button class="btn go big" data-copy="继续学习">▶ 开始 · 继续学习</button><div class="hint">点按钮 = 复制口令「继续学习」。回到 Hermes 对话框粘贴发送，导师会按下面的步骤带你学、逐题批改并记入学习数据库。</div></div>') +
+      '</div>' +
+      (plan.length ? '<div class="card mt"><h3>' + (closed ? '📋 今日课程回顾' : '📋 今日计划') + ' <span class="small" style="font-weight:400">· 约 ' + Math.round(mins) + ' 分钟</span></h3><ul class="steps mt">' + steps + '</ul></div>' : '') +
+      '<div class="grid g2 mt"><div class="card"><h3>怎么开课（3 步）</h3><ul class="id-list"><li>① 点上面的 <b>▶ 继续学习</b>（或复制口令 <span class="copyline">继续学习</span>）</li><li>② 回到 Hermes 对话，粘贴发送 → 导师按今日计划开讲、批改、记分</li><li>③ 学完说「收课」，回来刷新本页，进度自动更新</li></ul><div class="small mt">网站负责「看」和「查」；带学、批改、记分在 Hermes 对话里完成。</div><div class="row mt"><button class="btn go small" data-copy="继续学习">📋 复制口令「继续学习」</button></div></div>' +
+      '<div class="card"><h3>不想等导师？先自己过一遍</h3><p class="small">今日课程对应的看图材料都在图鉴里（实物照片 + 剖视示意 + 30 秒识别要点）；想先热身就做 20 题认泵测验。</p><div class="row mt"><button class="btn small line" data-go="atlas">泵型图鉴 →</button><button class="btn small line" data-go="scenes">实际工况 →</button><button class="btn small line" data-go="quiz">认泵测验 →</button></div></div></div>' +
+      '<footer class="foot">今日计划来自 learning.db（' + esc(D ? D.generated_at : "") + '）· 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟 · 提醒 ' + esc(m.reminder_time || "20:00") + '</footer>';
+  };
 
   /* ----- PATH ----- */
   VIEWS.path = function(){
@@ -2027,15 +2151,19 @@ window.PUMP_SVG = (function () {
   };
 
   /* ---------------- router & events ---------------- */
-  var ROUTES = ["home","path","atlas","scenes","compare","quiz","progress"];
+  var ROUTES = ["home","today","path","atlas","scenes","compare","quiz","progress"];
   var pendingFocus = null;
   function currentRoute(){ var h = (location.hash || "#/home").replace(/^#\/?/, ""); return ROUTES.indexOf(h) >= 0 ? h : "home"; }
   function render(){
     var r = currentRoute();
     renderNav(r);
     var t = TITLES[r] || ["", ""];
-    $("#tbTitle").textContent = t[0]; $("#tbSub").textContent = t[1];
     var m = (D && D.meta) || {};
+    $("#tbTitle").textContent = t[0]; $("#tbSub").textContent = t[1];
+    if (r === "today"){
+      var pl = todayPlan(), ms = 0; pl.forEach(function(a){ ms += a.minutes || 0; });
+      $("#tbSub").textContent = "第 " + (m.day_no || 1) + " 天" + (pl.length ? " · " + pl.length + " 步 · 约 " + Math.round(ms) + " 分钟 · 点「继续学习」复制口令给导师" : " · 今日未排课");
+    }
     $("#pillDay").textContent = "第 " + (m.day_no || 1) + " / " + (m.cycle_days || 30) + " 天";
     $("#pillUpd").textContent = "数据更新 " + (D ? D.generated_at : "—");
     $("#sideFoot").innerHTML = D ? '<b>' + esc(m.curriculum_title || "化工泵识泵") + '</b><br>第 ' + (m.day_no || 1) + ' / ' + (m.cycle_days || 30) + ' 天 · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟<br>提醒 ' + esc(m.reminder_time || "20:00") + ' · 数据 learning.db' : '等待学习数据';
@@ -2052,10 +2180,11 @@ window.PUMP_SVG = (function () {
     if (currentRoute() === route){ render(); } else { location.hash = "#/" + route; }
   }
   document.addEventListener("click", function(ev){
-    var t = ev.target.closest ? ev.target.closest("[data-go],[data-filter],[data-g],[data-cpt],[data-quiz],[data-quiz-start],[data-quiz-home],[data-opt],[data-quiz-next],[data-close],[data-close-modal]") : null;
+    var t = ev.target.closest ? ev.target.closest("[data-go],[data-filter],[data-g],[data-cpt],[data-quiz],[data-quiz-start],[data-quiz-home],[data-opt],[data-quiz-next],[data-close],[data-close-modal],[data-copy]") : null;
     if (!t) return;
     if (t.hasAttribute("data-close-modal")){ $("#modal").classList.remove("on"); }
     if (t.hasAttribute("data-close")){ $("#modal").classList.remove("on"); if (t.getAttribute("data-close") === "1" && !t.hasAttribute("data-go")) return; }
+    if (t.hasAttribute("data-copy")){ startLearning(); return; }
     if (t.hasAttribute("data-go")){ go(t.getAttribute("data-go"), t.getAttribute("data-focus")); return; }
     if (t.hasAttribute("data-filter")){ atlasFilter = t.getAttribute("data-filter"); render(); return; }
     if (t.hasAttribute("data-g")){
