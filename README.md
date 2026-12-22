@@ -1,0 +1,48 @@
+# 泵识学院 · 化工泵识泵 30 天
+
+自贡工业泵 · 采购视角的第一阶段学习站点（纯静态，无需联网、无需构建）。
+
+## 打开方式
+
+- 直接双击 `index.html` 即可（Chrome / Edge / Safari 均可）。
+- 或运行本地服务（手机在同一局域网也能看）：
+
+  ```
+  python serve.py          # http://127.0.0.1:8766
+  ```
+  或双击 `start-pump-site.bat`。
+
+## 页面结构
+
+| 路由 | 内容 |
+|---|---|
+| `#/home` 总览 | 今日计划（来自 learning.db）、学习进度、30 秒口诀、公司一瞥（官网图） |
+| `#/path` 学习地图 | 14 个概念 · 4 层 · 前置门控 · 点卡片看目标 / 证据 / 误解 |
+| `#/atlas` 泵型图鉴 | 离心 / 轴流 / 混流 / 渣浆：官网实物照片 + 原创剖视 SVG + 30 秒识别要点 + 子型号 + 自贡型号 |
+| `#/scenes` 实际工况 | 5 个工况：官网案例现场照片 + 原创流程图 + 工况特点 / 谁在干活 / 为什么选它 / 采购问清 |
+| `#/compare` 对比·速查 | 四大泵型对比大表、两套命名（结构 vs 用途）、材质小抄、采购询价 8 问、市场速查（L3 提前看） |
+| `#/quiz` 认泵测验 | 看图认泵 20 题（16 张官网实物 + 4 张剖视示意图）+ 快问快答 10 题，即时判分 + 解析 + 错题回看；最佳成绩存 localStorage |
+| `#/progress` 我的进度 | 已掌握 / 累计分钟 / 连续天数、7 天投入柱状图、到期复习、误解本、概念三分解、最近证据 |
+
+## 数据怎么更新
+
+- **学习进度**（今日计划、概念状态、证据、误解）来自 `../data/learning.db`，由 `mentor` 生成到 `data.js`：
+  - 每次 `mentor close-day` / `mentor dashboard` 会自动刷新 `data.js`；
+  - 也可以手动运行 `mentor site`。
+- **`index.html` 是打包产物**：`template.html`（外壳）+ `data.js` + `content.js` + `schematics.js` 内联拼成的单文件；`mentor site` 会自动重新打包（`close-day` / `dashboard` 也会触发）。单文件在桌面预览窗格和双击打开时都能完整运行（预览窗格不加载外部本地脚本，所以必须内联）。
+- 改教学内容：编辑 `content.js`（文案 / 题库）或 `schematics.js`（SVG 示意）或 `template.html`（样式 / 逻辑），然后运行 `mentor site` 重新打包 `index.html`。
+- `assets/img/` 来自自贡工业泵官网（产品中心 / 客户案例），仅作个人学习使用。
+
+## 文件
+
+```
+pump-academy/
+  index.html        打包后的单文件应用（直接打开这个）
+  template.html     页面外壳（样式 + 逻辑；改样式/功能改这里）
+  content.js        静态教学内容（泵型、工况、对比、测验题库）
+  schematics.js     原创 SVG：4 个泵型剖视 + 5 个工况流程
+  data.js           学习数据（由 mentor site 生成，勿手改）
+  assets/img/       products/ 官网产品图 · scenes/ 官网案例与厂区图
+  serve.py          本地静态服务器（8766）
+  start-pump-site.bat
+```

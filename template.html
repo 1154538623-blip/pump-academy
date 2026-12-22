@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泵识学院 · 化工泵识泵 30 天（自贡工业泵 · 采购学习）</title>
+<style>
+  :root{
+    --bg:#f2f5f9; --bg2:#e8eef6; --card:#ffffff; --ink:#152131; --muted:#5e6c7e; --line:#e1e8f0;
+    --accent:#1e63d6; --accent2:#0d9488; --amber:#c2710a; --violet:#5b46c9; --red:#b93a2b; --green:#0d8a5a;
+    --soft:#eef4ff; --soft2:#e9f7f4; --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.05);
+    --sv-shell:#dbe4ef; --sv-shell2:#c4d1e0; --sv-steel:#94a3b8; --sv-dark:#334155; --sv-liquid:#38bdf8;
+    --sv-amber:#d97706; --sv-teal:#0d9488; --sv-accent:#2563eb; --sv-label:#1e293b; --sv-line:#94a3b8;
+  }
+  html[data-theme="dark"]{
+    --bg:#0c1320; --bg2:#111b2c; --card:#131e2f; --ink:#e8eef8; --muted:#93a3b8; --line:#243247;
+    --accent:#5b9bff; --accent2:#2dd4bf; --amber:#f0a54a; --violet:#a78bfa; --red:#f87171; --green:#34d399;
+    --soft:#17243a; --soft2:#0f2a2a; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    --sv-shell:#2b3c54; --sv-shell2:#3a4f6b; --sv-steel:#64748b; --sv-dark:#cbd5e1; --sv-liquid:#38bdf8;
+    --sv-amber:#f59e0b; --sv-teal:#2dd4bf; --sv-accent:#60a5fa; --sv-label:#e2e8f0; --sv-line:#64748b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.68;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  button{font:inherit;cursor:pointer}
+  .app{display:flex;min-height:100vh}
+
+  /* ---------- sidebar ---------- */
+  .side{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 13px;z-index:50;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0f2a4a,#1e63d6);display:grid;place-items:center;flex:none}
+  .logo svg{width:24px;height:24px}
+  .brand b{display:block;font-size:16px;line-height:1.2;letter-spacing:.01em}
+  .brand span{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+  .nav{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+  .nav button{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--muted);padding:9px 11px;border-radius:10px;font-size:14.5px;text-align:left;transition:.15s}
+  .nav button svg{width:18px;height:18px;flex:none;opacity:.85}
+  .nav button:hover{background:var(--soft);color:var(--ink)}
+  .nav button.on{background:var(--soft);color:var(--accent);font-weight:700}
+  .side-foot{margin-top:auto;padding:12px 8px 2px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line)}
+  .side-foot b{color:var(--ink)}
+
+  /* ---------- main ---------- */
+  .main{flex:1;margin-left:236px;min-width:0}
+  .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 30px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .tb-l h2{margin:0;font-size:17px;line-height:1.35}
+  .tb-l span{font-size:12px;color:var(--muted)}
+  .tb-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:12px}
+  .icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px}
+  .wrap{padding:22px 30px 70px;max-width:1240px;margin:0 auto}
+
+  /* ---------- common ---------- */
+  .hero{position:relative;border-radius:22px;overflow:hidden;min-height:290px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--shadow)}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.05)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,17,32,.30) 0%,rgba(6,17,32,.62) 55%,rgba(6,17,32,.88) 100%)}
+  .hero-in{position:relative;z-index:2;padding:28px 30px 26px;width:100%}
+  .kicker{font-size:12px;letter-spacing:.14em;color:#9fc0ff;font-weight:700}
+  .hero h1{margin:8px 0 6px;font-size:34px;line-height:1.25;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:#7dd3fc}
+  .hero p.sub{margin:0 0 16px;color:#d3e0f5;max-width:760px;font-size:15px}
+  .cta{display:flex;gap:9px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;border-radius:11px;padding:8px 15px;font-size:13.5px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:.15s}
+  .btn.primary{background:#2f6fed;color:#fff} .btn.primary:hover{background:#265ed0;text-decoration:none}
+  .btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(4px)}
+  .btn.ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+  .btn.small{padding:5px 11px;font-size:12.5px;border-radius:9px}
+  .btn.line{background:var(--card);border-color:var(--line);color:var(--ink)}
+  .hero .hs{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+  .hero .hs div{font-size:12px;color:#cbd9f0}
+  .hero .hs b{display:block;font-size:20px;color:#fff;line-height:1.25}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card h4{margin:14px 0 6px;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:.02em}
+  h2.sec{font-size:21px;margin:34px 0 4px;letter-spacing:-.01em}
+  p.sec-sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .small{font-size:12.5px;color:var(--muted)}
+  .muted{color:var(--muted)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .sp{justify-content:space-between}
+  .mt{margin-top:14px}.mt2{margin-top:22px}.mb{margin-bottom:12px}
+
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 15px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:23px;line-height:1.25;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;line-height:1.7;white-space:nowrap}
+  .b-g{background:#e8f7f0;color:#0d8a5a}.b-a{background:#fdf3e3;color:#a86200}.b-b{background:#eaf1ff;color:#1d4ed8}.b-n{background:#eef2f7;color:#64748b}
+  .b-v{background:#efedfb;color:#5b46c9}.b-r{background:#fdecea;color:#b93a2b}.b-t{background:#e6f7f5;color:#0d7a70}
+  html[data-theme="dark"] .b-g{background:#0f2e24;color:#4ade80} html[data-theme="dark"] .b-a{background:#35270f;color:#fbbf24}
+  html[data-theme="dark"] .b-b{background:#152447;color:#7fb0ff} html[data-theme="dark"] .b-n{background:#1c2a3d;color:#94a3b8}
+  html[data-theme="dark"] .b-v{background:#221d47;color:#b3a1ff} html[data-theme="dark"] .b-r{background:#3a1714;color:#fca5a5}
+  html[data-theme="dark"] .b-t{background:#0d2c2a;color:#5eead4}
+
+  .bar{display:inline-block;width:74px;height:7px;background:var(--bg2);border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:6px}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .pv{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  /* home */
+  .today-list{list-style:none;margin:0;padding:0}
+  .today-list li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+  .today-list li:last-child{border-bottom:none}
+  .kind{display:inline-block;border-radius:7px;padding:1px 8px;font-size:11.5px;font-weight:700;background:var(--bg2);color:var(--muted);flex:none;margin-top:1px}
+  .k-teach{background:#eaf1ff;color:#1d4ed8}.k-practice{background:#e8f7f0;color:#0d8a5a}.k-retrieval{background:#fdf3e3;color:#a86200}.k-transfer{background:#efedfb;color:#5b46c9}.k-reteach{background:#fdecea;color:#b93a2b}
+  html[data-theme="dark"] .k-teach{background:#152447;color:#7fb0ff} html[data-theme="dark"] .k-practice{background:#0f2e24;color:#4ade80}
+  html[data-theme="dark"] .k-retrieval{background:#35270f;color:#fbbf24} html[data-theme="dark"] .k-transfer{background:#221d47;color:#b3a1ff}
+  html[data-theme="dark"] .k-reteach{background:#3a1714;color:#fca5a5}
+  .today-list .why{font-size:12px;color:var(--muted);margin-top:2px}
+  .today-list .mins{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+  .mnem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .mnem .m{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+  .mnem .m:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .mnem .m .big{font-size:17px;font-weight:800;margin:4px 0 2px}
+  .mnem .m .flow{font-size:12.5px;color:var(--muted)}
+  .mnem .m .hint{font-size:12px;margin-top:6px;color:var(--accent)}
+  .layerbars{display:flex;flex-direction:column;gap:9px}
+  .lb{display:grid;grid-template-columns:118px 1fr 46px;gap:10px;align-items:center;font-size:12.5px}
+  .lb .track{height:9px;border-radius:99px;background:var(--bg2);overflow:hidden}
+  .lb .track i{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#0d9488);border-radius:99px}
+  .facts{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:10px 0 14px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+  .fact b{display:block;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+  .fact span{font-size:11.5px;color:var(--muted)}
+  .lines{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .line{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;border-top:3px solid var(--accent)}
+  .line.teal{border-top-color:#0d9488}.line.blue{border-top-color:#1e63d6}.line.amber{border-top-color:#d97706}.line.violet{border-top-color:#5b46c9}.line.slate{border-top-color:#64748b}
+  .line b{display:block;font-size:14.5px}.line .sc{font-size:11.5px;color:var(--muted);margin:2px 0 6px}.line .md{font-size:12px;line-height:1.55}
+  .gallery-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gallery-strip figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .gallery-strip img{width:100%;height:150px;object-fit:cover;display:block}
+  .gallery-strip figcaption{padding:7px 10px;font-size:12px;color:var(--muted)}
+
+  /* path */
+  .layer{margin:26px 0}
+  .layer-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .layer-no{width:28px;height:28px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+  .layer-head h3{margin:0;font-size:17px}
+  .layer-head span{font-size:12px;color:var(--muted)}
+  .cpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cpt{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px;cursor:pointer;transition:.15s;box-shadow:var(--shadow);position:relative}
+  .cpt:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .cpt.new{opacity:.86}
+  .cpt-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .cpt-idx{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cpt h4{margin:0 0 4px;font-size:15px;line-height:1.45}
+  .cpt p.obj{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .cpt .meta{font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .cpt .lock{font-size:11.5px;color:var(--amber);font-weight:600}
+
+  /* atlas */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+  .filters button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .type-block{margin:26px 0 40px;scroll-margin-top:80px}
+  .type-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .type-head h3{margin:0;font-size:23px;letter-spacing:-.01em}
+  .type-flow{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--soft);color:var(--accent)}
+  .type-mem{font-size:12.5px;color:var(--muted)}
+  .type-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:14px}
+  .photo-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .photo-main{background:#fff;display:grid;place-items:center;height:330px;position:relative}
+  .photo-main img{max-width:96%;max-height:96%;object-fit:contain;display:block}
+  .photo-cap{padding:9px 13px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+  .thumbs{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap;border-top:1px dashed var(--line)}
+  .thumbs button{width:74px;height:56px;border-radius:9px;border:1px solid var(--line);background:#fff;padding:3px;display:grid;place-items:center;overflow:hidden}
+  .thumbs button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+  .thumbs img{max-width:100%;max-height:100%;object-fit:contain}
+  .schematic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px 8px;box-shadow:var(--shadow);margin-bottom:12px}
+  .sch{width:100%;height:auto;display:block}
+  .sch-cap{font-size:11.5px;color:var(--muted);padding:0 4px 3px}
+  .sv-flow{fill:none;stroke:#2563eb;stroke-linecap:round;stroke-dasharray:11 9;animation:dash 1.1s linear infinite}
+  html[data-theme="dark"] .sv-flow{stroke:#60a5fa}
+  @keyframes dash{to{stroke-dashoffset:-20}}
+  .sv-vane{fill:none;stroke:var(--sv-dark);stroke-width:6;stroke-linecap:round}
+  .sv-vane2{fill:var(--sv-dark);opacity:.9}
+  .sv-vane3{fill:none;stroke:var(--sv-dark);stroke-width:11;stroke-linecap:round}
+  .sv-lead{stroke:var(--sv-dark);stroke-width:1.4;opacity:.55;fill:none}
+  .sv-t{font-size:13px;fill:var(--sv-label);font-weight:600}
+  .sv-t2{font-size:12.5px;fill:var(--sv-label);font-weight:600}
+  .sv-sub{font-size:11.5px;fill:var(--muted)}
+  .sv-cap{font-size:12px;fill:var(--muted);font-weight:500}
+  .sv-ground{stroke:var(--sv-line);stroke-dasharray:4 5;stroke-width:2;opacity:.5}
+  .info-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+  .info-cols .card{padding:13px 15px}
+  .info-cols h5{margin:0 0 6px;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+  .info-cols p,.info-cols li{font-size:13px;line-height:1.6;margin:0}
+  .info-cols ul{margin:0;padding-left:17px}
+  .id-list{margin:0;padding-left:18px}
+  .id-list li{font-size:13px;line-height:1.6;margin:3px 0}
+  .variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .var{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px;align-items:center}
+  .var .vb{width:64px;height:54px;border-radius:9px;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden;border:1px solid var(--line)}
+  .var .vb img{max-width:100%;max-height:100%;object-fit:contain}
+  .var b{font-size:13px;display:block}.var span{font-size:11.5px;color:var(--muted);display:block;line-height:1.45}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px}
+  .chip b{color:var(--accent)}
+  .note{border-left:4px solid var(--accent);background:var(--soft);border-radius:0 12px 12px 0;padding:10px 13px;font-size:13px;margin:10px 0}
+  .note.warn{border-left-color:var(--amber);background:#fdf5e8}
+  html[data-theme="dark"] .note.warn{background:#33270f}
+  .quote{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+  /* scenes */
+  .scene{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow)}
+  .scene-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .scene-head h3{margin:0;font-size:19px}
+  .scene-top{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}
+  .scene .photo-card .photo-main{height:250px}
+  .scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+  .scene-grid h5{margin:0 0 4px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .scene-grid p,.scene-grid li{font-size:13px;margin:0;line-height:1.6}
+  .scene-grid dl{margin:0;font-size:13px}
+  .scene-grid dt{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:4px}
+  .scene-grid dd{margin:0 0 4px}
+
+  /* compare */
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--shadow)}
+  table.cmp{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+  table.cmp th,table.cmp td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.cmp thead th{background:var(--bg2);font-size:12.5px;white-space:nowrap}
+  table.cmp tbody tr:last-child td{border-bottom:none}
+  table.cmp td:first-child{font-weight:700;white-space:nowrap;color:var(--muted);font-size:12.5px}
+  table.cmp .hl{background:var(--soft)}
+  .mat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .mat .m{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+  .mat .m b{font-size:13.5px;display:block}.mat .m p{font-size:12px;color:var(--muted);margin:4px 0 6px;line-height:1.5}
+  .qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .qg{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:12.5px}
+  .qg b{display:block;font-size:13.5px;margin-bottom:2px}
+  .qg span{color:var(--muted)}
+  table.simple{border-collapse:collapse;width:100%;font-size:13px}
+  table.simple th,table.simple td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.simple th{background:var(--bg2);font-size:12px}
+  table.simple tr:last-child td{border-bottom:none}
+
+  /* quiz */
+  .quiz-card{max-width:760px}
+  .quiz-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .qbar{height:7px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-bottom:14px}
+  .qbar i{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#0d9488)}
+  .qmedia{background:#fff;border-radius:14px;border:1px solid var(--line);min-height:220px;max-height:330px;display:grid;place-items:center;overflow:hidden;padding:10px}
+  .qmedia img{max-width:100%;max-height:300px;object-fit:contain}
+  .qmedia svg{max-height:300px;width:100%}
+  .quiz-q{font-size:17px;margin:14px 0 10px;line-height:1.5}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .opt{display:flex;align-items:center;gap:8px;text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;transition:.12s}
+  .opt:hover{border-color:var(--accent)}
+  .opt .k{width:22px;height:22px;border-radius:7px;background:var(--bg2);display:grid;place-items:center;font-size:11.5px;color:var(--muted);flex:none}
+  .opt.correct{border-color:#0d8a5a;background:#e8f7f0;color:#0b6b47}
+  .opt.wrong{border-color:#b93a2b;background:#fdecea;color:#9c2f22}
+  html[data-theme="dark"] .opt.correct{background:#0f2e24;color:#4ade80} html[data-theme="dark"] .opt.wrong{background:#3a1714;color:#fca5a5}
+  .opt:disabled{cursor:default;opacity:.92}
+  .qfb{margin-top:12px;font-size:13.5px;border-radius:12px;padding:11px 13px;background:var(--soft)}
+  .qfb.ok{background:#e8f7f0;color:#0b6b47} .qfb.no{background:#fdecea;color:#8f2c20}
+  html[data-theme="dark"] .qfb.ok{background:#0f2e24;color:#86efac} html[data-theme="dark"] .qfb.no{background:#3a1714;color:#fca5a5}
+  .qfb b{display:block;margin-bottom:2px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mode-card{cursor:pointer;transition:.15s}
+  .mode-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+
+  /* progress */
+  .ptable td{padding:8px 9px;font-size:12.5px}
+  .bars7{display:flex;align-items:flex-end;gap:10px;height:120px;padding:8px 4px 0}
+  .bars7 .d{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+  .bars7 .d .col{height:86px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+  .bars7 .d .col i{width:56%;max-width:30px;background:linear-gradient(#5b9bff,#2f6fed);border-radius:5px 5px 2px 2px;min-height:3px}
+  .bars7 .d em{font-style:normal;color:var(--ink);font-weight:600}
+  .evlist{list-style:none;margin:0;padding:0}
+  .evlist li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+  .evlist li:last-child{border-bottom:none}
+  .evlist .t{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .evlist .s{margin-left:auto;font-weight:700}
+  .mis{list-style:none;margin:0;padding:0}
+  .mis li{padding:8px 10px;border-radius:10px;background:var(--bg2);font-size:12.5px;margin-bottom:7px;line-height:1.55}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.on{display:flex}
+  .modal-bg{position:absolute;inset:0;background:rgba(5,12,24,.55);backdrop-filter:blur(3px)}
+  .modal-card{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:640px;width:100%;max-height:86vh;overflow-y:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .modal-card h3{margin:0 0 4px;font-size:19px;padding-right:34px}
+  .modal-x{position:absolute;right:14px;top:12px;border:0;background:var(--bg2);color:var(--ink);width:30px;height:30px;border-radius:9px;font-size:16px}
+  .kv{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:8px 0}
+  .kv b{color:var(--ink)}
+  .m-ev{list-style:none;margin:6px 0 0;padding:0}
+  .m-ev li{font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px}
+  .m-ev li:last-child{border-bottom:none}
+  footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:26px 0 10px}
+
+  @media(max-width:1080px){
+    .facts{grid-template-columns:repeat(3,1fr)} .lines{grid-template-columns:repeat(2,1fr)} .mnem{grid-template-columns:repeat(2,1fr)}
+    .type-grid{grid-template-columns:1fr} .info-cols{grid-template-columns:repeat(2,1fr)} .scene-top{grid-template-columns:1fr}
+    .scene-grid{grid-template-columns:repeat(2,1fr)} .variants{grid-template-columns:repeat(2,1fr)}
+    .mat{grid-template-columns:repeat(2,1fr)} .qgrid{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(2,1fr)}
+    .info-cols,.scene-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:920px){
+    .app{display:block}
+    .side{position:static;width:auto;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
+    .brand{padding:0 8px 0 2px;flex:none} .brand span{display:none}
+    .nav{flex-direction:row;margin:0;gap:4px} .nav button{white-space:nowrap;padding:7px 10px} .nav button span{display:none}
+    .side-foot{display:none}
+    .main{margin-left:0} .topbar{padding:10px 16px} .wrap{padding:16px 16px 60px}
+    .hero h1{font-size:26px} .hero-in{padding:20px 18px}
+    .g2,.g3{grid-template-columns:1fr}
+    .cpts{grid-template-columns:1fr}
+    .opt{grid-template-columns:1fr}
+  }
+  @media(max-width:620px){
+    .facts{grid-template-columns:repeat(2,1fr)} .lines,.mnem,.info-cols,.scene-grid,.variants,.mat,.qgrid,.modes{grid-template-columns:1fr}
+    .gallery-strip{grid-template-columns:1fr} .opts{grid-template-columns:1fr}
+    .photo-main{height:240px}
+    .hero .hs{gap:12px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.2" stroke="#fff" stroke-width="1.8"/><path d="M12 12 L19 5.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#fff"/><path d="M6 19.5h12" stroke="#9fc0ff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div><b>泵识学院</b><span>自贡工业泵 · 采购学习</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-l"><h2 id="tbTitle">总览</h2><span id="tbSub"></span></div>
+      <div class="tb-r">
+        <span class="pill" id="pillDay">第 0 / 30 天</span>
+        <span class="pill" id="pillUpd">数据更新 —</span>
+        <button class="icon-btn" id="themeBtn" title="切换深浅色">🌙</button>
+      </div>
+    </header>
+    <div class="wrap" id="view"></div>
+  </div>
+</div>
+<div class="modal" id="modal"><div class="modal-bg" data-close="1"></div><div class="modal-card" id="modalCard"></div></div>
+
+<script>/*__DATA__*/</script>
+<script>/*__CONTENT__*/</script>
+<script>/*__SCHEMATICS__*/</script>
+<script>
+(function(){
+  "use strict";
+  var D = window.PUMP_DATA || null;
+  var C = window.PUMP_CONTENT;
+  var S = window.PUMP_SVG;
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function pct(x, d){ return x == null ? "—" : Math.round(x * 100) + "%"; }
+  function bar(x, color){ if (x == null) return '<span class="pv">—</span>'; var w = Math.max(0, Math.min(1, x)) * 100; return '<span class="bar"><i style="width:' + w.toFixed(0) + '%;background:' + color + '"></i></span><span class="pv">' + Math.round(x * 100) + '%</span>'; }
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffled(arr, seed){ var r = mulberry32(seed || (Date.now() & 0xffff)); var a = arr.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var LABEL = { mastered:["已掌握","b-g"], review:["复习中","b-a"], learning:["学习中","b-b"], new:["未开始","b-n"] };
+  var KIND = { teach:"讲授", practice:"练习", retrieval:"提取复习", transfer:"迁移", reteach:"重讲" };
+  var TONE = { blue:"b-b", teal:"b-t", amber:"b-a", violet:"b-v", slate:"b-n" };
+  var TYPE_COLOR = { centrifugal:"#1e63d6", axial:"#0d9488", mixed:"#5b46c9", slurry:"#d97706" };
+
+  /* ---------------- nav ---------------- */
+  var NAV = [
+    ["home","总览","M3 11.5 12 4l9 7.5M5.5 10v9h13v-9","M9.5 19v-5h5v5"],
+    ["path","学习地图","M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z M9 4.5v13 M15 6.5v13",""],
+    ["atlas","泵型图鉴","M4 5.5c3-1 6-1 8 .5 2-1.5 5-1.5 8-.5v13c-3-1-6-1-8 .5-2-1.5-5-1.5-8-.5z M12 6v13",""],
+    ["scenes","实际工况","M3 20h18 M5 20V9l4 2V9l4 2V9l3 1.5V20 M9 16h2 M14 16h2",""],
+    ["compare","对比 · 速查","M4 5h16v14H4z M4 10h16 M9.5 5v14 M14.5 5v14",""],
+    ["quiz","认泵测验","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8 12l2.6 2.6L16 9",""],
+    ["progress","我的进度","M4 20V4 M4 20h16 M8 16v-5 M12 16V7 M16 16v-8 M20 16v-3",""]
+  ];
+  function renderNav(route){
+    var h = NAV.map(function(n){
+      return '<button data-go="' + n[0] + '" class="' + (route === n[0] ? "on" : "") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + n[2] + '"/>' + (n[3] ? '<path d="' + n[3] + '"/>' : "") + '</svg><span>' + n[1] + '</span></button>';
+    }).join("");
+    $("#nav").innerHTML = h;
+  }
+
+  /* ---------------- data helpers ---------------- */
+  function concepts(){ return (D && D.concepts) ? D.concepts : []; }
+  function stats(){ return (D && D.stats) ? D.stats : { counts:{mastered:0,review:0,learning:0,new:0}, total_concepts:0, total_minutes:0, streak:0, due:[], minutes_7d:[] }; }
+  function conceptById(id){ var a = concepts(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+  function evidenceFor(id){ return ((D && D.evidence) || []).filter(function(e){ return e.concept === id; }); }
+  function todayPlan(){ return (D && D.today && D.today.plan) || []; }
+
+  /* ---------------- views ---------------- */
+  var VIEWS = {};
+  var TITLES = { home:["总览","化工泵识泵 · 30 天第一阶段"], path:["学习地图","14 个概念 · 4 层 · 前置依赖"], atlas:["泵型图鉴","离心 · 轴流 · 混流 · 渣浆：看流向、看壳、看叶轮"], scenes:["实际工况","把泵放回工艺流程里看"], compare:["对比 · 速查","三大泵型对比 + 采购/市场速查"], quiz:["认泵测验","看图认泵 + 快问快答"], progress:["我的进度","数据来自 learning.db"] };
+
+  /* ----- HOME ----- */
+  VIEWS.home = function(){
+    var s = stats(), m = (D && D.meta) || { day_no: 1, cycle_days: 30, daily_minutes: 30, goal_title: "", curriculum_title: "", curriculum_subtitle: "" };
+    var c = s.counts || {};
+    var total = m.cycle_days || 30;
+    var dayNo = m.day_no || 1;
+    var layers = {};
+    concepts().forEach(function(k){ (layers[k.layer] = layers[k.layer] || []).push(k); });
+    var layerKeys = Object.keys(layers).sort(function(a, b){ return a - b; });
+    var layerBars = layerKeys.map(function(l){
+      var arr = layers[l], done = arr.filter(function(k){ return k.label !== "new"; }).length;
+      var mastered = arr.filter(function(k){ return k.label === "mastered"; }).length;
+      var p = arr.length ? (done + mastered) / (2 * arr.length) : 0;
+      return '<div class="lb"><span>' + esc("L" + l + " " + (arr[0].layer_label || "")) + '</span><span class="track"><i style="width:' + Math.round(p * 100) + '%"></i></span><span class="pv">' + mastered + '/' + arr.length + '</span></div>';
+    }).join("");
+    var plan = todayPlan();
+    var closed = D && D.today && D.today.state === "day_closed";
+    var planHtml;
+    if (closed){
+      planHtml = '<div class="note">✅ 今日已收课（' + esc(D.today.date) + ' · ' + Math.round(D.today.actual_minutes || 0) + ' 分钟）。' + (D.today.summary ? '<br><span class="small">' + esc(D.today.summary) + '</span>' : '') + '</div>' + planListHtml(plan);
+    } else if (plan.length){
+      planHtml = '<div class="small mb">' + (D && D.today && D.today.date ? esc(D.today.date) : "") + ' · ' + (D && D.today && D.today.state === "in_session" ? "进行中" : "今日计划（未开始）") + '</div>' + planListHtml(plan);
+    } else {
+      planHtml = '<p class="small">今天还没有排课。打开对话，对导师说「今天学什么」就会生成今日计划。</p>';
+    }
+    var mn = C.types.map(function(t){
+      return '<div class="m" data-go="atlas" data-focus="type-' + t.id + '" style="border-top:3px solid ' + TYPE_COLOR[t.id] + '"><span class="badge ' + TONE[t.color] + '">' + esc(t.name) + '</span><div class="big">' + esc(t.tagline) + '</div><div class="flow">' + esc(t.flow) + '</div><div class="hint">' + esc(t.key) + ' →</div></div>';
+    }).join("");
+    var lines = C.company.lines.map(function(l){
+      return '<div class="line ' + l.color + '"><b>' + l.icon + ' ' + esc(l.name) + '</b><div class="sc">' + esc(l.scene) + '</div><div class="md">' + esc(l.models) + '</div></div>';
+    }).join("");
+    var facts = C.company.facts.map(function(f){ return '<div class="fact"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'; }).join("");
+    var photos = C.company.photos.map(function(p){ return '<figure><img src="' + p.src + '" alt="' + esc(p.cap) + '" loading="lazy"><figcaption>' + esc(p.cap) + '</figcaption></figure>'; }).join("");
+    return '' +
+      '<section class="hero"><div class="hero-bg" style="background-image:url(assets/img/scenes/factory-2.webp)"></div><div class="hero-in">' +
+      '<div class="kicker">自贡工业泵 · 采购学习 · 第一阶段</div>' +
+      '<h1>化工泵识泵 <em>30 天</em></h1>' +
+      '<p class="sub">看懂 轴流泵 / 离心泵 / 渣浆泵 的区别 —— 看到实物能认出来，放回工况能说清为什么。</p>' +
+      '<div class="cta"><button class="btn primary" data-go="atlas">进入泵型图鉴</button><button class="btn ghost" data-go="quiz">测一测：看图认泵</button><button class="btn ghost" data-go="path">学习地图</button></div>' +
+      '<div class="hs"><div><b>' + dayNo + ' / ' + total + '</b>学习进度（天）</div><div><b>' + (c.mastered || 0) + ' / ' + (s.total_concepts || 0) + '</b>已掌握概念</div><div><b>' + Math.round(s.total_minutes || 0) + '′</b>累计学习</div><div><b>' + (s.streak || 0) + ' 天</b>连续学习</div></div>' +
+      '</div></section>' +
+      '<div class="grid g2 mt">' +
+        '<div class="card"><h3>📅 今日学习 <span class="small" style="font-weight:400">· ' + esc(D && D.today ? D.today.date : "") + '</span></h3>' + planHtml + '<div class="small mt">对导师说「开始学习 / 继续学习 / 今天学什么」即可开课。</div></div>' +
+        '<div class="card"><h3>📊 学习进度</h3><div class="row mb"><span class="badge b-g">已掌握 ' + (c.mastered || 0) + '</span><span class="badge b-a">复习中 ' + (c.review || 0) + '</span><span class="badge b-b">学习中 ' + (c.learning || 0) + '</span><span class="badge b-n">未开始 ' + (c.new || 0) + '</span></div>' + '<div class="layerbars">' + layerBars + '</div><div class="small mt">按层看：深色条 = 已开始/掌握的比例（左侧数字为已掌握 / 本层概念数）。</div></div>' +
+      '</div>' +
+      '<h2 class="sec">30 秒认泵口诀</h2><p class="sec-sub">先记出口方向，再看壳和叶轮 —— 点卡片去图鉴看实物。</p><div class="mnem">' + mn + '</div>' +
+      '<h2 class="sec">公司一瞥 · 你所在的自贡工业泵</h2><p class="sec-sub">' + esc(C.company.name) + '</p>' +
+      '<div class="card"><p style="margin:0 0 6px;font-size:13.5px">' + esc(C.company.intro) + '</p><div class="facts">' + facts + '</div><div class="lines">' + lines + '</div></div>' +
+      '<div class="gallery-strip mt">' + photos + '</div>' +
+      '<footer class="foot">资料来源：公司官网 zg-pump.com（产品中心 / 客户案例 / 关于我们）· 百度百科 · 36氪 pitchhub · 学习数据来自 learning.db · 生成于 ' + esc(D ? D.generated_at : "") + '</footer>';
+  };
+  function planListHtml(plan){
+    if (!plan || !plan.length) return '<p class="small">（今天没有安排活动）</p>';
+    return '<ul class="today-list">' + plan.map(function(a){
+      return '<li><span class="kind k-' + esc(a.kind) + '">' + esc(KIND[a.kind] || a.kind) + '</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(a.title || (conceptById(a.concept_id) || {}).title || a.concept_id) + '</b><div class="why">' + esc(a.reason) + '</div></div><span class="mins">' + Math.round(a.minutes) + ' 分钟</span></li>';
+    }).join("") + '</ul>';
+  }
+
+  /* ----- PATH ----- */
+  VIEWS.path = function(){
+    var a = concepts();
+    if (!a.length) return '<div class="card"><p>还没有学习数据。先在对话里对导师说「开始学习」完成建档。</p></div>';
+    var layers = {};
+    a.forEach(function(k){ (layers[k.layer] = layers[k.layer] || []).push(k); });
+    var keys = Object.keys(layers).sort(function(x, y){ return x - y; });
+    var n = 0;
+    var html = '<p class="sec-sub">从上到下就是推荐的顺序：前置概念没过 0.80 的门，后面的新概念会被挡住。点卡片看目标、前置和证据。</p>';
+    keys.forEach(function(l){
+      var arr = layers[l];
+      html += '<div class="layer"><div class="layer-head"><span class="layer-no">L' + esc(l) + '</span><h3>' + esc(arr[0].layer_label || ("第 " + l + " 层")) + '</h3><span>' + arr.length + ' 个概念</span></div><div class="cpts">';
+      arr.forEach(function(k){
+        n++;
+        var lm = LABEL[k.label] || ["未开始","b-n"];
+        html += '<div class="cpt ' + (k.label === "new" ? "new" : "") + '" data-cpt="' + esc(k.id) + '">' +
+          '<div class="cpt-top"><span class="cpt-idx">' + (n < 10 ? "0" : "") + n + '</span><span class="badge ' + lm[1] + '">' + lm[0] + '</span>' + (!k.unlocked ? '<span class="lock">· 前置未过</span>' : '') + '</div>' +
+          '<h4>' + esc(k.title) + '</h4><p class="obj">' + esc(k.objective) + '</p>' +
+          '<div class="meta"><span>p ' + bar(k.p, "#2f6fed") + '</span><span>R ' + bar(k.r, "#0d8a5a") + '</span></div>' +
+          '<div class="meta" style="margin-top:4px">前置：' + esc((k.prereq_titles || []).join("、") || "无") + ' · 尝试 ' + (k.attempts || 0) + ' 次</div>' +
+          '</div>';
+      });
+      html += '</div></div>';
+    });
+    return html;
+  };
+  function openConcept(id){
+    var k = conceptById(id); if (!k) return;
+    var lm = LABEL[k.label] || ["未开始","b-n"];
+    var ev = evidenceFor(id).slice(0, 5);
+    var evHtml = ev.length ? '<ul class="m-ev">' + ev.map(function(e){ return '<li><span class="muted">' + esc(e.ts) + '</span><span class="kind k-' + esc(e.activity) + '">' + esc(KIND[e.activity] || e.activity) + '</span><span>' + e.score.toFixed(2) + (e.hints ? "（提示 " + e.hints + "）" : "") + '</span></li>'; }).join("") + '</ul>' : '<p class="small">这个知识点还没有作答记录。</p>';
+    var typeMap = { centrifugal_id:"centrifugal", axial_id:"axial", slurry_id:"slurry", mixed_id:"mixed" };
+    var link = typeMap[id] ? '<button class="btn small primary" data-go="atlas" data-focus="type-' + typeMap[id] + '" data-close-modal="1">去图鉴看实物 →</button>' : (id === "fields_id" ? '<button class="btn small primary" data-go="atlas" data-close-modal="1">打开泵型图鉴 →</button>' : "");
+    $("#modalCard").innerHTML = '<button class="modal-x" data-close="1">✕</button><h3>' + esc(k.title) + '</h3><div class="row"><span class="badge ' + lm[1] + '">' + lm[0] + '</span><span class="small">L' + k.layer + ' · ' + esc(k.layer_label || "") + '</span></div>' +
+      '<p style="font-size:13.5px;margin:10px 0 4px">' + esc(k.objective) + '</p>' +
+      '<div class="kv"><span>p_known <b>' + pct(k.p) + '</b></span><span>当前检索概率 R <b>' + pct(k.r) + '</b></span><span>迁移证据 <b>' + (k.transfer ? "已通过 ✓" : "未通过") + '</b></span><span>下次复习 <b>' + esc(k.due || "—") + '</b></span></div>' +
+      '<div class="small">前置：' + esc((k.prereq_titles || []).join("、") || "无") + (k.unlocked ? "" : "（尚未过门）") + '</div>' +
+      '<h4 style="margin:14px 0 4px;font-size:13px;color:var(--muted)">最近证据</h4>' + evHtml + '<div style="margin-top:12px">' + link + '</div>';
+    $("#modal").classList.add("on");
+  }
+
+  /* ----- ATLAS ----- */
+  var atlasFilter = "all";
+  VIEWS.atlas = function(){
+    var html = '<p class="sec-sub">先看流向 → 再看壳 → 再看叶轮/安装。每类配<b>自家实物照片 + 剖视示意 + 子型号</b>；点缩略图切换照片。</p>' +
+      '<div class="filters">' + ['all','centrifugal','axial','mixed','slurry'].map(function(f){
+        var label = f === "all" ? "全部" : C.types.filter(function(t){ return t.id === f; })[0].name;
+        return '<button data-filter="' + f + '" class="' + (atlasFilter === f ? "on" : "") + '">' + label + '</button>';
+      }).join("") + '</div>';
+    C.types.forEach(function(t){
+      if (atlasFilter !== "all" && atlasFilter !== t.id) return;
+      html += renderType(t);
+    });
+    html += '<footer class="foot">实物照片来自自贡工业泵官网产品中心（仅作个人学习用）· 示意图为原创绘制，用于理解结构 · 具体参数以公司样本为准</footer>';
+    return html;
+  };
+  function renderType(t){
+    var photos = t.photos || [];
+    var main = photos[0] || null;
+    var gal;
+    if (main){
+      gal = '<div class="photo-card"><div class="photo-main"><img id="main-' + t.id + '" src="' + main.src + '" alt="' + esc(main.cap) + '"></div>' +
+        '<div class="photo-cap" id="cap-' + t.id + '">' + esc(main.cap) + '</div>' +
+        '<div class="thumbs">' + photos.map(function(p, i){ return '<button class="' + (i === 0 ? "on" : "") + '" data-g="' + t.id + '" data-src="' + p.src + '" data-cap="' + esc(p.cap) + '"><img src="' + p.src + '" alt=""></button>'; }).join("") + '</div></div>';
+    } else {
+      gal = '<div class="photo-card"><div class="photo-main"><div style="text-align:center;padding:20px"><div style="font-size:42px;line-height:1">〰</div><div class="small" style="margin-top:6px">混流泵：本次官网目录未见实物图<br>看右侧剖视示意 + 下方说明</div></div></div><div class="photo-cap">混流泵（斜流泵）· 示意</div></div>';
+    }
+    var ident = (t.identify || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("");
+    var variants = (t.variants || []).map(function(v){
+      return '<div class="var">' + (v.img ? '<div class="vb"><img src="' + v.img + '" alt=""></div>' : '<div class="vb" style="font-size:20px;color:var(--muted)">〰</div>') +
+        '<div><b>' + esc(v.name) + ' <span style="color:var(--accent);font-weight:600">' + esc(v.models || "") + '</span></b><span>' + esc(v.note || "") + '</span></div></div>';
+    }).join("");
+    var zig = (t.zigong || []).map(function(z){ return '<span class="chip"><b>' + esc(z.m) + '</b> ' + esc(z.n) + '</span>'; }).join("");
+    return '<section class="type-block" id="type-' + t.id + '">' +
+      '<div class="type-head"><h3>' + esc(t.name) + '</h3><span class="badge ' + TONE[t.color] + '">' + esc(t.en) + '</span><span class="type-flow">' + esc(t.flow) + '</span><span class="type-mem">' + esc(t.memory) + '</span></div>' +
+      '<div class="type-grid">' +
+        '<div>' + gal + '<div class="note" style="margin-top:12px"><b>识别易混提醒：</b>' + esc(t.confuse) + '</div>' + (t.story ? '<div class="note warn">🏆 ' + esc(t.story) + '</div>' : '') + '</div>' +
+        '<div>' +
+          '<div class="schematic">' + S[t.id]() + '<div class="sch-cap">' + esc(t.name) + '剖视示意（原创）· ' + esc(t.flow) + '</div></div>' +
+          '<div class="card"><h3>30 秒识别要点</h3><ul class="id-list">' + ident + '</ul></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="info-cols">' +
+        '<div class="card"><h5>工作原理</h5><p>' + esc(t.principle) + '</p></div>' +
+        '<div class="card"><h5>性能特征</h5><ul>' + (t.params || []).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul></div>' +
+        '<div class="card"><h5>典型用途</h5><ul>' + (t.uses || []).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul></div>' +
+        '<div class="card"><h5>自贡工业泵型号</h5><div class="chips">' + zig + '</div></div>' +
+      '</div>' +
+      '<h4 style="margin:16px 0 4px;font-size:13px;color:var(--muted)">子型号 / 变体</h4><div class="variants">' + variants + '</div>' +
+      '</section>';
+  }
+
+  /* ----- SCENES ----- */
+  VIEWS.scenes = function(){
+    var html = '<p class="sec-sub">五个真实工况：<b>现场照片（自家官网案例）+ 流程示意 + 工况特点 + 为什么选它 + 采购要问什么</b>。</p>';
+    C.scenes.forEach(function(sc){
+      html += '<article class="scene" id="scene-' + sc.id + '">' +
+        '<div class="scene-head"><h3>' + esc(sc.title) + '</h3>' + sc.tags.map(function(t){ return '<span class="badge ' + TONE[sc.tone] + '">' + esc(t) + '</span>'; }).join("") + '<span class="small" style="margin-left:auto">→ <a href="#/atlas" data-go="atlas" data-focus="type-' + sc.type + '">去图鉴看同型</a></span></div>' +
+        '<div class="scene-top">' +
+          '<figure class="photo-card" style="margin:0"><div class="photo-main"><img src="' + sc.photo + '" alt="' + esc(sc.photoCap) + '"></div><figcaption class="photo-cap">' + esc(sc.photoCap) + '</figcaption></figure>' +
+          '<div class="schematic" style="margin-bottom:0">' + S[sc.diagram]() + '<div class="sch-cap">' + esc(sc.short) + ' · 流程示意（原创）</div></div>' +
+        '</div>' +
+        '<div class="scene-grid">' +
+          '<div><h5>工况特点</h5><dl>' + sc.conditions.map(function(c){ return '<dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd>'; }).join("") + '</dl></div>' +
+          '<div><h5>谁在干活</h5><p>' + sc.tags.map(function(t){ return '<span class="badge ' + TONE[sc.tone] + '" style="margin:0 4px 4px 0">' + esc(t) + '</span>'; }).join("") + '</p><p class="small" style="margin-top:4px">' + esc(sc.models) + '</p></div>' +
+          '<div><h5>为什么选它</h5><p>' + esc(sc.why) + '</p></div>' +
+          '<div><h5>采购问清</h5><p>' + esc(sc.buyer) + '</p></div>' +
+        '</div></article>';
+    });
+    html += '<footer class="foot">现场照片来自自贡工业泵官网「客户案例」；流程图为原创示意，用于理解工况，不代表具体项目流程细节。</footer>';
+    return html;
+  };
+
+  /* ----- COMPARE ----- */
+  VIEWS.compare = function(){
+    var tb = C.compare;
+    var head = '<tr>' + tb.cols.map(function(c, i){ return '<th' + (i === 0 ? "" : ' class="hl"') + '>' + esc(c) + '</th>'; }).join("") + '</tr>';
+    var body = tb.rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return i === 0 ? '<td>' + esc(c) + '</td>' : '<td class="hl">' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("");
+    var mat = C.materials.map(function(m){ return '<div class="m"><span class="badge ' + TONE[m.tone] + '">' + esc(m.tag) + '</span><b style="margin-top:5px">' + esc(m.name) + '</b><p>' + esc(m.use) + '</p></div>'; }).join("");
+    var qg = C.procurement.questions.map(function(q){ return '<div class="qg"><b>' + esc(q[0]) + '</b><span>' + esc(q[1]) + '</span></div>'; }).join("");
+    var pf = C.procurement.price_factors.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("");
+    var demand = C.procurement.market.demand.map(function(d){ return '<tr><td><b>' + esc(d[0]) + '</b></td><td>' + esc(d[1]) + '</td><td>' + esc(d[2]) + '</td></tr>'; }).join("");
+    var players = C.procurement.market.players.map(function(d){ return '<tr><td><b>' + esc(d[0]) + '</b></td><td>' + esc(d[1]) + '</td><td>' + esc(d[2]) + '</td></tr>'; }).join("");
+    var src = C.procurement.market.sources.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join("");
+    return '<p class="sec-sub">一张大表把三大泵型（+ 渣浆泵）放在一起；下半部分是采购与市场速查（L3 内容提前看）。</p>' +
+      '<div class="tw"><table class="cmp"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+      '<h2 class="sec">两套命名：别把用途名当泵型</h2>' +
+      '<div class="grid g2"><div class="card"><h4>按结构（泵型）</h4><div class="chips">' + C.naming.structure.map(function(x){ return '<span class="chip"><b>' + esc(x) + '</b></span>'; }).join("") + '</div><p class="small" style="margin-top:8px">回答「这是什么泵」用这套。</p></div>' +
+      '<div class="card"><h4>按用途 / 安装（不是泵型）</h4><div class="chips">' + C.naming.usage.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join("") + '</div><p class="small" style="margin-top:8px">回答「干什么活 / 怎么装」用这套。</p></div></div>' +
+      '<div class="note">' + esc(C.naming.rule) + '</div>' +
+      '<h2 class="sec">材质小抄：耐蚀 ≠ 耐磨</h2><p class="sec-sub">这是最容易混的一处：浆体磨蚀选「耐磨」；酸/盐/氯离子选「耐蚀」；两者都有时选耐磨耐蚀组合。</p><div class="mat">' + mat + '</div>' +
+      '<h2 class="sec">采购询价 8 问</h2><p class="sec-sub">拿到询价单，按这 8 项问全；缺一项，报价和选型都可能偏。</p><div class="qgrid">' + qg + '</div>' +
+      '<div class="grid g2 mt"><div class="card"><h3>价格由什么决定</h3><ul class="id-list">' + pf + '</ul></div>' +
+      '<div class="card"><h3>需求从哪来（下游 × 泵型）</h3><div class="tw" style="box-shadow:none;border:0"><table class="simple"><thead><tr><th>下游</th><th>买什么泵</th><th>备注</th></tr></thead><tbody>' + demand + '</tbody></table></div></div></div>' +
+      '<div class="grid g2 mt"><div class="card"><h3>行业格局（代表玩家）</h3><table class="simple"><tbody>' + players + '</tbody></table></div>' +
+      '<div class="card"><h3>自己查市场的 4 类信息源</h3><div class="chips">' + src + '</div><p class="small" style="margin-top:8px">用法：年报看营收/毛利与主战场；协会看产量与出口；招标网看项目与中标价；展会/同行询价看真实成交与交期。</p></div></div>' +
+      '<footer class="foot">市场部分为第一阶段速查（L3 会展开）；数据与判断请以最新年报、协会与询价为准。</footer>';
+  };
+
+  /* ----- QUIZ ----- */
+  var QUIZ_OPTS = [["centrifugal","离心泵"],["axial","轴流泵"],["mixed","混流泵"],["slurry","渣浆泵"]];
+  var QUIZ_SVG = [
+    { key:"centrifugal", answer:"centrifugal", why:"蜗壳 + 轴进径出 = 离心泵。" },
+    { key:"axial", answer:"axial", why:"立式长轴 + 直筒 + 螺旋桨叶轮 = 轴流泵。" },
+    { key:"mixed", answer:"mixed", why:"出口斜着走（介于离心与轴流之间）= 混流泵。" },
+    { key:"slurry", answer:"slurry", why:"厚泵壳/内衬 + 大法兰 + 粗轴承箱 + 皮带轮 = 渣浆泵。" }
+  ];
+  var quizState = null;
+  function bestScores(){ try { return JSON.parse(localStorage.getItem("pump_quiz_best_v1") || "{}"); } catch(e){ return {}; } }
+  function saveBest(mode, pctVal){ var b = bestScores(); if (!b[mode] || pctVal > b[mode]){ b[mode] = pctVal; try { localStorage.setItem("pump_quiz_best_v1", JSON.stringify(b)); } catch(e){} } }
+  function buildQueue(mode){
+    if (mode === "image"){
+      var imgs = C.quizImages.map(function(q){ return { type:"image", img:q.img, cap:q.cap, answer:q.answer, why:q.why }; });
+      var svgs = QUIZ_SVG.map(function(q){ return { type:"svg", svgKey:q.key, answer:q.answer, why:q.why }; });
+      return shuffled(imgs.concat(svgs), Date.now() & 0xffff);
+    }
+    return shuffled(C.quizText.map(function(q){ return { type:"text", q:q.q, options:q.options, answerIdx:q.answer, why:q.why }; }), Date.now() & 0xffff);
+  }
+  function startQuiz(mode){
+    quizState = { mode: mode, queue: buildQueue(mode), i: 0, score: 0, answered: false, picks: [] };
+    render();
+  }
+  VIEWS.quiz = function(){
+    if (!quizState){
+      var b = bestScores();
+      return '<p class="sec-sub">两种模式：<b>看图认泵</b>（自家实物照片 + 原创剖视图，四选一）和<b>快问快答</b>（10 道概念题）。答完立刻给识别要点。</p>' +
+        '<div class="modes">' +
+          '<div class="card mode-card" data-quiz="image"><div class="row"><span class="badge b-b">image</span><span class="small">20 题</span></div><h3 style="margin:8px 0 4px">🖼 看图认泵</h3><p class="small" style="margin:0">给一张实物照片或剖视图，判断：离心 / 轴流 / 混流 / 渣浆。最佳成绩：<b>' + (b.image != null ? b.image + "%" : "—") + '</b></p><button class="btn primary small" style="margin-top:10px">开始</button></div>' +
+          '<div class="card mode-card" data-quiz="text"><div class="row"><span class="badge b-v">text</span><span class="small">10 题</span></div><h3 style="margin:8px 0 4px">⚡ 快问快答</h3><p class="small" style="margin:0">蜗壳、流向、材质、用途名 vs 泵型、ZW/ZLH 场景……最佳成绩：<b>' + (b.text != null ? b.text + "%" : "—") + '</b></p><button class="btn primary small" style="margin-top:10px">开始</button></div>' +
+        '</div>' +
+        '<div class="note mt">答错不扣分：每一题都会给「为什么」，把错题和 <a href="#/atlas" data-go="atlas">泵型图鉴</a> 对上号。</div>';
+    }
+    var st = quizState, n = st.queue.length;
+    if (st.i >= n){
+      var pv = Math.round(st.score / n * 100);
+      var wrong = st.picks.filter(function(p){ return !p.ok; });
+      return '<div class="card quiz-card"><h2 style="margin:0 0 4px">完成 · ' + st.score + ' / ' + n + '（' + pv + '%）</h2><p class="small">' + (st.mode === "image" ? "看图认泵" : "快问快答") + ' · 最佳成绩 ' + (bestScores()[st.mode] || pv) + '%</p>' +
+        (wrong.length ? '<h4>错题回看</h4><ul class="id-list">' + wrong.map(function(p){ return '<li><b>' + esc(p.label) + '</b> — ' + esc(p.why) + '</li>'; }).join("") + '</ul>' : '<div class="note">全对！可以去图鉴里再对一遍实物照片。</div>') +
+        '<div class="row mt"><button class="btn primary" data-quiz-start="' + st.mode + '">再来一次</button><button class="btn line" data-quiz="' + (st.mode === "image" ? "text" : "image") + '">换个模式</button><button class="btn line" data-quiz-home="1">回到模式选择</button></div></div>';
+    }
+    var q = st.queue[st.i], media = "", title = "", opts = [], correctIdx = -1;
+    if (q.type === "text"){
+      title = q.q; opts = q.options.map(function(o, i){ return { text: o, i: i }; }); correctIdx = q.answerIdx;
+    } else if (q.type === "image"){
+      title = "这是什么泵？"; media = '<div class="qmedia"><img src="' + q.img + '" alt=""></div>'; opts = QUIZ_OPTS.map(function(o){ return { key: o[0], text: o[1] }; });
+    } else {
+      title = "看示意图，这是什么泵？"; media = '<div class="qmedia">' + S[q.svgKey]() + '</div>'; opts = QUIZ_OPTS.map(function(o){ return { key: o[0], text: o[1] }; });
+    }
+    var lastPick = st.answered ? st.picks[st.picks.length - 1] : null;
+    var optsHtml;
+    if (q.type === "text"){
+      optsHtml = opts.map(function(o){
+        var cls = "";
+        if (lastPick){ if (String(o.i) === String(q.answerIdx)) cls = " correct"; else if (String(o.i) === String(lastPick.val)) cls = " wrong"; }
+        return '<button class="opt' + cls + '" ' + (lastPick ? "disabled " : "") + 'data-opt="' + o.i + '"><span class="k">' + "ABCD"[o.i] + '</span>' + esc(o.text) + '</button>';
+      }).join("");
+    } else {
+      optsHtml = opts.map(function(o){
+        var cls = "";
+        if (lastPick){ if (o.key === q.answer) cls = " correct"; else if (o.key === lastPick.val) cls = " wrong"; }
+        return '<button class="opt' + cls + '" ' + (lastPick ? "disabled " : "") + 'data-opt="' + o.key + '"><span class="k">' + o.text.slice(0, 1) + '</span>' + esc(o.text) + '</button>';
+      }).join("");
+    }
+    var fb = "";
+    if (st.answered){
+      var last = st.picks[st.picks.length - 1];
+      fb = '<div class="qfb ' + (last.ok ? "ok" : "no") + '"><b>' + (last.ok ? "答对了 ✓" : "答错了 ✗") + (q.cap ? ' · ' + esc(q.cap) : "") + '</b>' + esc(q.why) + '</div><div class="row mt"><button class="btn primary" data-quiz-next="1">' + (st.i + 1 >= n ? "看结果 →" : "下一题 →") + '</button></div>';
+    }
+    return '<div class="card quiz-card">' +
+      '<div class="quiz-top"><span>' + (st.mode === "image" ? "看图认泵" : "快问快答") + ' · 第 ' + (st.i + 1) + ' / ' + n + ' 题</span><span>得分 ' + st.score + '</span></div>' +
+      '<div class="qbar"><i style="width:' + Math.round(st.i / n * 100) + '%"></i></div>' + media +
+      '<h3 class="quiz-q">' + esc(title) + '</h3><div class="opts" id="opts">' + optsHtml + '</div>' + fb +
+      '</div>';
+  };
+  function answerQuiz(val){
+    var st = quizState; if (!st || st.answered) return;
+    var q = st.queue[st.i], ok, correctVal, label;
+    if (q.type === "text"){ correctVal = String(q.answerIdx); ok = String(val) === correctVal; label = q.q; }
+    else { correctVal = q.answer; ok = val === correctVal; label = q.cap || "剖视示意图"; }
+    if (ok) st.score++;
+    st.picks.push({ ok: ok, val: val, correct: correctVal, label: label, why: q.why });
+    st.answered = true;
+    $$("#opts .opt").forEach(function(b){
+      var v = b.getAttribute("data-opt");
+      b.disabled = true;
+      if (q.type === "text"){ if (v === correctVal) b.classList.add("correct"); else if (v === String(val)) b.classList.add("wrong"); }
+      else { if (v === correctVal) b.classList.add("correct"); else if (v === val) b.classList.add("wrong"); }
+    });
+    render();
+  }
+  function nextQuiz(){ var st = quizState; if (!st || !st.answered) return; st.i++; st.answered = false; if (st.i >= st.queue.length){ saveBest(st.mode, Math.round(st.score / st.queue.length * 100)); } render(); }
+
+  /* ----- PROGRESS ----- */
+  VIEWS.progress = function(){
+    if (!D) return '<div class="card"><p>还没有学习数据。</p></div>';
+    var s = stats(), m = D.meta || {}, c = s.counts || {};
+    var rows = concepts().map(function(k){
+      var lm = LABEL[k.label] || ["未开始","b-n"];
+      return '<tr><td><b>' + esc(k.title) + '</b><div class="small">' + esc(k.layer_label || "") + '</div></td><td><span class="badge ' + lm[1] + '">' + lm[0] + '</span></td><td>' + bar(k.p, "#2f6fed") + '</td><td>' + bar(k.r, "#0d8a5a") + '</td><td class="small">' + (k.transfer ? "✓" : "—") + '</td><td class="small">' + esc(k.due || "—") + '</td><td class="small">' + (k.attempts || 0) + '</td></tr>';
+    }).join("");
+    var mins = s.minutes_7d || [], maxM = Math.max.apply(null, mins.map(function(x){ return x.minutes; }).concat([1]));
+    var bars7 = mins.map(function(d){ return '<div class="d"><div class="col"><i style="height:' + Math.max(3, Math.round(d.minutes / maxM * 86)) + 'px"></i></div><span>' + esc(d.date.slice(5)) + '</span><em>' + Math.round(d.minutes) + '′</em></div>'; }).join("");
+    var ev = (D.evidence || []).slice(0, 16).map(function(e){
+      return '<li><span class="t">' + esc(e.ts) + '</span><span class="kind k-' + esc(e.activity) + '">' + esc(KIND[e.activity] || e.activity) + '</span><span><b>' + esc(e.concept_title) + '</b></span><span class="s">' + e.score.toFixed(2) + '</span></li>';
+    }).join("");
+    var mis = (D.misconceptions || []).map(function(x){ return '<li><b>' + esc(x.concept_title) + '</b>：' + esc(x.description) + (x.seen_count > 1 ? ' <span class="badge b-r">×' + x.seen_count + '</span>' : '') + '</li>'; }).join("");
+    return '<p class="sec-sub">数据来自 <b>learning.db</b> · 生成于 ' + esc(D.generated_at) + '。每次在对话里收课 / 刷新 dashboard，这里会自动更新。</p>' +
+      '<div class="grid g4">' +
+        '<div class="stat"><b>' + (c.mastered || 0) + ' / ' + (s.total_concepts || 0) + '</b><span>已掌握</span></div>' +
+        '<div class="stat"><b>' + Math.round(s.total_minutes || 0) + '′</b><span>累计学习分钟</span></div>' +
+        '<div class="stat"><b>' + (s.streak || 0) + ' 天</b><span>连续学习</span></div>' +
+        '<div class="stat"><b>' + pct(s.acc_7d) + '</b><span>近 7 天答题正确率 · 提示依赖 ' + pct(s.hint_7d) + ' · Brier ' + (s.brier_7d == null ? "—" : s.brier_7d.toFixed(2)) + '</span></div>' +
+      '</div>' +
+      '<div class="grid g2 mt"><div class="card"><h3>近 7 天投入</h3><div class="bars7">' + bars7 + '</div></div>' +
+      '<div class="card"><h3>到期复习（' + ((s.due || []).length) + '）</h3>' + ((s.due || []).length ? '<ul class="id-list">' + s.due.map(function(d){ return '<li><b>' + esc(d.title) + '</b> · 逾期 ' + d.overdue_days.toFixed(1) + ' 天 · R ' + Math.round(d.r * 100) + '%</li>'; }).join("") + '</ul>' : '<p class="small">今天没有到期复习。下一次复习由 FSRS 按记忆稳定性自动排。</p>') +
+      '<h3 style="margin-top:16px">错题本 / 误解（' + ((D.misconceptions || []).length) + '）</h3>' + (mis ? '<ul class="mis">' + mis + '</ul>' : '<p class="small">暂无。出现重复误解会自动记进来。</p>') + '</div></div>' +
+      '<div class="card mt"><h3>概念三分解（BKT 知识估计 · FSRS 当前检索概率）</h3><div class="tw" style="box-shadow:none;border:0"><table class="ptable"><thead><tr><th>概念</th><th>状态</th><th>p_known</th><th>R_now</th><th>迁移</th><th>下次复习</th><th>尝试</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+      '<div class="card mt"><h3>最近证据</h3><ul class="evlist">' + (ev || '<li class="small">暂无记录</li>') + '</ul></div>' +
+      '<footer class="foot">学习目标：' + esc(m.goal_title || "") + ' · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟 · 提醒 ' + esc(m.reminder_time || "20:00") + '</footer>';
+  };
+
+  /* ---------------- router & events ---------------- */
+  var ROUTES = ["home","path","atlas","scenes","compare","quiz","progress"];
+  var pendingFocus = null;
+  function currentRoute(){ var h = (location.hash || "#/home").replace(/^#\/?/, ""); return ROUTES.indexOf(h) >= 0 ? h : "home"; }
+  function render(){
+    var r = currentRoute();
+    renderNav(r);
+    var t = TITLES[r] || ["", ""];
+    $("#tbTitle").textContent = t[0]; $("#tbSub").textContent = t[1];
+    var m = (D && D.meta) || {};
+    $("#pillDay").textContent = "第 " + (m.day_no || 1) + " / " + (m.cycle_days || 30) + " 天";
+    $("#pillUpd").textContent = "数据更新 " + (D ? D.generated_at : "—");
+    $("#sideFoot").innerHTML = D ? '<b>' + esc(m.curriculum_title || "化工泵识泵") + '</b><br>第 ' + (m.day_no || 1) + ' / ' + (m.cycle_days || 30) + ' 天 · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟<br>提醒 ' + esc(m.reminder_time || "20:00") + ' · 数据 learning.db' : '等待学习数据';
+    $("#view").innerHTML = VIEWS[r] ? VIEWS[r]() : "";
+    window.scrollTo(0, 0);
+    if (pendingFocus){
+      var el = document.getElementById(pendingFocus);
+      if (el) setTimeout(function(){ el.scrollIntoView({ block: "start" }); }, 60);
+      pendingFocus = null;
+    }
+  }
+  function go(route, focus){
+    if (focus) pendingFocus = focus;
+    if (currentRoute() === route){ render(); } else { location.hash = "#/" + route; }
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target.closest("[data-go],[data-filter],[data-g],[data-cpt],[data-quiz],[data-quiz-start],[data-quiz-home],[data-opt],[data-quiz-next],[data-close],[data-close-modal]") : null;
+    if (!t) return;
+    if (t.hasAttribute("data-close-modal")){ $("#modal").classList.remove("on"); }
+    if (t.hasAttribute("data-close")){ $("#modal").classList.remove("on"); if (t.getAttribute("data-close") === "1" && !t.hasAttribute("data-go")) return; }
+    if (t.hasAttribute("data-go")){ go(t.getAttribute("data-go"), t.getAttribute("data-focus")); return; }
+    if (t.hasAttribute("data-filter")){ atlasFilter = t.getAttribute("data-filter"); render(); return; }
+    if (t.hasAttribute("data-g")){
+      var id = t.getAttribute("data-g");
+      var img = document.getElementById("main-" + id), cap = document.getElementById("cap-" + id);
+      if (img){ img.src = t.getAttribute("data-src"); }
+      if (cap){ cap.textContent = t.getAttribute("data-cap"); }
+      $$('[data-g="' + id + '"]').forEach(function(b){ b.classList.toggle("on", b === t); });
+      return;
+    }
+    if (t.hasAttribute("data-cpt")){ openConcept(t.getAttribute("data-cpt")); return; }
+    if (t.hasAttribute("data-quiz")){ startQuiz(t.getAttribute("data-quiz")); return; }
+    if (t.hasAttribute("data-quiz-start")){ startQuiz(t.getAttribute("data-quiz-start")); return; }
+    if (t.hasAttribute("data-quiz-home")){ quizState = null; render(); return; }
+    if (t.hasAttribute("data-opt")){ answerQuiz(t.getAttribute("data-opt")); return; }
+    if (t.hasAttribute("data-quiz-next")){ nextQuiz(); return; }
+  });
+  window.addEventListener("hashchange", render);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ $("#modal").classList.remove("on"); } });
+
+  /* theme */
+  (function(){
+    var saved = null; try { saved = localStorage.getItem("pump_theme"); } catch(e){}
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+    var btn = $("#themeBtn");
+    function sync(){ btn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; }
+    btn.addEventListener("click", function(){
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("pump_theme", next); } catch(e){}
+      sync();
+    });
+    sync();
+  })();
+
+  if (!location.hash) location.hash = "#/home";
+  render();
+})();
+</script>
+</body>
+</html>
