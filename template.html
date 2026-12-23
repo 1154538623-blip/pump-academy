@@ -343,6 +343,67 @@
   html[data-theme="dark"] .toast{background:#e8eef8;color:#0c1320}
   .copyline{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border-radius:9px;padding:4px 11px;font-size:13px;font-weight:700;color:var(--ink)}
   @media(max-width:920px){ .tb-go{padding:6px 10px;font-size:12px} .today-hero{padding:16px} .today-hero h2{font-size:19px} }
+  /* ---------- 网站课堂（读 → 练 → 记分） ---------- */
+  .lesson{max-width:920px}
+  .cls-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .cls-crumb{font-size:12.5px;color:var(--muted)}
+  .lesson h1.l-title{font-size:27px;line-height:1.35;margin:6px 0 10px;letter-spacing:-.01em}
+  .bigidea{background:linear-gradient(135deg,rgba(47,111,237,.10),rgba(13,148,136,.10));border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 15px;margin:0 0 14px}
+  .bigidea span{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--accent);font-weight:700;margin-bottom:3px}
+  .bigidea b{font-size:17px;line-height:1.7;font-weight:700}
+  .l-card{margin:14px 0}
+  .pts{margin:4px 0 0;padding-left:22px}
+  .pts li{font-size:17.5px;line-height:1.95;margin:7px 0}
+  .lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .lv-fig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow)}
+  .lv-fig img{display:block;width:100%;height:230px;object-fit:contain;background:#fff}
+  .lv-svg svg{display:block;width:100%;height:auto;background:var(--card)}
+  .lv-svg{padding:4px 6px;background:var(--card)}
+  .lv-wide{max-width:640px}
+  .lv-wide img{height:auto;max-height:360px}
+  .lv-fig figcaption{padding:7px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .zhint{color:var(--accent);white-space:nowrap;font-size:11.5px}
+  .lesson-prog{display:flex;align-items:center;gap:12px;margin:8px 0 16px;font-size:12.5px;color:var(--muted)}
+  .bar-track{flex:1;height:9px;border-radius:99px;background:var(--bg2);overflow:hidden}
+  .bar-track i{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#0d9488)}
+  .lesson .lq{font-size:19px;line-height:1.55;margin:6px 0 14px;font-weight:700}
+  .lopts{grid-template-columns:1fr}
+  .lopts .opt{font-size:15.5px;padding:13px 15px}
+  .cls-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .done-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center;box-shadow:var(--shadow);max-width:760px}
+  .done-emoji{font-size:44px;line-height:1}
+  .done-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .dots{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .cdot{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}
+  .cdot.ok{background:#e8f7f0;border-color:#0d8a5a;color:#0b6b47}
+  .cdot.warn{background:#fdf3e3;border-color:#d97706;color:#a86200}
+  .cdot.now{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+  html[data-theme="dark"] .cdot.ok{background:#0f2e24;color:#4ade80;border-color:#166534}
+  html[data-theme="dark"] .cdot.warn{background:#35270f;color:#fbbf24;border-color:#92400e}
+  .clist{display:flex;flex-direction:column}
+  .crow{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px dashed var(--line);cursor:pointer;flex-wrap:wrap;border-radius:9px}
+  .crow:last-child{border-bottom:none}
+  .crow:hover{background:var(--soft)}
+  .cno{width:26px;height:26px;border-radius:8px;background:var(--bg2);color:var(--muted);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+  .cmain{flex:1;min-width:180px}
+  .cmain b{display:block;font-size:14.5px;line-height:1.45}
+  .cmain .small{display:block}
+  .cgo{font-size:12px;color:var(--accent);white-space:nowrap}
+  .lightbox{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;background:rgba(6,12,24,.86);padding:24px;cursor:zoom-out}
+  .lightbox.on{display:flex}
+  .lightbox .lb-in{max-width:min(1150px,94vw);max-height:92vh;overflow:auto;text-align:center;cursor:default}
+  .lightbox img{max-width:100%;max-height:78vh;border-radius:12px;background:#fff;display:block;margin:0 auto}
+  .lightbox .lb-cap{color:#e2e8f0;font-size:13.5px;margin-top:10px}
+  .lightbox svg{width:min(1100px,92vw);height:auto;background:var(--card);border-radius:14px}
+  .lb-x{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:11px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer}
+  html.big body{font-size:16.5px}
+  html.big .pts li{font-size:20.5px}
+  html.big .lesson .lq{font-size:21px}
+  html.big .lesson .opt{font-size:17px;padding:14px 16px}
+  html.big .bigidea b{font-size:20px}
+  html.big .lesson h1.l-title{font-size:31px}
+  html.big .cmain b{font-size:16px}
+  @media(max-width:720px){ .lv-grid{grid-template-columns:1fr} .lesson h1.l-title{font-size:23px} .pts li{font-size:16.5px;line-height:1.9} .lopts .opt{font-size:15px} .lv-fig img{height:200px} }
 </style>
 </head>
 <body>
@@ -362,6 +423,7 @@
         <button class="tb-go" data-go="today" title="打开今日课堂">▶ 继续学习</button>
         <span class="pill" id="pillDay">第 0 / 30 天</span>
         <span class="pill" id="pillUpd">数据更新 —</span>
+        <button class="icon-btn" id="fontBtn" title="切换大字号">A+</button>
         <button class="icon-btn" id="themeBtn" title="切换深浅色">🌙</button>
       </div>
     </header>
@@ -370,9 +432,11 @@
 </div>
 <div class="modal" id="modal"><div class="modal-bg" data-close="1"></div><div class="modal-card" id="modalCard"></div></div>
 <div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox"><button class="lb-x" data-lb-close="1">✕</button><div class="lb-in" id="lbIn"></div></div>
 
 <script>/*__DATA__*/</script>
 <script>/*__CONTENT__*/</script>
+<script>/*__LESSONS__*/</script>
 <script>/*__SCHEMATICS__*/</script>
 <script>
 (function(){
@@ -455,16 +519,22 @@
     }).join("");
     var facts = C.company.facts.map(function(f){ return '<div class="fact"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'; }).join("");
     var photos = C.company.photos.map(function(p){ return '<figure><img src="' + p.src + '" alt="' + esc(p.cap) + '" loading="lazy"><figcaption>' + esc(p.cap) + '</figcaption></figure>'; }).join("");
+    var cst = courseStats(), cNext = nextLessonId(), cDue = dueIds().length;
+    var cNextL = cNext ? (LSN.lessons[cNext] || {}) : null;
+    var classCard = '<div class="card"><h3>📚 今日课堂 <span class="small" style="font-weight:400">· 在网页里直接上课</span></h3>' +
+      (cNextL ? '<p style="margin:6px 0 2px;font-size:15px"><b>下一课：第 ' + lessonIndex(cNext) + ' 课 · ' + esc(cNextL.title || cNext) + '</b></p><p class="small" style="margin:0 0 10px">' + esc((cNextL.points || [])[0] || "") + '</p>' : '<p style="margin:6px 0 10px"><b>🎉 ' + LSN.course.length + ' 课全部学完</b> —— 去认泵测验做综合验收吧。</p>') +
+      '<div class="row"><button class="btn go" data-go="today">▶ ' + (cNextL ? "继续学习" : "打开今日课堂") + '</button><button class="btn small line" data-go="today">今日课堂 →</button>' + (cDue ? '<span class="small">🔁 到期复习 ' + cDue + ' 个</span>' : '') + '</div>' +
+      '<div class="small mt">已学完 ' + cst.learned + ' / ' + cst.total + ' 课 · 已掌握 ' + cst.mastered + ' · 网站累计 ' + cst.minutes + ' 分钟</div></div>';
     return '' +
       '<section class="hero"><div class="hero-bg" style="background-image:url(assets/img/scenes/factory-2.webp)"></div><div class="hero-in">' +
       '<div class="kicker">自贡工业泵 · 采购学习 · 第一阶段</div>' +
       '<h1>化工泵识泵 <em>30 天</em></h1>' +
       '<p class="sub">看懂 轴流泵 / 离心泵 / 渣浆泵 的区别 —— 看到实物能认出来，放回工况能说清为什么。</p>' +
       '<div class="cta"><button class="btn go big" data-go="today">▶ 继续学习</button><button class="btn ghost" data-go="atlas">进入泵型图鉴</button><button class="btn ghost" data-go="quiz">测一测：看图认泵</button></div>' +
-      '<div class="hs"><div><b>' + dayNo + ' / ' + total + '</b>学习进度（天）</div><div><b>' + (c.mastered || 0) + ' / ' + (s.total_concepts || 0) + '</b>已掌握概念</div><div><b>' + Math.round(s.total_minutes || 0) + '′</b>累计学习</div><div><b>' + (s.streak || 0) + ' 天</b>连续学习</div></div>' +
+      '<div class="hs"><div><b>' + cst.learned + ' / ' + cst.total + '</b>网站课程已学</div><div><b>' + cst.mastered + '</b>已掌握课程</div><div><b>' + cst.due + '</b>到期复习</div><div><b>' + cst.minutes + '′</b>网站累计学习</div></div>' +
       '</div></section>' +
       '<div class="grid g2 mt">' +
-        '<div class="card"><h3>📅 今日学习 <span class="small" style="font-weight:400">· ' + esc(D && D.today ? D.today.date : "") + '</span></h3>' + planHtml + '<div class="row mt"><button class="btn go small" data-copy="继续学习">▶ 继续学习</button><button class="btn small line" data-go="today">打开今日课堂 →</button></div><div class="small mt">点「继续学习」会复制口令；回到 Hermes 对话框粘贴发送，导师就按计划开课。</div></div>' +
+        classCard +
         '<div class="card"><h3>📊 学习进度</h3><div class="row mb"><span class="badge b-g">已掌握 ' + (c.mastered || 0) + '</span><span class="badge b-a">复习中 ' + (c.review || 0) + '</span><span class="badge b-b">学习中 ' + (c.learning || 0) + '</span><span class="badge b-n">未开始 ' + (c.new || 0) + '</span></div>' + '<div class="layerbars">' + layerBars + '</div><div class="small mt">按层看：深色条 = 已开始/掌握的比例（左侧数字为已掌握 / 本层概念数）。</div></div>' +
       '</div>' +
       '<h2 class="sec">30 秒认泵口诀</h2><p class="sec-sub">先记出口方向，再看壳和叶轮 —— 点卡片去图鉴看实物。</p><div class="mnem">' + mn + '</div>' +
@@ -480,23 +550,37 @@
     }).join("") + '</ul>';
   }
 
-  /* ----- TODAY（今日课堂 · 继续学习入口） ----- */
-  var CONCEPT_LINK = {
-    pump_what: { go:"atlas", label:"泵型图鉴" },
-    pump_families: { go:"compare", label:"对比·速查：流向总表" },
-    centrifugal_id: { go:"atlas", focus:"type-centrifugal", label:"图鉴：离心泵" },
-    axial_id: { go:"atlas", focus:"type-axial", label:"图鉴：轴流泵" },
-    slurry_id: { go:"atlas", focus:"type-slurry", label:"图鉴：渣浆泵" },
-    mixed_id: { go:"atlas", focus:"type-mixed", label:"图鉴：混流泵" },
-    company_map: { go:"home", label:"首页：公司一瞥" },
-    fields_id: { go:"quiz", label:"认泵测验" },
-    market_demand: { go:"compare", label:"对比·速查：需求从哪来" },
-    market_landscape: { go:"compare", label:"对比·速查：行业格局" },
-    market_price: { go:"compare", label:"对比·速查：价格与成本" },
-    market_trends: { go:"compare", label:"对比·速查：需求趋势" },
-    market_research: { go:"compare", label:"对比·速查：信息源" },
-    recognition_drill: { go:"quiz", label:"认泵测验" }
-  };
+  /* ----- CLASSROOM（网站内学习：读 → 练 → 记分 → 排复习） ----- */
+  var LSN = window.PUMP_LESSONS || { lessons:{}, course:[] };
+  var COURSE_KEY = "pump_course_v1";
+  function todayStr(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function addDays(s, n){ var p = s.split("-").map(Number); var d = new Date(p[0], p[1] - 1, p[2] + n); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function loadCourse(){
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem(COURSE_KEY) || "null"); } catch(e){}
+    if (!st || !st.concepts) st = { concepts:{}, days:{}, minutes:0, seeded:false };
+    if (!st.seeded){
+      st.seeded = true;
+      concepts().forEach(function(k){
+        if (((k.attempts || 0) > 0 || k.label !== "new") && !st.concepts[k.id]){
+          st.concepts[k.id] = { learned:true, seeded:true, best:0, total:0, last:null, next:todayStr() };
+        }
+      });
+    }
+    return st;
+  }
+  var course = loadCourse();
+  function saveCourse(){ try { localStorage.setItem(COURSE_KEY, JSON.stringify(course)); } catch(e){} }
+  function dueIds(){ var t = todayStr(); return LSN.course.filter(function(id){ var s = course.concepts[id]; return !!(s && s.learned && s.next && s.next <= t); }); }
+  function nextLessonId(){ for (var i = 0; i < LSN.course.length; i++){ var id = LSN.course[i]; if (!(course.concepts[id] && course.concepts[id].learned)) return id; } return null; }
+  function lessonIndex(id){ return LSN.course.indexOf(id) + 1; }
+  function courseStats(){
+    var learned = 0, mastered = 0;
+    LSN.course.forEach(function(id){ var s = course.concepts[id]; if (s && s.learned){ learned++; if (s.best > 0 && s.best >= s.total) mastered++; } });
+    return { learned: learned, mastered: mastered, total: LSN.course.length, due: dueIds().length, minutes: Math.round(course.minutes || 0) };
+  }
+
+  /* 继续学习口令（可选：预览窗格直接发送 / 否则复制） */
   function copyText(text){
     function fallback(){
       try {
@@ -517,46 +601,158 @@
     var el = $("#toast"); if (!el) return;
     el.innerHTML = html; el.classList.add("on");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 3600);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 3000);
   }
-  function startLearning(){
-    try {
-      if (window.hermes && typeof window.hermes.send === "function"){
-        window.hermes.send("继续学习");
-        toast('已把 <b>「继续学习」</b> 发给导师，课程马上开始');
-        return;
-      }
-    } catch(e){}
-    copyText("继续学习").then(function(ok){
-      if (ok) toast('已复制口令 <b>「继续学习」</b><br>回到 Hermes 对话框粘贴发送，导师就开始今天的课');
-      else toast('请对 Hermes 对话框里的导师说：<b>「继续学习」</b>');
-    });
+
+  var lesson = null;
+  function startLesson(id, mode){
+    var L = LSN.lessons[id]; if (!L) return;
+    var qs = (L.questions || []).slice();
+    if (mode === "review") qs = shuffled(qs, Date.now() & 0xffff).slice(0, Math.min(2, qs.length));
+    lesson = { id:id, mode: mode || "learn", phase: (mode === "review" ? "quiz" : "read"), quiz: qs, qi:0, picked:null, answered:false, answers:[], startedAt: Date.now(), result:null };
+    if (currentRoute() === "today") render(); else location.hash = "#/today";
+    window.scrollTo(0, 0);
   }
-  VIEWS.today = function(){
-    var m = (D && D.meta) || {};
-    var plan = todayPlan();
-    var t = (D && D.today) || {};
-    var closed = t.state === "day_closed";
-    var mins = 0; plan.forEach(function(a){ mins += a.minutes || 0; });
-    var topic = plan.length ? String(plan[0].title || "").replace(/：.*$/, "") : "";
-    var steps = plan.map(function(a, i){
-      var link = CONCEPT_LINK[a.concept_id];
-      return '<li><span class="step-no">' + (i + 1) + '</span><div class="step-card"><div class="top"><span class="kind k-' + esc(a.kind) + '">' + esc(KIND[a.kind] || a.kind) + '</span><b class="t">' + esc(a.title || (conceptById(a.concept_id) || {}).title || a.concept_id) + '</b><span class="mins small" style="margin-left:auto">' + Math.round(a.minutes || 0) + ' 分钟</span></div><div class="why">' + esc(a.reason) + '</div>' + (link ? '<div class="step-links"><button class="btn small line" data-go="' + link.go + '"' + (link.focus ? ' data-focus="' + link.focus + '"' : '') + '>先看图：' + esc(link.label) + ' →</button></div>' : '') + '</div></li>';
-    }).join("");
-    var head;
-    if (closed){
-      head = '<div class="kicker">' + esc(t.date || "") + ' · 今日已收课</div><h2>✅ 今天的课已收尾（' + Math.round(t.actual_minutes || 0) + ' 分钟）</h2><p>' + esc(t.summary || "明天继续。可以先去图鉴或测验里自由复习。") + '</p>';
-    } else {
-      head = '<div class="kicker">第 ' + (m.day_no || 1) + ' 天 / ' + (m.cycle_days || 30) + ' · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟</div><h2>今日课堂' + (topic ? ' · ' + esc(topic) : '') + '</h2><p>' + (plan.length ? '共 ' + plan.length + ' 步 · 约 ' + Math.round(mins) + ' 分钟，按你的节奏来' : '今天还没有排课。对导师说「今天学什么」就会生成计划。') + '</p>';
+  function lessonAnswer(val){
+    if (!lesson || lesson.answered) return;
+    var q = lesson.quiz[lesson.qi]; var ok = String(val) === String(q.a);
+    lesson.picked = String(val); lesson.answered = true;
+    lesson.answers.push({ ok: ok, q: q.q, val: val });
+    render();
+  }
+  function lessonNext(){
+    if (!lesson) return;
+    if (lesson.qi + 1 < lesson.quiz.length){ lesson.qi++; lesson.answered = false; lesson.picked = null; render(); window.scrollTo(0, 0); return; }
+    var id = lesson.id, best = 0, total = lesson.quiz.length;
+    lesson.answers.forEach(function(a){ if (a.ok) best++; });
+    var st = course.concepts[id] || (course.concepts[id] = { learned:true, best:0, total:0 });
+    st.learned = true; st.total = total; st.best = Math.max(st.best || 0, best); st.last = todayStr();
+    if (lesson.mode === "review") st.next = best >= total ? addDays(todayStr(), 7) : addDays(todayStr(), 2);
+    else st.next = best === total ? addDays(todayStr(), 3) : (best >= total - 1 ? addDays(todayStr(), 1) : todayStr());
+    var mins = Math.max(1, Math.min(20, Math.round((Date.now() - lesson.startedAt) / 60000)));
+    course.minutes = (course.minutes || 0) + mins;
+    course.days = course.days || {};
+    var dd = course.days[todayStr()] || (course.days[todayStr()] = { minutes:0, lessons:0 });
+    dd.minutes = (dd.minutes || 0) + mins; dd.lessons = (dd.lessons || 0) + 1;
+    saveCourse();
+    lesson.result = { best: best, total: total, minutes: mins };
+    lesson.phase = "done";
+    render();
+    window.scrollTo(0, 0);
+  }
+  function lessonVisual(v){
+    if (!v) return "";
+    if (v.kind === "type"){
+      var t = null, ts = C.types || [];
+      for (var i = 0; i < ts.length; i++) if (ts[i].id === v.id) t = ts[i];
+      if (!t) return "";
+      var ph = (t.photos && t.photos[0]) || null;
+      return '<div class="lv-grid">' +
+        (ph ? '<figure class="lv-fig" data-zoom="' + ph.src + '" data-cap="' + esc(ph.cap) + '"><img src="' + ph.src + '" alt=""><figcaption><span>' + esc(ph.cap) + '</span><span class="zhint">🔍 点图放大</span></figcaption></figure>' : '') +
+        '<figure class="lv-fig" data-zoom-svg="1"><div class="lv-svg">' + S[t.id]() + '</div><figcaption><span>' + esc(t.name) + '剖视示意 · ' + esc(t.flow) + '</span><span class="zhint">🔍 点图放大</span></figcaption></figure></div>';
     }
-    return '' +
-      '<div class="today-hero"><div class="th-l">' + head + '</div>' +
-      (closed ? '<div class="th-r"><button class="btn ghost" data-go="quiz">去认泵测验 →</button></div>' : '<div class="th-r"><button class="btn go big" data-copy="继续学习">▶ 开始 · 继续学习</button><div class="hint">点按钮 = 复制口令「继续学习」。回到 Hermes 对话框粘贴发送，导师会按下面的步骤带你学、逐题批改并记入学习数据库。</div></div>') +
-      '</div>' +
-      (plan.length ? '<div class="card mt"><h3>' + (closed ? '📋 今日课程回顾' : '📋 今日计划') + ' <span class="small" style="font-weight:400">· 约 ' + Math.round(mins) + ' 分钟</span></h3><ul class="steps mt">' + steps + '</ul></div>' : '') +
-      '<div class="grid g2 mt"><div class="card"><h3>怎么开课（3 步）</h3><ul class="id-list"><li>① 点上面的 <b>▶ 继续学习</b>（或复制口令 <span class="copyline">继续学习</span>）</li><li>② 回到 Hermes 对话，粘贴发送 → 导师按今日计划开讲、批改、记分</li><li>③ 学完说「收课」，回来刷新本页，进度自动更新</li></ul><div class="small mt">网站负责「看」和「查」；带学、批改、记分在 Hermes 对话里完成。</div><div class="row mt"><button class="btn go small" data-copy="继续学习">📋 复制口令「继续学习」</button></div></div>' +
-      '<div class="card"><h3>不想等导师？先自己过一遍</h3><p class="small">今日课程对应的看图材料都在图鉴里（实物照片 + 剖视示意 + 30 秒识别要点）；想先热身就做 20 题认泵测验。</p><div class="row mt"><button class="btn small line" data-go="atlas">泵型图鉴 →</button><button class="btn small line" data-go="scenes">实际工况 →</button><button class="btn small line" data-go="quiz">认泵测验 →</button></div></div></div>' +
-      '<footer class="foot">今日计划来自 learning.db（' + esc(D ? D.generated_at : "") + '）· 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟 · 提醒 ' + esc(m.reminder_time || "20:00") + '</footer>';
+    if (v.kind === "scene"){
+      var sc = null, ss = C.scenes || [];
+      for (var j = 0; j < ss.length; j++) if (ss[j].id === v.id) sc = ss[j];
+      if (!sc) return "";
+      return '<div class="lv-grid">' +
+        '<figure class="lv-fig" data-zoom="' + sc.photo + '" data-cap="' + esc(sc.photoCap) + '"><img src="' + sc.photo + '" alt=""><figcaption><span>' + esc(sc.photoCap) + '</span><span class="zhint">🔍 点图放大</span></figcaption></figure>' +
+        '<figure class="lv-fig" data-zoom-svg="1"><div class="lv-svg">' + S[sc.diagram]() + '</div><figcaption><span>' + esc(sc.short) + ' · 流程示意</span><span class="zhint">🔍 点图放大</span></figcaption></figure></div>';
+    }
+    if (v.kind === "img"){
+      return '<figure class="lv-fig lv-wide" data-zoom="' + v.src + '" data-cap="' + esc(v.cap || "") + '"><img src="' + v.src + '" alt=""><figcaption><span>' + esc(v.cap || "") + '</span><span class="zhint">🔍 点图放大</span></figcaption></figure>';
+    }
+    return "";
+  }
+  function openLightbox(html){ var lb = $("#lightbox"); if (!lb) return; $("#lbIn").innerHTML = html; lb.classList.add("on"); }
+  function closeLightbox(){ var lb = $("#lightbox"); if (lb) lb.classList.remove("on"); }
+
+  function renderLessonScreen(){
+    var L = LSN.lessons[lesson.id];
+    if (!L){ lesson = null; return VIEWS.today(); }
+    var idx = lessonIndex(lesson.id);
+    var back = '<div class="cls-top"><button class="btn small line" data-class-home="1">← 今日课堂</button><span class="cls-crumb">' + esc(L.kicker || ("第 " + idx + " 课")) + ' · ' + (lesson.mode === "review" ? "复习" : "第 " + idx + " / " + LSN.course.length + " 课") + '</span></div>';
+    if (lesson.phase === "read"){
+      var pts = (L.points || []).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("");
+      var fig = lessonVisual(L.visual);
+      return '<article class="lesson">' + back +
+        '<h1 class="l-title">' + esc(L.title || (conceptById(lesson.id) || {}).title || "") + '</h1>' +
+        '<div class="bigidea"><span>一句话记住</span><b>' + esc(L.one) + '</b></div>' +
+        fig +
+        '<div class="card l-card"><h3>要点</h3><ul class="pts">' + pts + '</ul></div>' +
+        (L.confuse ? '<div class="note warn"><b>易混提醒：</b>' + esc(L.confuse) + '</div>' : "") +
+        '<div class="cls-actions"><button class="btn go big" data-read-done="1">我读完了 → 练一练（' + lesson.quiz.length + ' 题）</button>' + (L.quizCta ? '<button class="btn line big" data-go="quiz">去认泵测验（20 题）→</button>' : '') + '<button class="btn line" data-class-home="1">先退出</button></div>' +
+        '</article>';
+    }
+    if (lesson.phase === "quiz"){
+      var q = lesson.quiz[lesson.qi];
+      var pick = lesson.picked;
+      var opts = q.opts.map(function(o, i){
+        var cls = "";
+        if (lesson.answered){ if (String(i) === String(q.a)) cls = " correct"; else if (String(i) === String(pick)) cls = " wrong"; }
+        return '<button class="opt' + cls + '" ' + (lesson.answered ? "disabled " : "") + 'data-lans="' + i + '"><span class="k">' + "ABCD"[i] + '</span>' + esc(o) + '</button>';
+      }).join("");
+      var fb = "";
+      if (lesson.answered){
+        var ok = String(pick) === String(q.a);
+        fb = '<div class="qfb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "答对了 ✓" : "答错了 ✗ · 正确答案 " + "ABCD"[q.a] + "：" + esc(q.opts[q.a])) + '</b>' + esc(q.why || "") + '</div>' +
+          '<div class="cls-actions"><button class="btn go big" data-lnext="1">' + (lesson.qi + 1 < lesson.quiz.length ? "下一题 →" : "看结果 →") + '</button></div>';
+      }
+      return '<article class="lesson">' + back +
+        '<div class="lesson-prog"><div class="bar-track"><i style="width:' + Math.round(lesson.qi / lesson.quiz.length * 100) + '%"></i></div><span>' + (lesson.mode === "review" ? "复习" : "练一练") + ' · 第 ' + (lesson.qi + 1) + ' / ' + lesson.quiz.length + ' 题</span></div>' +
+        '<h2 class="lq">' + esc(q.q) + '</h2>' +
+        '<div class="opts lopts">' + opts + '</div>' + fb + '</article>';
+    }
+    var r = lesson.result || { best:0, total:0, minutes:1 };
+    var pv = r.total ? Math.round(r.best / r.total * 100) : 0;
+    var st = course.concepts[lesson.id] || {};
+    var nextId = nextLessonId();
+    var Ln = lesson.mode === "review" ? "复习" : "本课";
+    var msg = pv === 100 ? "全对！这个知识点掌握了。" : (pv >= 60 ? "及格，已安排近期复习巩固。" : "别急，已经记下，稍后再来一遍就会了。");
+    var btns = "";
+    if (lesson.mode !== "review"){
+      if (pv < 60) btns += '<button class="btn line big" data-relearn="' + lesson.id + '">再读一遍本课</button>';
+      if (nextId && nextId !== lesson.id) btns += '<button class="btn go big" data-start-lesson="' + nextId + '" data-mode="learn">下一课：' + esc((LSN.lessons[nextId] || {}).short || (LSN.lessons[nextId] || {}).title || "") + ' →</button>';
+    }
+    var due = dueIds();
+    if (due.length) btns += '<button class="btn line big" data-start-lesson="' + due[0] + '" data-mode="review">🔁 复习：' + esc((LSN.lessons[due[0]] || {}).short || due[0]) + ' →</button>';
+    btns += '<button class="btn line big" data-class-home="1">← 回到今日课堂</button>';
+    return '<article class="lesson">' + back +
+      '<div class="done-card"><div class="done-emoji">' + (pv === 100 ? "🎉" : (pv >= 60 ? "👍" : "💪")) + '</div>' +
+      '<h1 class="l-title">' + Ln + '完成 · ' + r.best + ' / ' + r.total + ' 题</h1>' +
+      '<p class="small">' + esc(msg) + ' · 用时约 ' + r.minutes + ' 分钟 · 下次复习 ' + esc(st.next || "—") + '</p>' +
+      '<div class="done-actions">' + btns + '</div></div></article>';
+  }
+
+  VIEWS.today = function(){
+    if (lesson) return renderLessonScreen();
+    var cs = courseStats(); var nextId = nextLessonId(); var due = dueIds();
+    var dots = LSN.course.map(function(id, i){
+      var s = course.concepts[id] || {};
+      var cls = s.learned ? (s.best >= s.total && s.total > 0 ? "ok" : "warn") : "";
+      if (id === nextId) cls += " now";
+      return '<button class="cdot ' + cls + '" data-open-lesson="' + id + '" title="' + esc((LSN.lessons[id] || {}).title || id) + '">' + (i + 1) + '</button>';
+    }).join("");
+    var nextL = nextId ? (LSN.lessons[nextId] || {}) : null;
+    var heroInner, heroBtn;
+    if (nextL){
+      heroInner = '<div class="kicker">网站课堂 · 共 ' + LSN.course.length + ' 课 · 已学完 ' + cs.learned + ' 课</div><h2>下一课：' + esc(nextL.title || nextId) + '</h2><p>' + esc((nextL.points || [])[0] || "") + '</p>';
+      heroBtn = '<button class="btn go big" data-start-lesson="' + nextId + '" data-mode="learn">▶ 继续学习 · 第 ' + lessonIndex(nextId) + ' 课</button>';
+    } else {
+      heroInner = '<div class="kicker">网站课堂 · 共 ' + LSN.course.length + ' 课</div><h2>🎉 ' + LSN.course.length + ' 课全部学完</h2><p>去「认泵测验」做综合验收；到期的课程记得复习。</p>';
+      heroBtn = '';
+    }
+    var dueBtn = due.length ? '<button class="btn line big" data-start-lesson="' + due[0] + '" data-mode="review">🔁 到期复习（' + due.length + '）</button>' : '';
+    var hint = '<div class="hint">点「继续学习」直接在网页里上课：读要点 → 看实物图和剖视图（点图可放大）→ 做题 → 自动记分、安排复习。进度保存在本机浏览器。</div>';
+    var rows = LSN.course.map(function(id, i){
+      var L = LSN.lessons[id] || {}; var s = course.concepts[id] || {};
+      var badge = s.learned ? (s.best >= s.total && s.total > 0 ? '<span class="badge b-g">已掌握</span>' : '<span class="badge b-a">待巩固</span>') : '<span class="badge b-n">未学</span>';
+      return '<div class="crow" data-open-lesson="' + id + '"><span class="cno">' + (i + 1) + '</span><div class="cmain"><b>' + esc(L.title || id) + '</b><span class="small">' + esc(L.kicker || "") + (s.learned && s.next ? ' · 下次复习 ' + esc(s.next) : '') + '</span></div>' + badge + (s.learned && s.total ? '<span class="small">' + s.best + '/' + s.total + '</span>' : '') + '<span class="cgo">' + (s.learned ? '复习 / 重学 →' : '开始 →') + '</span></div>';
+    }).join("");
+    return '<div class="today-hero"><div class="th-l">' + heroInner + '</div><div class="th-r">' + heroBtn + dueBtn + hint + '</div></div>' +
+      '<div class="card mt"><div class="row sp"><h3 style="margin:0">📈 课程进度 <span class="small" style="font-weight:400">· 已学完 ' + cs.learned + ' / ' + cs.total + ' · 已掌握 ' + cs.mastered + ' · 网站累计 ' + cs.minutes + ' 分钟</span></h3><span class="small">点圆点或课程行开始</span></div><div class="dots">' + dots + '</div></div>' +
+      '<div class="card mt"><h3>📚 全部课程（' + LSN.course.length + ' 课）</h3><div class="clist">' + rows + '</div></div>' +
+      '<div class="note mt">记录存在这台设备的浏览器（localStorage），换设备不同步；想清空可在「我的进度」页底部点「重置网站课程进度」。想找导师聊着学也可以说「继续学习」。</div>';
   };
 
   /* ----- PATH ----- */
@@ -620,7 +816,7 @@
     var main = photos[0] || null;
     var gal;
     if (main){
-      gal = '<div class="photo-card"><div class="photo-main"><img id="main-' + t.id + '" src="' + main.src + '" alt="' + esc(main.cap) + '"></div>' +
+      gal = '<div class="photo-card"><div class="photo-main"><img id="main-' + t.id + '" src="' + main.src + '" alt="' + esc(main.cap) + '" data-zoom="' + main.src + '" data-cap="' + esc(main.cap) + '" style="cursor:zoom-in" title="点击放大"></div>' +
         '<div class="photo-cap" id="cap-' + t.id + '">' + esc(main.cap) + '</div>' +
         '<div class="thumbs">' + photos.map(function(p, i){ return '<button class="' + (i === 0 ? "on" : "") + '" data-g="' + t.id + '" data-src="' + p.src + '" data-cap="' + esc(p.cap) + '"><img src="' + p.src + '" alt=""></button>'; }).join("") + '</div></div>';
     } else {
@@ -637,7 +833,7 @@
       '<div class="type-grid">' +
         '<div>' + gal + '<div class="note" style="margin-top:12px"><b>识别易混提醒：</b>' + esc(t.confuse) + '</div>' + (t.story ? '<div class="note warn">🏆 ' + esc(t.story) + '</div>' : '') + '</div>' +
         '<div>' +
-          '<div class="schematic">' + S[t.id]() + '<div class="sch-cap">' + esc(t.name) + '剖视示意（原创）· ' + esc(t.flow) + '</div></div>' +
+          '<div class="schematic" data-zoom-svg="1" style="cursor:zoom-in" title="点击放大">' + S[t.id]() + '<div class="sch-cap">' + esc(t.name) + '剖视示意（原创）· ' + esc(t.flow) + '</div></div>' +
           '<div class="card"><h3>30 秒识别要点</h3><ul class="id-list">' + ident + '</ul></div>' +
         '</div>' +
       '</div>' +
@@ -658,8 +854,8 @@
       html += '<article class="scene" id="scene-' + sc.id + '">' +
         '<div class="scene-head"><h3>' + esc(sc.title) + '</h3>' + sc.tags.map(function(t){ return '<span class="badge ' + TONE[sc.tone] + '">' + esc(t) + '</span>'; }).join("") + '<span class="small" style="margin-left:auto">→ <a href="#/atlas" data-go="atlas" data-focus="type-' + sc.type + '">去图鉴看同型</a></span></div>' +
         '<div class="scene-top">' +
-          '<figure class="photo-card" style="margin:0"><div class="photo-main"><img src="' + sc.photo + '" alt="' + esc(sc.photoCap) + '"></div><figcaption class="photo-cap">' + esc(sc.photoCap) + '</figcaption></figure>' +
-          '<div class="schematic" style="margin-bottom:0">' + S[sc.diagram]() + '<div class="sch-cap">' + esc(sc.short) + ' · 流程示意（原创）</div></div>' +
+          '<figure class="photo-card" style="margin:0"><div class="photo-main"><img src="' + sc.photo + '" alt="' + esc(sc.photoCap) + '" data-zoom="' + sc.photo + '" data-cap="' + esc(sc.photoCap) + '" style="cursor:zoom-in" title="点击放大"></div><figcaption class="photo-cap">' + esc(sc.photoCap) + '</figcaption></figure>' +
+          '<div class="schematic" data-zoom-svg="1" style="margin-bottom:0;cursor:zoom-in" title="点击放大">' + S[sc.diagram]() + '<div class="sch-cap">' + esc(sc.short) + ' · 流程示意（原创）</div></div>' +
         '</div>' +
         '<div class="scene-grid">' +
           '<div><h5>工况特点</h5><dl>' + sc.conditions.map(function(c){ return '<dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd>'; }).join("") + '</dl></div>' +
@@ -795,6 +991,11 @@
   VIEWS.progress = function(){
     if (!D) return '<div class="card"><p>还没有学习数据。</p></div>';
     var s = stats(), m = D.meta || {}, c = s.counts || {};
+    var cst = courseStats();
+    var crow = LSN.course.map(function(id, i){ var LL = LSN.lessons[id] || {}; var st = course.concepts[id] || {};
+      return '<tr><td class="small">' + (i + 1) + '</td><td><b>' + esc(LL.title || id) + '</b></td><td>' + (st.learned ? (st.best >= st.total && st.total > 0 ? '<span class="badge b-g">已掌握</span>' : '<span class="badge b-a">待巩固</span>') : '<span class="badge b-n">未学</span>') + '</td><td class="small">' + (st.total ? (st.best || 0) + '/' + st.total : '—') + '</td><td class="small">' + esc(st.last || '—') + '</td><td class="small">' + esc(st.next || '—') + '</td></tr>';
+    }).join("");
+    var courseBlock = '<div class="card" id="courseProgress"><h3>📚 网站课堂进度 <span class="small" style="font-weight:400">· 保存在本机浏览器</span></h3><div class="grid g4"><div class="stat"><b>' + cst.learned + ' / ' + cst.total + '</b><span>已学完课程</span></div><div class="stat"><b>' + cst.mastered + '</b><span>已掌握（满分）</span></div><div class="stat"><b>' + cst.due + '</b><span>到期复习</span></div><div class="stat"><b>' + cst.minutes + '′</b><span>网站累计分钟</span></div></div><div class="tw mt" style="box-shadow:none;border:0"><table class="ptable"><thead><tr><th>#</th><th>课程</th><th>状态</th><th>最好成绩</th><th>上次学习</th><th>下次复习</th></tr></thead><tbody>' + crow + '</tbody></table></div><div class="row mt"><button class="btn small line" data-reset-course="1">重置网站课程进度</button><span class="small">下面的统计来自导师对话（learning.db），与网站课堂是两套记录。</span></div></div>';
     var rows = concepts().map(function(k){
       var lm = LABEL[k.label] || ["未开始","b-n"];
       return '<tr><td><b>' + esc(k.title) + '</b><div class="small">' + esc(k.layer_label || "") + '</div></td><td><span class="badge ' + lm[1] + '">' + lm[0] + '</span></td><td>' + bar(k.p, "#2f6fed") + '</td><td>' + bar(k.r, "#0d8a5a") + '</td><td class="small">' + (k.transfer ? "✓" : "—") + '</td><td class="small">' + esc(k.due || "—") + '</td><td class="small">' + (k.attempts || 0) + '</td></tr>';
@@ -805,7 +1006,7 @@
       return '<li><span class="t">' + esc(e.ts) + '</span><span class="kind k-' + esc(e.activity) + '">' + esc(KIND[e.activity] || e.activity) + '</span><span><b>' + esc(e.concept_title) + '</b></span><span class="s">' + e.score.toFixed(2) + '</span></li>';
     }).join("");
     var mis = (D.misconceptions || []).map(function(x){ return '<li><b>' + esc(x.concept_title) + '</b>：' + esc(x.description) + (x.seen_count > 1 ? ' <span class="badge b-r">×' + x.seen_count + '</span>' : '') + '</li>'; }).join("");
-    return '<p class="sec-sub">数据来自 <b>learning.db</b> · 生成于 ' + esc(D.generated_at) + '。每次在对话里收课 / 刷新 dashboard，这里会自动更新。</p>' +
+    return courseBlock + '<p class="sec-sub">数据来自 <b>learning.db</b> · 生成于 ' + esc(D.generated_at) + '。每次在对话里收课 / 刷新 dashboard，这里会自动更新。</p>' +
       '<div class="grid g4">' +
         '<div class="stat"><b>' + (c.mastered || 0) + ' / ' + (s.total_concepts || 0) + '</b><span>已掌握</span></div>' +
         '<div class="stat"><b>' + Math.round(s.total_minutes || 0) + '′</b><span>累计学习分钟</span></div>' +
@@ -831,8 +1032,13 @@
     var m = (D && D.meta) || {};
     $("#tbTitle").textContent = t[0]; $("#tbSub").textContent = t[1];
     if (r === "today"){
-      var pl = todayPlan(), ms = 0; pl.forEach(function(a){ ms += a.minutes || 0; });
-      $("#tbSub").textContent = "第 " + (m.day_no || 1) + " 天" + (pl.length ? " · " + pl.length + " 步 · 约 " + Math.round(ms) + " 分钟 · 点「继续学习」复制口令给导师" : " · 今日未排课");
+      if (lesson){
+        var LL = LSN.lessons[lesson.id] || {};
+        $("#tbSub").textContent = "正在上课 · " + (LL.short || LL.title || lesson.id) + " · " + (lesson.phase === "read" ? "读要点" : lesson.phase === "quiz" ? "第 " + (lesson.qi + 1) + " / " + lesson.quiz.length + " 题" : "完成");
+      } else {
+        var cst2 = courseStats();
+        $("#tbSub").textContent = "网站内学习 · 已学完 " + cst2.learned + " / " + cst2.total + " 课" + (cst2.due ? " · 到期复习 " + cst2.due : "");
+      }
     }
     $("#pillDay").textContent = "第 " + (m.day_no || 1) + " / " + (m.cycle_days || 30) + " 天";
     $("#pillUpd").textContent = "数据更新 " + (D ? D.generated_at : "—");
@@ -850,17 +1056,37 @@
     if (currentRoute() === route){ render(); } else { location.hash = "#/" + route; }
   }
   document.addEventListener("click", function(ev){
-    var t = ev.target.closest ? ev.target.closest("[data-go],[data-filter],[data-g],[data-cpt],[data-quiz],[data-quiz-start],[data-quiz-home],[data-opt],[data-quiz-next],[data-close],[data-close-modal],[data-copy]") : null;
+    var t = ev.target.closest ? ev.target.closest("[data-go],[data-filter],[data-g],[data-cpt],[data-quiz],[data-quiz-start],[data-quiz-home],[data-opt],[data-quiz-next],[data-close],[data-close-modal],[data-start-lesson],[data-open-lesson],[data-read-done],[data-lans],[data-lnext],[data-relearn],[data-class-home],[data-zoom],[data-zoom-svg],[data-lb-close],[data-reset-course]") : null;
     if (!t) return;
     if (t.hasAttribute("data-close-modal")){ $("#modal").classList.remove("on"); }
     if (t.hasAttribute("data-close")){ $("#modal").classList.remove("on"); if (t.getAttribute("data-close") === "1" && !t.hasAttribute("data-go")) return; }
-    if (t.hasAttribute("data-copy")){ startLearning(); return; }
+    if (t.hasAttribute("data-start-lesson")){ startLesson(t.getAttribute("data-start-lesson"), t.getAttribute("data-mode") || "learn"); return; }
+    if (t.hasAttribute("data-open-lesson")){
+      var oid = t.getAttribute("data-open-lesson");
+      var os = course.concepts[oid];
+      startLesson(oid, os && os.learned ? "review" : "learn");
+      return;
+    }
+    if (t.hasAttribute("data-read-done")){ if (lesson){ if (lesson.quiz.length){ lesson.phase = "quiz"; render(); window.scrollTo(0, 0); } else { lessonNext(); } } return; }
+    if (t.hasAttribute("data-lans")){ lessonAnswer(t.getAttribute("data-lans")); return; }
+    if (t.hasAttribute("data-lnext")){ lessonNext(); return; }
+    if (t.hasAttribute("data-relearn")){ startLesson(t.getAttribute("data-relearn"), "learn"); return; }
+    if (t.hasAttribute("data-class-home")){ lesson = null; if (currentRoute() === "today"){ render(); } else { location.hash = "#/today"; } window.scrollTo(0, 0); return; }
+    if (t.hasAttribute("data-zoom")){ openLightbox('<img src="' + t.getAttribute("data-zoom") + '" alt=""><div class="lb-cap">' + esc(t.getAttribute("data-cap") || "") + '</div>'); return; }
+    if (t.hasAttribute("data-zoom-svg")){ var sv = t.querySelector("svg"); if (!sv && t.parentNode){ sv = t.parentNode.querySelector("svg"); } openLightbox(sv ? sv.outerHTML : ""); return; }
+    if (t.hasAttribute("data-lb-close")){ closeLightbox(); return; }
+    if (t.hasAttribute("data-reset-course")){
+      if (window.confirm("清空网站课堂进度？已学记录和复习安排都会重置。")){
+        course = { concepts:{}, days:{}, minutes:0, seeded:true }; saveCourse(); lesson = null; render();
+      }
+      return;
+    }
     if (t.hasAttribute("data-go")){ go(t.getAttribute("data-go"), t.getAttribute("data-focus")); return; }
     if (t.hasAttribute("data-filter")){ atlasFilter = t.getAttribute("data-filter"); render(); return; }
     if (t.hasAttribute("data-g")){
       var id = t.getAttribute("data-g");
       var img = document.getElementById("main-" + id), cap = document.getElementById("cap-" + id);
-      if (img){ img.src = t.getAttribute("data-src"); }
+      if (img){ img.src = t.getAttribute("data-src"); img.setAttribute("data-zoom", t.getAttribute("data-src")); img.setAttribute("data-cap", t.getAttribute("data-cap") || ""); }
       if (cap){ cap.textContent = t.getAttribute("data-cap"); }
       $$('[data-g="' + id + '"]').forEach(function(b){ b.classList.toggle("on", b === t); });
       return;
@@ -873,7 +1099,8 @@
     if (t.hasAttribute("data-quiz-next")){ nextQuiz(); return; }
   });
   window.addEventListener("hashchange", render);
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ $("#modal").classList.remove("on"); } });
+  document.addEventListener("click", function(e){ if (e.target && e.target.id === "lightbox"){ closeLightbox(); } });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ $("#modal").classList.remove("on"); closeLightbox(); } });
 
   /* theme */
   (function(){
@@ -885,6 +1112,20 @@
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("pump_theme", next); } catch(e){}
+      sync();
+    });
+    sync();
+  })();
+
+  /* font size toggle */
+  (function(){
+    var saved = null; try { saved = localStorage.getItem("pump_font"); } catch(e){}
+    if (saved === "big") document.documentElement.classList.add("big");
+    var btn = $("#fontBtn");
+    function sync(){ btn.textContent = document.documentElement.classList.contains("big") ? "A−" : "A+"; }
+    btn.addEventListener("click", function(){
+      var big = document.documentElement.classList.toggle("big");
+      try { localStorage.setItem("pump_font", big ? "big" : "normal"); } catch(e){}
       sync();
     });
     sync();

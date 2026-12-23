@@ -1,5 +1,5 @@
 window.PUMP_DATA = {
- "generated_at": "2026-12-23 03:04",
+ "generated_at": "2026-12-23 20:49",
  "meta": {
   "goal_title": "一个月认泵 + 懂市场：看到泵能认出类型、说出区别与需求（自贡工业泵 · 采购）",
   "curriculum": "custom",
@@ -25,13 +25,13 @@ window.PUMP_DATA = {
    {
     "id": "pump_families",
     "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系",
-    "overdue_days": 0.15,
+    "overdue_days": 0.89,
     "r": 0.755
    },
    {
     "id": "axial_id",
     "title": "认出轴流泵：长什么样、干什么用",
-    "overdue_days": 0.14,
+    "overdue_days": 0.88,
     "r": 0.919
    }
   ],
@@ -71,7 +71,7 @@ window.PUMP_DATA = {
  },
  "today": {
   "date": "2026-12-23",
-  "state": null,
+  "state": "planned",
   "actual_minutes": 0.0,
   "summary": "",
   "plan": [
@@ -79,14 +79,14 @@ window.PUMP_DATA = {
     "kind": "retrieval",
     "concept_id": "pump_families",
     "minutes": 2.0,
-    "reason": "FSRS 到期（逾期 0.2 天，当前检索概率 0.75）；先无提示回忆",
+    "reason": "FSRS 到期（逾期 0.9 天，当前检索概率 0.75）；先无提示回忆",
     "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
    },
    {
     "kind": "retrieval",
     "concept_id": "axial_id",
     "minutes": 2.0,
-    "reason": "FSRS 到期（逾期 0.1 天，当前检索概率 0.92）；先无提示回忆",
+    "reason": "FSRS 到期（逾期 0.8 天，当前检索概率 0.92）；先无提示回忆",
     "title": "认出轴流泵：长什么样、干什么用"
    },
    {
