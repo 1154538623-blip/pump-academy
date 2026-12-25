@@ -387,5 +387,41 @@ window.PUMP_SVG = (function () {
     return svg(640, 396, p, inner);
   }
 
-  return { centrifugal, axial, mixed, slurry, evap, process, fgd, mine, water, system };
+  /* =============== 第 11 课：全生命周期成本对比（示例算例） =============== */
+  function tco() {
+    const p = "tc" + (++n);
+    const S = 4; // px per 万元
+    const x0 = 150;
+    const rows = [
+      { name: "A 方案（报价低）", buy: 8, elec: 90, wear: 5, y: 118, color: "var(--sv-accent)" },
+      { name: "B 方案（效率高）", buy: 9.5, elec: 84, wear: 3, y: 208, color: "var(--sv-teal)" },
+    ];
+    const bar = rows.map(r => {
+      const w1 = r.buy * S, w2 = r.elec * S, w3 = r.wear * S;
+      const total = r.buy + r.elec + r.wear;
+      return `
+        <rect x="${x0 - 118}" y="${r.y}" width="10" height="46" rx="3" fill="${r.color}"/>
+        <text x="${x0 - 102}" y="${r.y + 20}" class="sv-t2">${r.name}</text>
+        <text x="${x0 - 102}" y="${r.y + 40}" class="sv-sub">5 年总成本 ${total} 万</text>
+        <rect x="${x0}" y="${r.y}" width="${w1}" height="46" fill="#2563eb"/>
+        <rect x="${x0 + w1}" y="${r.y}" width="${w2}" height="46" fill="#d97706"/>
+        <rect x="${x0 + w1 + w2}" y="${r.y}" width="${w3}" height="46" fill="#64748b"/>
+        <text x="${x0 + w1 + w2 / 2}" y="${r.y + 28}" text-anchor="middle" fill="#fff" class="sv-sub">5 年电费 ${r.elec} 万</text>
+        <text x="${x0 + w1 + w2 + w3 + 8}" y="${r.y + 29}" class="sv-t2">${total} 万</text>`;
+    }).join("");
+    const legend = `
+      <rect x="150" y="44" width="14" height="14" rx="3" fill="#2563eb"/><text x="170" y="56" class="sv-sub">采购价</text>
+      <rect x="240" y="44" width="14" height="14" rx="3" fill="#d97706"/><text x="260" y="56" class="sv-sub">5 年电费</text>
+      <rect x="340" y="44" width="14" height="14" rx="3" fill="#64748b"/><text x="360" y="56" class="sv-sub">5 年易损件 + 停机</text>`;
+    const inner = `
+      ${legend}
+      ${bar}
+      ${label(30, 300, "采购价：A 8.0 万 / B 9.5 万；年电费：A 18.0 万 / B 16.8 万；易损件 + 停机 5 年：A 5.0 万 / B 3.0 万", "start", "sv-sub")}
+      ${label(320, 340, "示例算例（非真实报价）：B 采购价贵 1.5 万，但 5 年总成本反而省 6.5 万", "middle", "sv-cap")}
+      ${label(320, 362, "年运行 6000 h · 电价 0.6 元/度 —— 便宜但费电、易损件勤的泵，全生命周期总账更贵", "middle", "sv-sub")}
+    `;
+    return svg(640, 380, p, inner);
+  }
+
+  return { centrifugal, axial, mixed, slurry, evap, process, fgd, mine, water, system, tco };
 })();

@@ -1,5 +1,5 @@
 window.PUMP_DATA = {
- "generated_at": "2026-12-26 01:29",
+ "generated_at": "2026-12-26 01:32",
  "meta": {
   "goal_title": "一个月认泵 + 懂市场：看到泵能认出类型、说出区别与需求（自贡工业泵 · 采购）",
   "curriculum": "custom",
@@ -31,7 +31,7 @@ window.PUMP_DATA = {
    {
     "id": "axial_id",
     "title": "认出轴流泵：长什么样、干什么用",
-    "overdue_days": 3.07,
+    "overdue_days": 3.08,
     "r": 0.81
    }
   ],
