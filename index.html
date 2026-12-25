@@ -404,6 +404,95 @@
   html.big .lesson h1.l-title{font-size:31px}
   html.big .cmain b{font-size:16px}
   @media(max-width:720px){ .lv-grid{grid-template-columns:1fr} .lesson h1.l-title{font-size:23px} .pts li{font-size:16.5px;line-height:1.9} .lopts .opt{font-size:15px} .lv-fig img{height:200px} }
+  /* ---------- 实战案例库 ---------- */
+  .case-steps{display:flex;flex-wrap:wrap;gap:8px}
+  .case-steps span{font-size:12.5px;background:var(--soft);border-radius:999px;padding:4px 11px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .chip.on{border-color:var(--accent);color:var(--accent);background:var(--soft);font-weight:700}
+  .chip span{color:var(--muted);font-size:11px}
+  .case-card{cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+  .case-card:hover{border-color:var(--accent);box-shadow:0 4px 18px rgba(16,24,40,.07)}
+  .case-card h3{font-size:17px;margin:6px 0 6px}
+  .case-no{display:inline-grid;place-items:center;min-width:38px;height:22px;padding:0 8px;border-radius:7px;background:var(--soft);color:var(--accent);font-size:11.5px;font-weight:800}
+  .case-no.big{font-size:15px;height:46px;min-width:58px;border-radius:12px;flex:none}
+  .case-sum{margin:0 0 8px;flex:1}
+  .case-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .case-done{font-size:12.5px;margin-top:9px;padding:4px 9px;border-radius:8px;align-self:flex-start}
+  .case-done.good,.judge-res.good,.real-tag.good,.vb.ok,.pick.ok{background:#e8f7f0;color:#0b6b47}
+  .case-done.part,.real-tag.off{background:#fdf1e3;color:#9a5a08}
+  .case-done.part{border-radius:8px;font-size:12.5px;margin-top:9px;padding:4px 9px;align-self:flex-start}
+  .case-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .case-crumb{font-size:12.5px;color:var(--muted)}
+  .case-head{display:flex;gap:12px;align-items:center}
+  .case-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+  .case-photo{margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg2);cursor:zoom-in}
+  .case-photo img{display:block;width:100%;height:116px;object-fit:cover;transition:.2s}
+  .case-photo:hover img{transform:scale(1.04)}
+  .case-photo figcaption{font-size:11.5px;color:var(--muted);padding:5px 7px;line-height:1.45}
+  .case-docs{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .doc-row{display:flex;gap:10px;padding:8px 11px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .doc-row:last-child{border-bottom:0}
+  .dk{flex:none;width:78px;color:var(--muted);font-size:12px;padding-top:2px}
+  .dv{flex:1;min-width:0}
+  .pick-list{display:flex;flex-direction:column;gap:6px}
+  .pick{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:9px 12px;font-size:13.8px;font-weight:600;transition:.12s}
+  .pick .pk{width:20px;height:20px;border-radius:6px;background:var(--bg2);color:var(--muted);display:grid;place-items:center;font-size:12px;flex:none}
+  .pick:hover{border-color:var(--accent)}
+  .pick.on{background:var(--soft);border-color:var(--accent)}
+  .pick.ok{border-color:#0d8a5a}
+  .pick.no,.pick.miss{border-color:#b93a2b;background:#fdecea;color:#9c2f22;border-style:solid}
+  .pick.miss{background:transparent;border-style:dashed;border-color:var(--amber);color:var(--amber)}
+  .pick em{font-style:normal;font-size:11px;margin-left:auto;flex:none}
+  .pnote{font-size:12.5px;color:var(--muted);padding:0 4px 4px 33px;line-height:1.55}
+  .pnote.warn{color:var(--amber)}
+  .sc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+  .sc-k{flex:1 1 220px;min-width:180px;display:flex;flex-direction:column}
+  .sc-btns{display:flex;gap:4px}
+  .sb{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:700}
+  .sb:hover{border-color:var(--accent)}
+  .sb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .real-tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;flex:none}
+  .sc-total{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px}
+  .judge-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .jl{width:66px;font-size:12.5px;color:var(--muted);flex:none}
+  .jbs{display:flex;gap:6px;flex-wrap:wrap}
+  .vb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
+  .vb.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+  .vb.ok{border-color:#0d8a5a}
+  .vb.no{background:#fdecea;border-color:#b93a2b;color:#9c2f22}
+  .truth-box{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);font-size:13.5px}
+  .tb-row{display:flex;gap:10px;align-items:baseline;margin-bottom:4px;flex-wrap:wrap}
+  .mis-card{border-left:4px solid var(--amber)}
+  .mis-card h4{margin:6px 0 10px;font-size:16px}
+  .mis-row{display:flex;gap:10px;margin-top:8px;font-size:13.8px}
+  .ml{flex:none;width:60px;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 0;text-align:center;height:fit-content;margin-top:2px}
+  .ml.bad{background:#fdecea;color:#9c2f22}.ml.good{background:#e8f7f0;color:#0b6b47}.ml.act{background:var(--soft);color:var(--accent)}
+  .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:12px}
+  .clip{font-size:12.5px;background:var(--bg2);border-radius:10px;padding:8px 10px;color:var(--muted)}
+  .clip b{display:block;color:var(--ink);font-size:11.5px;margin-bottom:2px}
+  .takeaway{margin-top:12px;font-size:14px;font-weight:600;background:var(--soft2);border-radius:11px;padding:9px 12px}
+  .judge-res{margin-top:10px;font-size:13.5px;font-weight:700;border-radius:10px;padding:8px 11px}
+  .judge-res.off{background:#fdecea;color:#9c2f22}
+  .grid.g3.rv-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rv-stats .stat{padding:10px 12px}
+  /* 错题本 / 3/1 复习 */
+  .rv-row{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:flex-start}
+  .rv-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .rv-main b{font-size:14px}
+  .rv-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .rv-act{margin-top:6px;font-size:13px;background:var(--soft);border-radius:9px;padding:6px 9px;color:var(--ink)}
+  html[data-theme="dark"] .case-done.good,html[data-theme="dark"] .judge-res.good,html[data-theme="dark"] .real-tag.good,html[data-theme="dark"] .vb.ok,html[data-theme="dark"] .pick.ok,html[data-theme="dark"] .ml.good{background:#0f2e24;color:#86efac}
+  html[data-theme="dark"] .case-done.part,html[data-theme="dark"] .real-tag.off{background:#3a2a12;color:#fcd34d}
+  html[data-theme="dark"] .judge-res.off,html[data-theme="dark"] .vb.no,html[data-theme="dark"] .pick.no,html[data-theme="dark"] .ml.bad{background:#3a1714;color:#fca5a5}
+  html[data-theme="dark"] .pick.miss{background:transparent;color:#f0a54a;border-color:#f0a54a}
+  @media(max-width:720px){
+    .case-photo img{height:96px}
+    .rv-row{flex-direction:column}
+    .rv-side{flex-direction:row;align-items:center;flex-wrap:wrap}
+    .ml{width:52px}
+    .case-head h2{font-size:19px !important;line-height:1.35}
+    .case-no.big{height:44px;min-width:50px}
+  }
 </style>
 </head>
 <body>
@@ -2051,6 +2140,265 @@ window.PUMP_SVG = (function () {
   return { centrifugal, axial, mixed, slurry, evap, process, fgd, mine, water };
 })();
 </script>
+<script>/* 脱敏实战案例库：供应商名/人名/联系方式/价格/合同号已隐去；设备、口径、打分与结论来自真实尽调记录。 */
+window.PUMP_CASES = {
+  intro: "5 个真实供应商的脱敏案例：先用现场照片和记录自己找设备、找红旗、自己打分、自己下结论，再展开真实记录对照。每张卡绑 1 个高频误判，按「现象」索引。",
+  verdicts: ["推荐", "暂缓", "不推荐"],
+  risks: ["低", "中", "高"],
+  tags: [
+    { id: "all", label: "全部" },
+    { id: "evidence", label: "证据链缺口" },
+    { id: "range", label: "试验台量程" },
+    { id: "gap", label: "没拍到 ≠ 没有" },
+    { id: "talk", label: "口径打架" },
+    { id: "risk", label: "风险来源误读" },
+    { id: "history", label: "历史处罚" }
+  ],
+  cases: [
+    {
+      id: "a",
+      code: "A 厂",
+      kind: "多级泵 · 有现场照片",
+      rel: "多级泵 · 试验台量程 · GB/T 3216",
+      title: "照片像大厂，25 分制只拿 9 分",
+      tags: ["evidence", "range"],
+      summary: "现场有铸件毛坯堆场、立式加工中心/数控车/龙门铣、高位试验台、成排成品泵组，照片第一印象很好。按《多级泵现场查验》25 分制逐项打分，真实得分只有 9 分。",
+      photos: [
+        { src: "assets/img/cases/a1.webp", cap: "成品区：成排绿色多级泵组 + 电机" },
+        { src: "assets/img/cases/a2.webp", cap: "机加车间：大型数控机床，一名工人在操作" },
+        { src: "assets/img/cases/a3.webp", cap: "高位试验台、水池与警示标识" },
+        { src: "assets/img/cases/a4.webp", cap: "半成品：泵体、中段、法兰堆放" },
+        { src: "assets/img/cases/a5.webp", cap: "铸件/中段半成品堆场（旁为成品泵）" }
+      ],
+      findTitle: "第 1 步 · 看照片，圈出能当评分依据的硬证据",
+      findHint: "点选你在照片里能确认的设备/证据；拿不准的别选。",
+      finds: [
+        { t: "铸件/中段/叶轮毛坯堆场", ok: true, note: "支持「铸件毛坯」项；但未见造型线/熔炼炉，铸件以外协为主" },
+        { t: "关键件机加：立加 / 数控车 / 龙门铣", ok: true, note: "关键件机加能力成立" },
+        { t: "高位试验台 + 水池", ok: true, note: "能试，但量程才是关键：开式高位池主要覆盖低扬程/汽蚀" },
+        { t: "成排成品多级泵组", ok: true, note: "装配与发运能力成立" },
+        { t: "转子动平衡机 / 动平衡报告", ok: false, note: "照片里没有 → 记「未取证」，不能给分，也不等于没有" },
+        { t: "工单 / 流转卡 / 钢印 / 批次牌", ok: false, note: "现场给不出 → 工单追溯 0 分" },
+        { t: "材质报告 / 合格证 / 试验报告", ok: false, note: "一张没见 → 证书材质 0 分" }
+      ],
+      score: {
+        max: 5,
+        items: [
+          { k: "铸件毛坯", real: 4, hint: "毛坯/中段/叶轮/导叶堆场大；无造型线、无炉号批次牌" },
+          { k: "关键件机加", real: 3, hint: "立加/数控车/龙门铣/镗床有；无大型精密机加，部分工序 OEM" },
+          { k: "平衡 + 试验台", real: 2, hint: "开式高位水池台；量程/曲线/在测泵未证，动平衡机未拍到" },
+          { k: "工单追溯", real: 0, hint: "要不到工单、流转卡，也没有钢印同框" },
+          { k: "证书材质", real: 0, hint: "未见材质报告、合格证、型式试验报告" }
+        ]
+      },
+      truth: {
+        verdict: "暂缓",
+        risk: "中",
+        total: 9,
+        band: "< 15 分：只支持试单 / 配件层面；关键三项有 0 分要降级",
+        note: "真实记录：暂缓（B 类备选）· 风险中 · 是否纳入待定 · 二次考察：是。补齐 5 项证据 + 工单流转卡后总分可到 18–21。"
+      },
+      mis: {
+        title: "「试验台看着挺大」= 能试我的高扬程多级泵",
+        wrong: "看到高位试验台 + 水池，就默认出厂性能试验没问题。",
+        right: "高位水池是开式台，主要覆盖低扬程和汽蚀；高扬程多级泵要看闭式回路、台位最大流量/扬程/功率，以及能否按 GB/T 3216 出 Q–H 曲线。",
+        action: "写进技术附件再报价：① 试验台最大流量 / 最大扬程 / 最大功率各多少？② 能否按 GB/T 3216 出 Q–H 曲线并给近一年报告？③ 能否买方见证试验、拍在测泵铭牌？④ 动平衡机等级（G2.5？）与校准日期？"
+      },
+      take: "照片证明「有设备」，不证明「设备够得着你的工况」。量程问不清，这一项最多给 2 分。",
+      clips: [
+        { k: "记录原话", v: "关键三项（机加 / 试验台 / 工单）里工单为 0 → 只能支持试单 / 配件层面" },
+        { k: "二次考察必看", v: "1 台在制泵的流转卡与钢印同框；无卡则降级" }
+      ]
+    },
+    {
+      id: "b",
+      code: "B 厂",
+      kind: "多级泵 · 有现场照片",
+      rel: "多级泵 · 证据分级 · 6S 与订单化生产",
+      title: "设备看到了、没拍到，该给分还是判没有？",
+      tags: ["gap", "evidence"],
+      summary: "现场有数台数控加工设备、动平衡机、6 级多级泵转子批量装配、订单 BOM 领料单、分区仓储和 6S 看板。但证照、试验台、流转卡一张都没拍到，考察结论是暂缓、14 / 25。",
+      photos: [
+        { src: "assets/img/cases/b1.webp", cap: "装配车间：地面摆放蓝色设备/泵组与托盘" },
+        { src: "assets/img/cases/b2.webp", cap: "仓储区：分区货架，通道划线清楚" },
+        { src: "assets/img/cases/b3.webp", cap: "工件托盘：转子、法兰、轴承等零件" },
+        { src: "assets/img/cases/b4.webp", cap: "泵轴悬挂区与车间通道" },
+        { src: "assets/img/cases/b5.webp", cap: "铸件/中段毛坯货架" }
+      ],
+      findTitle: "第 1 步 · 看照片，圈出能当评分依据的硬证据",
+      findHint: "点选你在照片里能确认的证据；拿不准的别选。",
+      finds: [
+        { t: "批量装配的 6 级多级泵转子", ok: true, note: "支持「装配/批量一致性」；但无流转卡，工单追溯只能给 2 分" },
+        { t: "分区仓储（货位号、通道划线）", ok: true, note: "仓储管理成立；不等于质量体系" },
+        { t: "铸件/中段毛坯批量库存", ok: true, note: "支持「铸件毛坯」项" },
+        { t: "6S 看板 / 宣传展板", ok: false, note: "6S 是管理痕迹，不是质量证据；不能替代检验/试验记录" },
+        { t: "试验台 / 在测泵", ok: false, note: "照片没有 → 记为「待补证」，扣分但不等于没有" },
+        { t: "营业执照 / 煤安 MA / 型式试验报告", ok: false, note: "证照未闭环 → 证书材质只给 1 分" },
+        { t: "订单 BOM / 领料单 / 钢印", ok: false, note: "记录里确认存在（BOM 领料单 + 钢印），但照片没拍到 → 待补" }
+      ],
+      score: {
+        max: 5,
+        items: [
+          { k: "铸件毛坯", real: 4, hint: "铸件批量库存；6 级转子批量装配" },
+          { k: "关键件机加", real: 4, hint: "数控加工设备数台，关键工序自制比例较高" },
+          { k: "平衡 + 试验台", real: 3, hint: "现场有动平衡机（未拍到铭牌）；试验台未闭环 → 3 分" },
+          { k: "工单追溯", real: 2, hint: "订单 BOM / 领料单 / 钢印有，流转卡未拍到" },
+          { k: "证书材质", real: 1, hint: "证照未拍照、材质报告未闭环" }
+        ]
+      },
+      truth: {
+        verdict: "暂缓",
+        risk: "中",
+        total: 14,
+        band: "14 分：< 15 档，先补证 / 可小批量试单",
+        note: "真实记录：暂缓（B 类备选）· 风险中 · 待定 · 二次考察：是。补齐证照、试验台照片、流转卡后可到 19–22 档。"
+      },
+      mis: {
+        title: "「没拍到 / 记录里没有」= 这家没有这个能力",
+        wrong: "照片没看到试验台、没看到证照，就直接判「这家不行」或直接给 0 分下结论。",
+        right: "证据状态分三种：已取证 / 未取证（待补）/ 确认没有。没拍到写 0 分但标「待补证」，二次考察带拍摄清单；能把真实 14 分补到 19–22 分的正是这几张照片。",
+        action: "二次考察必拍 4 张：① 厂门 + 营业执照；② 试验台铭牌 + 在测泵；③ 动平衡机铭牌 + 校准标签；④ 1 台在制泵的流转卡与钢印同框。并带走：订单 BOM / 领料单复印件、材质报告、煤安 MA 覆盖型号页。"
+      },
+      take: "6S 漂亮不等于质量可靠；没拍到不等于没有。写清「未取证」，比拍脑袋下结论更专业。",
+      clips: [
+        { k: "现场硬证据", v: "6 级多级泵转子批量装配 + 订单 BOM 领料单（唯一订单化生产痕迹）" },
+        { k: "真实结论", v: "是真实的多级泵制造厂；证照、试验台、流转卡未闭环 → 暂缓，B 类备选" }
+      ]
+    },
+    {
+      id: "c",
+      code: "C 厂",
+      kind: "多级泵 / 磁力泵 · 无现场照片",
+      rel: "尽调记录 · 交叉验证 · 口径差异",
+      title: "现场说 120 人，参保只有 15 人",
+      tags: ["talk"],
+      summary: "2017 年成立的泵厂，三体系认证和排污许可都有效，连续 5 年 A 级纳税人，公开风险全为 0。但现场口径、官网、工商年报、排污许可里的数字，对不上。这一案没有现场照片 —— 练的是桌面研判。",
+      docs: [
+        { k: "现场口径", v: "老厂约 90 人 + 新厂约 30 人 = 120 人；新厂实际只见到十几人；新厂十多台数控车床，其他设备偏旧" },
+        { k: "公开数据", v: "2025 年报参保 15 人 · 人员规模 < 50 人 · 企业规模：微型" },
+        { k: "官网", v: "称建有标准化水泵性能测试中心；企业简介名称比工商登记多「制造」两个字" },
+        { k: "现场检验", v: "只见到 1 台检验设备，型号和检测项目说不清" },
+        { k: "地址", v: "注册地址 2025-12 刚从 A 路 117 号迁到 B 路 36 号；官网和排污许可证写工业园区 61 号；年报通信地址连续多年是 A 路 117 号" },
+        { k: "正面", v: "三体系认证、排污许可均有效；连续 5 年 A 级纳税人；自身/周边/历史风险 0；动静平衡与热处理外协" }
+      ],
+      findTitle: "第 1 步 · 找出对不上或必须核实的口径",
+      findHint: "点选真正对不上、必须核实的项；正面证据别当成红旗。",
+      finds: [
+        { t: "现场 120 人 vs 参保 15 人", ok: true, note: "差 8 倍 → 必核：正式工 / 劳务外包 / 老厂是否同一法人主体" },
+        { t: "三处地址对不上", ok: true, note: "必核：注册地 / 生产地 / 年报通信地址各对应哪个厂" },
+        { t: "官网称有性能测试中心 vs 现场仅 1 台检验设备", ok: true, note: "必核：设备清单、检测项目、近一年第三方检测报告" },
+        { t: "官网名称多「制造」两个字", ok: true, note: "必核是否同一主体：索取营业执照与官网备案主体" },
+        { t: "动静平衡、热处理外协", ok: true, note: "要确认外协方资质与入厂检验，不算红旗但不能不管" },
+        { t: "连续 5 年 A 级纳税人", ok: false, note: "正面证据，不是红旗；但不能替代产能与质量证据" },
+        { t: "自身/周边/历史风险 0", ok: false, note: "正面证据；不代表现场管理没问题" },
+        { t: "新厂十多台数控车床", ok: false, note: "能力证据，不是问题；但新厂实见十几人与 30 人口径不符要记入核实" }
+      ],
+      truth: {
+        verdict: "暂缓",
+        risk: "中",
+        note: "真实记录：暂缓 · 风险中 · 是否纳入待定 · 二次考察：是。注意：同一项目的考察记录表写的是「推荐 / 低」，汇总台账写的是「暂缓 / 中」—— 自己两张表先打了架。"
+      },
+      mis: {
+        title: "官网 / 对方口头给的数字，可以直接抄进考察记录",
+        wrong: "官网写 120 人就填 120 人；官网说有能力测试中心就当成有检测能力；地址随便挑一个填。",
+        right: "三个来源交叉验证：现场口径 / 公开年报与参保 / 证照与官网；对不上不是「先写了再说」，而是把差异原样写进风险栏，标「待核实」，让对方书面解释。规模类数字以社保参保 + 现场实见为准；官网宣传与检验能力要落到设备清单和报告。",
+        action: "要 5 份材料：① 近 6 个月社保缴纳人数证明；② 三处地址对应关系说明；③ 检验设备清单 + 近一年第三方检测报告；④ 营业执照与官网主体一致性说明；⑤ 外协方（动平衡/热处理）资质与入厂检验记录。现场补：数人头、拍设备铭牌。"
+      },
+      take: "口径对不上不是小事：差 8 倍的人数，要么是劳务外包，要么是老厂不属同一主体 —— 两种都改变你的风险判断。",
+      clips: [
+        { k: "记录矛盾", v: "考察记录表：推荐 / 低 / 纳入是 / 二次考察否；汇总台账：暂缓 / 中 / 待定 / 二次考察是" },
+        { k: "公开面", v: "三体系有效、排污许可有效、连续 5 年 A 级纳税人、公开风险 0 条" }
+      ]
+    },
+    {
+      id: "d",
+      code: "D 厂",
+      kind: "钛铸件 · 无现场照片",
+      rel: "风控 · 风险分层 · 新公司背景",
+      title: "天眼查 1240 条风险，其实是股东担保",
+      tags: ["risk"],
+      summary: "2025 年成立的钛铸件新厂，国有、上市公司控股 51%，ISO9001 与排污许可有效，三坐标检测，3D 打印厂区干净。真实结论是推荐、低风险。但公开信息里「风险 1240 条」把很多人吓住了。",
+      docs: [
+        { k: "股权/背景", v: "国有；上市公司持股 51% 控股；注册资本 6000 万，实缴 4800 万；2025-06 成立" },
+        { k: "资质", v: "ISO9001 有效；排污许可有效；军工资质未查到公开记录（待现场核实）" },
+        { k: "现场", v: "3D 打印厂区干净整洁，设备较新、保养良好；抛沙等后道工序租赁场地，环境普通；半负荷、订单中等；交期 30–35 天" },
+        { k: "口径", v: "现场记录 60 人；公开年报参保 26 人、人员规模 < 50 人" },
+        { k: "风险条数", v: "宽口径「风险 1240 条」= 自身 0 + 历史 0 + 周边 1187（其中控股股东对外担保 1172）+ 预警提醒 53（股东/人员/注册资本变更）" },
+        { k: "现场顾虑", v: "和军品共用生产线，对方口头保证「一视同仁」；关键设备清单、年产能、外协、价格均待补；原表把「是否纳入合格供方 / 是否二次考察」挤在一格填了「是」" }
+      ],
+      findTitle: "第 1 步 · 哪些才真正需要警惕或核实？",
+      findHint: "点选真正需要警惕或核实的项；不是条数多就是风险大。",
+      finds: [
+        { t: "和军品共用生产线，仅口头保证一视同仁", ok: true, note: "风险点：排产优先级、检验放行、批次隔离要写进质量协议" },
+        { t: "参保 26 人 vs 现场 60 人", ok: true, note: "要核：是否含劳务/外包；要社保清单与现场人数" },
+        { t: "军工资质查不到公开记录", ok: true, note: "不能写「有」；现场看证书原件与覆盖范围" },
+        { t: "关键设备/年产能/外协/价格全部待补", ok: true, note: "资料缺口：不补齐只能试单，不能定主供" },
+        { t: "周边风险 1187 条", ok: false, note: "主要是控股股东对外担保，不是本公司自身风险；分三层看" },
+        { t: "公司 2025 年才成立", ok: false, note: "新公司 ≠ 不可靠；看设备/人员/股东背景，但要留意产能爬坡" },
+        { t: "ISO9001 与排污许可有效", ok: false, note: "正面；但体系证书 ≠ 产品实物质量" }
+      ],
+      truth: {
+        verdict: "推荐",
+        risk: "低",
+        note: "真实记录：推荐 · 风险低 · 纳入合格供方：是 · 二次考察：待确认（原表两栏合写一格，指代不明）。但年产能、设备清单、外协、价格仍待补，台账状态还是「待审批」。"
+      },
+      mis: {
+        title: "天眼查「风险 1240 条」= 这家公司风险大",
+        wrong: "看到风险条数多就直接判高风险；或者反过来，看到「国有 / 上市公司控股」就完全不查。",
+        right: "风险分三层：自身 / 周边（股东担保、关联方）/ 历史；这家自身 0 条、历史 0 条，周边 1187 条里 1172 条是控股股东对外担保；预警提醒 53 条只是变更提示，不是风险。背景好也要落到条款和补证上。",
+        action: "让风控截图「自身风险」页存档；军品共线写进质量协议：排产优先级、专检放行、批次隔离、违约条款；补交关键设备清单（含 3D 打印与三坐标型号）、年产能、外协清单与价格；参保差异要书面说明。"
+      },
+      take: "风险条数先问「谁的风险」；好背景先问「写进合同了吗」。",
+      clips: [
+        { k: "待补 5 项", v: "年产能 / 关键设备清单 / 外协 / 价格 / 现场照片" },
+        { k: "记录规范", v: "「是否纳入合格供方」与「是否二次考察」不能合写一格；这次填「是」指代不明" }
+      ]
+    },
+    {
+      id: "e",
+      code: "E 厂",
+      kind: "机械密封 · 无现场照片",
+      rel: "机封 · 合规与诚信 · 小批量试单",
+      title: "成立 25 年的老厂，6 年前被罚过 124 万",
+      tags: ["history"],
+      summary: "2000 年成立的机械密封小厂，自有场地（1 楼出租、2–3 楼自用），考察结论写的是推荐。但 2020 年因侵犯注册商标专用权被罚约 124 万元；填报人数 30–50 人，社保参保只有个位数，体系/产能/设备/检验栏全空。",
+      docs: [
+        { k: "现场", v: "自有场地，1 楼部分出租，生产在 2–3 楼；员工总数填 30–50 人；产品覆盖机械密封件及橡胶、弹簧、模具、泵阀配件" },
+        { k: "公开信息", v: "2020 年因侵犯注册商标专用权被行政处罚，罚款约 124 万元；此后约 6 年未见复发；社保参保人数个位数；财务数据未公示" },
+        { k: "空白项", v: "质量体系、年产能、关键设备、原材料渠道、检验能力、仓储、价格、交期、付款条件全部未填；未附现场照片" },
+        { k: "记录本身", v: "考察结论「推荐」，风险等级「中」，是否纳入合格供方「待定」，二次考察「否」" }
+      ],
+      findTitle: "第 1 步 · 哪些才真正影响准入判断？",
+      findHint: "点选真正影响准入的项；加分项不等于能抵消风险。",
+      finds: [
+        { t: "2020 年商标侵权处罚，罚款约 124 万", ok: true, note: "诚信/合规红线：6 年未复发仍要书面整改说明 + 合同知识产权不侵权条款" },
+        { t: "参保个位数 vs 填报 30–50 人", ok: true, note: "必核：实际用工与社保；小微规模要匹配订单量" },
+        { t: "体系/产能/设备/检验/价格全空", ok: true, note: "资料缺口：不补齐只能小批量试单" },
+        { t: "结论写推荐，是否纳入却写待定", ok: true, note: "记录矛盾：规范写法应是「暂缓，补齐后小批量试单」并写清条件" },
+        { t: "成立 25 年、注册资本 1000 万", ok: false, note: "老牌是加分项；不抵消合规处罚，也不替代设备/体系证据" },
+        { t: "自有场地", ok: false, note: "经营稳定性加分，不是质量证据" },
+        { t: "6 年没有复发", ok: false, note: "可作减轻情节，但不等于可以不做整改核验" }
+      ],
+      truth: {
+        verdict: "推荐",
+        risk: "中",
+        note: "真实记录：推荐（小批量试单起步）· 风险中 · 是否纳入待定 · 二次考察：否。应对：书面整改说明、补财务与产能材料、合同加知识产权不侵权条款、小批量起步。"
+      },
+      mis: {
+        title: "6 年前的处罚已过时，可以忽略",
+        wrong: "看到处罚日期久远、又写着「推荐」，就跳过合规核验；把「老牌 + 自有场地」当成放心理由。",
+        right: "先看性质：侵犯注册商标专用权是诚信与合规问题，和普通环保/安全小过不同，还牵涉买方的品牌与连带风险；再看整改和复发。6 年未复发可以从轻，但不能不做整改核验。记载「推荐」与「纳入待定」本身矛盾，条件要写清楚。",
+        action: "三件事先做：① 索取处罚整改报告与缴款凭证、书面说明；② 合同加「知识产权不侵权」声明与赔偿条款；③ 首批小批量试单、全检，3–6 个月复审；同时补齐三体系、产能、设备、检验与价格清单。"
+      },
+      take: "老牌 ≠ 免检。历史处罚只看三件事：性质、整改、有没有复发。",
+      clips: [
+        { k: "真实结论", v: "推荐 · 风险中 · 纳入待定 · 二次考察否 —— 推荐试单不等于纳入合格供方" },
+        { k: "资料缺口", v: "体系、产能、设备、检验、仓储、价格、交期、付款条件全部空白" }
+      ]
+    }
+  ]
+};
+</script>
 <script>
 (function(){
   "use strict";
@@ -2076,6 +2424,7 @@ window.PUMP_SVG = (function () {
     ["today","今日课堂","M8 5.5v13l10.5-6.5z",""],
     ["path","学习地图","M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z M9 4.5v13 M15 6.5v13",""],
     ["atlas","泵型图鉴","M4 5.5c3-1 6-1 8 .5 2-1.5 5-1.5 8-.5v13c-3-1-6-1-8 .5-2-1.5-5-1.5-8-.5z M12 6v13",""],
+    ["cases","实战案例","M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h4",""],
     ["scenes","实际工况","M3 20h18 M5 20V9l4 2V9l4 2V9l3 1.5V20 M9 16h2 M14 16h2",""],
     ["compare","对比 · 速查","M4 5h16v14H4z M4 10h16 M9.5 5v14 M14.5 5v14",""],
     ["quiz","认泵测验","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8 12l2.6 2.6L16 9",""],
@@ -2097,7 +2446,7 @@ window.PUMP_SVG = (function () {
 
   /* ---------------- views ---------------- */
   var VIEWS = {};
-  var TITLES = { home:["总览","化工泵识泵 · 30 天第一阶段"], today:["今日课堂",""], path:["学习地图","14 个概念 · 4 层 · 前置依赖"], atlas:["泵型图鉴","离心 · 轴流 · 混流 · 渣浆：看流向、看壳、看叶轮"], scenes:["实际工况","把泵放回工艺流程里看"], compare:["对比 · 速查","三大泵型对比 + 采购/市场速查"], quiz:["认泵测验","看图认泵 + 快问快答"], progress:["我的进度","数据来自 learning.db"] };
+  var TITLES = { home:["总览","化工泵识泵 · 30 天第一阶段"], today:["今日课堂",""], path:["学习地图","14 个概念 · 4 层 · 前置依赖"], atlas:["泵型图鉴","离心 · 轴流 · 混流 · 渣浆：看流向、看壳、看叶轮"], scenes:["实际工况","把泵放回工艺流程里看"], compare:["对比 · 速查","三大泵型对比 + 采购/市场速查"], quiz:["认泵测验","看图认泵 + 快问快答"], cases:["实战案例","脱敏尽调案例 · 看照片 → 找红旗 → 自己打分 → 对照记录"], review:["错题复习","3/1 间隔 · 答错进误解本 · 答对才消"], progress:["我的进度","数据来自 learning.db"] };
 
   /* ----- HOME ----- */
   VIEWS.home = function(){
@@ -2148,7 +2497,7 @@ window.PUMP_SVG = (function () {
       '</div></section>' +
       '<div class="grid g2 mt">' +
         classCard +
-        '<div class="card"><h3>📊 学习进度</h3><div class="row mb"><span class="badge b-g">已掌握 ' + (c.mastered || 0) + '</span><span class="badge b-a">复习中 ' + (c.review || 0) + '</span><span class="badge b-b">学习中 ' + (c.learning || 0) + '</span><span class="badge b-n">未开始 ' + (c.new || 0) + '</span></div>' + '<div class="layerbars">' + layerBars + '</div><div class="small mt">按层看：深色条 = 已开始/掌握的比例（左侧数字为已掌握 / 本层概念数）。</div></div>' +
+        '<div class="card"><h3>📊 学习进度</h3><div class="row mb"><span class="badge b-g">已掌握 ' + (c.mastered || 0) + '</span><span class="badge b-a">复习中 ' + (c.review || 0) + '</span><span class="badge b-b">学习中 ' + (c.learning || 0) + '</span><span class="badge b-n">未开始 ' + (c.new || 0) + '</span></div>' + '<div class="layerbars">' + layerBars + '</div><div class="small mt">按层看：深色条 = 已开始/掌握的比例（左侧数字为已掌握 / 本层概念数）。</div></div>' + rvDueBlockHome() + casesHomeCard() +
       '</div>' +
       '<h2 class="sec">30 秒认泵口诀</h2><p class="sec-sub">先记出口方向，再看壳和叶轮 —— 点卡片去图鉴看实物。</p><div class="mnem">' + mn + '</div>' +
       '<h2 class="sec">公司一瞥 · 你所在的自贡工业泵</h2><p class="sec-sub">' + esc(C.company.name) + '</p>' +
@@ -2362,7 +2711,7 @@ window.PUMP_SVG = (function () {
       var badge = s.learned ? (s.best >= s.total && s.total > 0 ? '<span class="badge b-g">已掌握</span>' : '<span class="badge b-a">待巩固</span>') : '<span class="badge b-n">未学</span>';
       return '<div class="crow" data-open-lesson="' + id + '"><span class="cno">' + (i + 1) + '</span><div class="cmain"><b>' + esc(L.title || id) + '</b><span class="small">' + esc(L.kicker || "") + (s.learned && s.next ? ' · 下次复习 ' + esc(s.next) : '') + '</span></div>' + badge + (s.learned && s.total ? '<span class="small">' + s.best + '/' + s.total + '</span>' : '') + '<span class="cgo">' + (s.learned ? '复习 / 重学 →' : '开始 →') + '</span></div>';
     }).join("");
-    return '<div class="today-hero"><div class="th-l">' + heroInner + '</div><div class="th-r">' + heroBtn + dueBtn + hint + '</div></div>' +
+    return '<div class="today-hero"><div class="th-l">' + heroInner + '</div><div class="th-r">' + heroBtn + dueBtn + hint + '</div></div>' + rvTodayCard() +
       '<div class="card mt"><div class="row sp"><h3 style="margin:0">📈 课程进度 <span class="small" style="font-weight:400">· 已学完 ' + cs.learned + ' / ' + cs.total + ' · 已掌握 ' + cs.mastered + ' · 网站累计 ' + cs.minutes + ' 分钟</span></h3><span class="small">点圆点或课程行开始</span></div><div class="dots">' + dots + '</div></div>' +
       '<div class="card mt"><h3>📚 全部课程（' + LSN.course.length + ' 课）</h3><div class="clist">' + rows + '</div></div>' +
       '<div class="note mt">记录存在这台设备的浏览器（localStorage），换设备不同步；想清空可在「我的进度」页底部点「重置网站课程进度」。想找导师聊着学也可以说「继续学习」。</div>';
@@ -2520,11 +2869,11 @@ window.PUMP_SVG = (function () {
   function saveBest(mode, pctVal){ var b = bestScores(); if (!b[mode] || pctVal > b[mode]){ b[mode] = pctVal; try { localStorage.setItem("pump_quiz_best_v1", JSON.stringify(b)); } catch(e){} } }
   function buildQueue(mode){
     if (mode === "image"){
-      var imgs = C.quizImages.map(function(q){ return { type:"image", img:q.img, cap:q.cap, answer:q.answer, why:q.why }; });
-      var svgs = QUIZ_SVG.map(function(q){ return { type:"svg", svgKey:q.key, answer:q.answer, why:q.why }; });
+      var imgs = C.quizImages.map(function(q, i){ return { qid:"img" + i, type:"image", img:q.img, cap:q.cap, answer:q.answer, why:q.why }; });
+      var svgs = QUIZ_SVG.map(function(q){ return { qid:"svg" + q.key, type:"svg", svgKey:q.key, answer:q.answer, why:q.why }; });
       return shuffled(imgs.concat(svgs), Date.now() & 0xffff);
     }
-    return shuffled(C.quizText.map(function(q){ return { type:"text", q:q.q, options:q.options, answerIdx:q.answer, why:q.why }; }), Date.now() & 0xffff);
+    return shuffled(C.quizText.map(function(q, i){ return { qid:"txt" + i, type:"text", q:q.q, options:q.options, answerIdx:q.answer, why:q.why }; }), Date.now() & 0xffff);
   }
   function startQuiz(mode){
     quizState = { mode: mode, queue: buildQueue(mode), i: 0, score: 0, answered: false, picks: [] };
@@ -2546,7 +2895,7 @@ window.PUMP_SVG = (function () {
       var wrong = st.picks.filter(function(p){ return !p.ok; });
       return '<div class="card quiz-card"><h2 style="margin:0 0 4px">完成 · ' + st.score + ' / ' + n + '（' + pv + '%）</h2><p class="small">' + (st.mode === "image" ? "看图认泵" : "快问快答") + ' · 最佳成绩 ' + (bestScores()[st.mode] || pv) + '%</p>' +
         (wrong.length ? '<h4>错题回看</h4><ul class="id-list">' + wrong.map(function(p){ return '<li><b>' + esc(p.label) + '</b> — ' + esc(p.why) + '</li>'; }).join("") + '</ul>' : '<div class="note">全对！可以去图鉴里再对一遍实物照片。</div>') +
-        '<div class="row mt"><button class="btn primary" data-quiz-start="' + st.mode + '">再来一次</button><button class="btn line" data-quiz="' + (st.mode === "image" ? "text" : "image") + '">换个模式</button><button class="btn line" data-quiz-home="1">回到模式选择</button></div></div>';
+        '<div class="row mt"><button class="btn primary" data-quiz-start="' + st.mode + '">再来一次</button><button class="btn line" data-quiz="' + (st.mode === "image" ? "text" : "image") + '">换个模式</button><button class="btn line" data-quiz-home="1">回到模式选择</button>' + (wrong.length ? '<button class="btn line" data-go="review">错题本 · 3/1 复习 →</button>' : "") + '</div></div>';
     }
     var q = st.queue[st.i], media = "", title = "", opts = [], correctIdx = -1;
     if (q.type === "text"){
@@ -2590,6 +2939,15 @@ window.PUMP_SVG = (function () {
     if (ok) st.score++;
     st.picks.push({ ok: ok, val: val, correct: correctVal, label: label, why: q.why });
     st.answered = true;
+    try {
+      if (ok){ if (rvGet(q.qid)){ rvApply(q.qid, true); } }
+      else {
+        var q2 = quizByQid(q.qid);
+        var rightTxt = q.type === "text" ? ("ABCD"[q.answerIdx] + " " + q.options[q.answerIdx]) : optLabel(correctVal);
+        var yourTxt = q.type === "text" ? ("ABCD"[+val] + " " + q.options[+val]) : optLabel(val);
+        rvAddWrong({ id:q.qid, kind:"quiz", title: label, wrong: "你选了：" + yourTxt, right: "正确：" + rightTxt + " —— " + q.why, action: procAction(q2 || q), payload: { qid:q.qid } });
+      }
+    } catch(e){}
     $$("#opts .opt").forEach(function(b){
       var v = b.getAttribute("data-opt");
       b.disabled = true;
@@ -2599,6 +2957,347 @@ window.PUMP_SVG = (function () {
     render();
   }
   function nextQuiz(){ var st = quizState; if (!st || !st.answered) return; st.i++; st.answered = false; if (st.i >= st.queue.length){ saveBest(st.mode, Math.round(st.score / st.queue.length * 100)); } render(); }
+
+  function casesHomeCard(){
+    var cs = CASES.cases || [];
+    var done = cs.filter(function(c){ return caseRec(c).checked; }).length;
+    return '<div class="card"><h3>🧰 实战案例库 <span class="small" style="font-weight:400">· ' + cs.length + ' 个脱敏尽调案例</span></h3>' +
+      '<div class="row mb"><span class="badge b-g">已完成 ' + done + ' / ' + cs.length + '</span>' + (rvDue().length ? '<span class="badge b-a">有到期错题</span>' : "") + '</div>' +
+      '<p class="small" style="margin:0 0 10px">看照片/记录找设备、找红旗 → 自己打分 → 对照真实记录。按现象索引，每卡绑 1 个高频误判 + 采购动作。</p>' +
+      '<button class="btn go small" data-go="cases">进入案例库 →</button></div>';
+  }
+
+  /* ----- REVIEW STORE：错题本 / 误解本 + 3/1 间隔（本机 localStorage） ----- */
+  var RV_KEY = "pump_review_v1";
+  function loadRv(){ try { var o = JSON.parse(localStorage.getItem(RV_KEY) || "null"); if (o && o.items) return o; } catch(e){} return { items:{}, done:0 }; }
+  function saveRv(r){ try { localStorage.setItem(RV_KEY, JSON.stringify(r)); } catch(e){} }
+  function rvItems(){ var r = loadRv(); return Object.keys(r.items).map(function(k){ return r.items[k]; }); }
+  function rvGet(id){ return loadRv().items[id] || null; }
+  function rvDue(){ var t = todayStr(); return rvItems().filter(function(x){ return !x.cleared && x.due <= t; }).sort(function(a, b){ return a.due < b.due ? -1 : 1; }); }
+  function rvLater(){ var t = todayStr(); return rvItems().filter(function(x){ return !x.cleared && x.due > t; }).sort(function(a, b){ return a.due < b.due ? -1 : 1; }); }
+  function rvCleared(){ return rvItems().filter(function(x){ return x.cleared; }); }
+  function rvOpenCount(){ return rvItems().filter(function(x){ return !x.cleared; }).length; }
+  function rvAddWrong(o){
+    var r = loadRv(), it = r.items[o.id];
+    if (!it){
+      it = { id:o.id, kind:o.kind, title:o.title, wrong:o.wrong, right:o.right, action:o.action, payload:o.payload || {}, stage:0, due:rvDate(1), added:todayStr(), wrongCount:0, cleared:false };
+      r.items[o.id] = it;
+    }
+    it.kind = o.kind; it.title = o.title; it.wrong = o.wrong; it.right = o.right; it.action = o.action; it.payload = o.payload || it.payload;
+    it.stage = 0; it.due = rvDate(1); it.wrongCount = (it.wrongCount || 0) + 1; it.lastWrong = todayStr(); it.cleared = false;
+    saveRv(r); return it;
+  }
+  function rvDate(n){ return addDays(todayStr(), n); }
+  function rvApply(id, ok){
+    var r = loadRv(), it = r.items[id];
+    if (!it) return null;
+    if (it.cleared) return it;
+    if (ok){
+      it.stage = (it.stage || 0) + 1;
+      if (it.stage >= 2){ it.cleared = true; it.clearedAt = todayStr(); it.due = null; r.done = (r.done || 0) + 1; it.nextNote = "已消除"; }
+      else { it.due = rvDate(3); it.nextNote = "3 天后（" + it.due + "）"; }
+    } else {
+      it.stage = 0; it.due = rvDate(1); it.wrongCount = (it.wrongCount || 0) + 1; it.lastWrong = todayStr(); it.nextNote = "1 天后（" + it.due + "）";
+    }
+    saveRv(r); return it;
+  }
+  function procAction(q){
+    var s = ((q.q || "") + " " + (q.cap || "") + " " + (q.why || "")).toLowerCase();
+    if (/渣浆/.test(s)) return "询价写清：过流件材质（Cr26 / 橡胶 / 聚氨酯）、转速、允许最大粒径与固体含量；要叶轮与泵壳材质报告。";
+    if (/轴流/.test(s)) return "确认：安装深度/井径、流量–扬程、叶片材质与角度可调范围；要汽蚀余量与立式长轴长度。";
+    if (/混流/.test(s)) return "确认：流量–扬程曲线、叶轮形式、适用扬程段；要安装方式与转速。";
+    if (/汽蚀|npsh|吸上|安装高度/.test(s)) return "让对方给 NPSHr 曲线 + 现场 NPSHa 核算，安装高度与吸入管路写进技术协议。";
+    if (/密封|机封|冲洗/.test(s)) return "问密封形式（单端/双端/集装）、冲洗方案（Plan 11/21/53A）、密封面材质。";
+    if (/效率|能耗|轴功率|电机/.test(s)) return "要保证点效率与 GB/T 3216 容差、轴功率与配用电机功率，写进验收曲线。";
+    if (/扬程|流量|曲线|性能/.test(s)) return "要 Q–H / Q–η 曲线与试验标准（GB/T 3216），明确保证点与容差。";
+    if (/材质|腐蚀|不锈钢|铬|耐磨|过流/.test(s)) return "要过流件材质清单 + 材质报告（光谱/炉号），腐蚀/磨蚀工况附选材说明。";
+    if (/叶轮|叶片|蜗壳|泵壳|导叶|口环/.test(s)) return "让对方指认叶轮/泵壳类型并给实物或剖视图；核对介质与工况是否匹配。";
+    if (q.type === "image" || q.type === "svg"){
+      if (q.answer === "slurry") return "渣浆泵：追问过流件材质、转速、允许最大粒径与固体含量，要材质报告。";
+      if (q.answer === "axial") return "轴流泵：确认安装深度/井径、流量–扬程、叶片材质与可调角度。";
+      if (q.answer === "mixed") return "混流泵：确认 Q–H 曲线、叶轮形式与适用扬程段。";
+      return "离心泵：按 Q/H/介质/温度核型谱，问密封形式与过流件材质。";
+    }
+    return "把这道题对应的条款写进询价单/技术协议：让供应商书面确认，而不是口头答应。";
+  }
+  function quizByQid(qid){
+    if (!qid || !C) return null;
+    if (qid.indexOf("txt") === 0){ var q = C.quizText[+qid.slice(3)]; return q ? { type:"text", qid:qid, q:q.q, options:q.options, answerIdx:q.answer, why:q.why } : null; }
+    if (qid.indexOf("img") === 0){ var q2 = C.quizImages[+qid.slice(3)]; return q2 ? { type:"image", qid:qid, img:q2.img, cap:q2.cap, answer:q2.answer, why:q2.why } : null; }
+    if (qid.indexOf("svg") === 0){ var k = qid.slice(3); var s = QUIZ_SVG.filter(function(x){ return x.key === k; })[0]; return s ? { type:"svg", qid:qid, svgKey:k, answer:s.answer, why:s.why } : null; }
+    return null;
+  }
+  function optLabel(key){ var o = QUIZ_OPTS.filter(function(x){ return x[0] === key; })[0]; return o ? o[1] : key; }
+  function rvDueBlockHome(){
+    var due = rvDue(), open = rvOpenCount(), cl = rvCleared().length;
+    return '<div class="card"><h3>🔁 错题本 · 3/1 复习 <span class="small" style="font-weight:400">· 本机</span></h3>' +
+      '<div class="row mb"><span class="badge ' + (due.length ? "b-a" : "b-g") + '">今日到期 ' + due.length + '</span><span class="badge b-b">待复习 ' + open + '</span><span class="badge b-g">已消除 ' + cl + '</span></div>' +
+      '<p class="small" style="margin:0 0 10px">认泵测验答错的题、案例判断错了的结论，都会进这里：答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期会出现在「今日课堂」顶部。</p>' +
+      '<button class="btn go small" data-go="review">进错题本 / 开始复习 →</button></div>';
+  }
+  function rvTodayCard(){
+    var due = rvDue();
+    if (!due.length) return "";
+    return '<div class="card mt"><div class="row sp"><h3 style="margin:0">🔁 今日到期复习 · ' + due.length + ' 个 <span class="small" style="font-weight:400">· 来自错题本 / 误解本</span></h3><button class="btn go small" data-go="review">开始复习 →</button></div>' +
+      '<ul class="today-list">' + due.map(function(x){
+        return '<li><span class="kind k-retrieval">' + (x.kind === "quiz" ? "错题" : "案例") + '</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(x.title) + '</b><div class="why">' + esc(x.wrong || "") + '</div></div></li>';
+      }).join("") + '</ul></div>';
+  }
+  function rvBookCard(){
+    var it = rvItems();
+    if (!it.length) return '<div class="card mt"><h3>🔁 错题本 · 误解本（0）</h3><p class="small">还没有错题。去 <a href="#/quiz" data-go="quiz">认泵测验</a> 或 <a href="#/cases" data-go="cases">实战案例库</a> 做一遍，答错的会记进来，按 3/1 间隔复习。</p></div>';
+    var open = it.filter(function(x){ return !x.cleared; }).sort(function(a, b){ return (a.due || "9999") < (b.due || "9999") ? -1 : 1; });
+    var cleared = it.filter(function(x){ return x.cleared; });
+    var t = todayStr();
+    var rows = open.map(function(x){
+      var due = x.due <= t;
+      var tag = due ? '<span class="badge b-a">到期</span>' : '<span class="badge b-b">' + esc(x.due) + '</span>';
+      return '<div class="rv-row"><div class="rv-main"><span class="badge ' + (x.kind === "quiz" ? "b-v" : "b-g") + '">' + (x.kind === "quiz" ? "错题" : "案例") + '</span><b>' + esc(x.title) + '</b><div class="small">' + esc(x.wrong || "") + '</div><div class="small">' + esc(x.right || "") + '</div><div class="small"><b>采购动作：</b>' + esc(x.action || "") + '</div></div><div class="rv-side">' + tag + '<span class="small">错 ' + (x.wrongCount || 0) + ' 次 · 第 ' + ((x.stage || 0) + 1) + ' 轮</span><button class="btn small line" data-rv-one="' + esc(x.id) + '">提前复习</button></div></div>';
+    }).join("");
+    return '<div class="card mt" id="rvBook"><div class="row sp"><h3 style="margin:0">🔁 错题本 · 误解本（' + open.length + ' 待复习 / ' + cleared.length + ' 已消除）</h3><button class="btn go small" data-go="review">去复习 →</button></div>' +
+      '<p class="small" style="margin:4px 0 8px">规则：答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期项会出现在「今日课堂」顶部。全部存在本机浏览器。</p>' +
+      (rows || '<p class="small">没有待复习的错题。</p>') +
+      (cleared.length ? '<details class="mt"><summary class="small">已消除（' + cleared.length + '）</summary><ul class="id-list">' + cleared.map(function(x){ return '<li>' + esc(x.title) + ' <span class="small">· ' + esc(x.clearedAt || "") + ' 消除</span></li>'; }).join("") + '</ul></details>' : "") + '</div>';
+  }
+  var rvRun = null;
+  function startReview(id){
+    var r = loadRv();
+    var list = id ? (r.items[id] ? [r.items[id]] : []) : rvDue();
+    if (!list.length){ rvRun = null; go("review"); return; }
+    rvRun = { queue: list.map(function(x){ return x.id; }), i: 0, answered: false, picked: null, ok: null };
+    go("review");
+  }
+  function rvAnswer(val){
+    if (!rvRun || rvRun.answered) return;
+    var it = loadRv().items[rvRun.queue[rvRun.i]]; if (!it) return;
+    var q = it.kind === "quiz" ? quizByQid(it.payload && it.payload.qid) : null;
+    var ok;
+    if (q){
+      if (q.type === "text") ok = String(val) === String(q.answerIdx);
+      else ok = val === q.answer;
+    } else {
+      ok = String(val) === "1";
+    }
+    rvRun.answered = true; rvRun.picked = val; rvRun.ok = ok;
+    rvApply(it.id, ok);
+  }
+  function rvNext(){
+    if (!rvRun) return;
+    rvRun.i++; rvRun.answered = false; rvRun.picked = null; rvRun.ok = null;
+    render();
+  }
+  VIEWS.review = function(){
+    var r = loadRv();
+    if (rvRun && rvRun.i < rvRun.queue.length){
+      var it = r.items[rvRun.queue[rvRun.i]];
+      if (!it){ rvRun.i++; return VIEWS.review(); }
+      var q = it.kind === "quiz" ? quizByQid(it.payload && it.payload.qid) : null;
+      var body = "";
+      if (q){
+        var media = "", title = "", optsHtml = "";
+        if (q.type === "text"){
+          title = q.q;
+          optsHtml = q.options.map(function(o, i){
+            var cls = "";
+            if (rvRun.answered){ if (String(i) === String(q.answerIdx)) cls = " correct"; else if (String(rvRun.picked) === String(i)) cls = " wrong"; }
+            return '<button class="opt' + cls + '" ' + (rvRun.answered ? "disabled " : "") + 'data-rv-opt="' + i + '"><span class="k">' + "ABCD"[i] + '</span>' + esc(o) + '</button>';
+          }).join("");
+        } else {
+          title = q.type === "image" ? "这是什么泵？（错题重考）" : "看示意图，这是什么泵？（错题重考）";
+          media = q.type === "image" ? '<div class="qmedia"><img src="' + q.img + '" alt=""></div>' : '<div class="qmedia">' + S[q.svgKey]() + '</div>';
+          optsHtml = QUIZ_OPTS.map(function(o){
+            var cls = "";
+            if (rvRun.answered){ if (o[0] === q.answer) cls = " correct"; else if (o[0] === rvRun.picked) cls = " wrong"; }
+            return '<button class="opt' + cls + '" ' + (rvRun.answered ? "disabled " : "") + 'data-rv-opt="' + o[0] + '"><span class="k">' + o[1].slice(0, 1) + '</span>' + esc(o[1]) + '</button>';
+          }).join("");
+        }
+        body = media + '<h3 class="quiz-q">' + esc(title) + '</h3><div class="opts" id="rvOpts">' + optsHtml + '</div>';
+      } else {
+        body = '<div class="qmedia" style="min-height:0;display:flex;align-items:center;justify-content:center;font-size:38px">🧰</div>' +
+          '<h3 class="quiz-q">「' + esc(it.title) + '」<br>高频误判是什么？正确的采购动作是什么？</h3>' +
+          '<p class="small">先在心里（或开口）说一遍，再点下面的按钮对照。</p>' +
+          (rvRun.answered ? "" : '<div class="row"><button class="btn primary" data-rv-self="1">说出来了 ✓</button><button class="btn line" data-rv-self="0">没说出来 ✗</button></div>');
+      }
+      var fb = "";
+      if (rvRun.answered){
+        var after = rvGet(it.id);
+        fb = '<div class="qfb ' + (rvRun.ok ? "ok" : "no") + '"><b>' + (rvRun.ok ? "答对了 ✓" : "又错了 ✗") + (q && q.type !== "text" ? ' · 正确答案：' + esc(optLabel(q.answer)) : (q ? ' · 正确答案：' + "ABCD"[q.answerIdx] + " " + esc(q.options[q.answerIdx]) : "")) + '</b>' + esc(it.right) +
+          '<div class="rv-act"><b>采购动作：</b>' + esc(it.action) + '</div>' +
+          '<div class="small mt">' + (after && after.cleared ? "已掌握，从错题本消除 ✓" : "下一轮：" + esc((after && after.nextNote) || "")) + '</div></div>' +
+          '<div class="row mt"><button class="btn primary" data-rv-next="1">' + (rvRun.i + 1 >= rvRun.queue.length ? "看本轮结果 →" : "下一题 →") + '</button></div>';
+      }
+      return '<div class="card quiz-card"><div class="quiz-top"><span>🔁 错题复习 · 第 ' + (rvRun.i + 1) + ' / ' + rvRun.queue.length + ' 个</span><span>错 ' + (it.wrongCount || 0) + ' 次</span></div>' +
+        '<div class="qbar"><i style="width:' + Math.round(rvRun.i / rvRun.queue.length * 100) + '%"></i></div>' + body + fb + '</div>';
+    }
+    if (rvRun && rvRun.i >= rvRun.queue.length){
+      var qids = rvRun.queue;
+      var left = rvDue().length, later = rvLater().length;
+      rvRun = null;
+      return '<div class="card"><h2 style="margin:0 0 6px">本轮复习完成</h2>' +
+        '<p>刚复习了 ' + qids.length + ' 个错题。答对的已推到 3 天后或消除；又错的已重置为 1 天后。</p>' +
+        '<div class="grid g3 mt rv-stats"><div class="stat"><b>' + left + '</b><span>今天还剩到期</span></div><div class="stat"><b>' + later + '</b><span>未到期（3 天后）</span></div><div class="stat"><b>' + rvCleared().length + '</b><span>已消除</span></div></div>' +
+        '<div class="row mt"><button class="btn primary" data-go="today">回今日课堂</button><button class="btn line" data-go="review">看错题本</button></div></div>';
+    }
+    var due = rvDue(), later2 = rvLater(), cl = rvCleared();
+    var t = todayStr();
+    function row(x){
+      var isDue = x.due && x.due <= t;
+      return '<div class="rv-row"><div class="rv-main"><span class="badge ' + (x.kind === "quiz" ? "b-v" : "b-g") + '">' + (x.kind === "quiz" ? "错题" : "案例") + '</span><b>' + esc(x.title) + '</b>' +
+        '<div class="small">' + esc(x.wrong || "") + '</div><div class="small">' + esc(x.right || "") + '</div><div class="small"><b>采购动作：</b>' + esc(x.action || "") + '</div></div>' +
+        '<div class="rv-side">' + (isDue ? '<span class="badge b-a">今日到期</span>' : '<span class="badge b-b">' + esc(x.due || "—") + '</span>') + '<span class="small">错 ' + (x.wrongCount || 0) + ' 次 · 第 ' + ((x.stage || 0) + 1) + ' 轮</span>' + (isDue ? "" : '<button class="btn small line" data-rv-one="' + esc(x.id) + '">提前复习</button>') + '</div></div>';
+    }
+    return '<div class="card"><div class="row sp"><div><h2 style="margin:0 0 4px">🔁 错题本 · 3/1 复习</h2><span class="small">答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期项自动出现在「今日课堂」顶部。</span></div>' + (due.length ? '<button class="btn primary" data-rv-start="1">开始复习（' + due.length + '）</button>' : '<span class="badge b-g">今天没有到期</span>') + '</div>' +
+      '<div class="grid g3 mt rv-stats"><div class="stat"><b>' + due.length + '</b><span>今日到期</span></div><div class="stat"><b>' + later2.length + '</b><span>3 天后待复习</span></div><div class="stat"><b>' + cl.length + '</b><span>已消除</span></div></div></div>' +
+      (due.length ? '<div class="card mt"><h3>今日到期（' + due.length + '）</h3>' + due.map(row).join("") + '</div>' : "") +
+      (later2.length ? '<div class="card mt"><h3>未到期（' + later2.length + '）</h3>' + later2.map(row).join("") + '</div>' : "") +
+      (!due.length && !later2.length ? '<div class="card mt"><p class="small">错题本是空的。去 <a href="#/quiz" data-go="quiz">认泵测验</a> 或 <a href="#/cases" data-go="cases">实战案例库</a> 做一遍，答错的会记进来。</p></div>' : "") +
+      (cl.length ? '<div class="card mt"><h3>已消除（' + cl.length + '）</h3><ul class="id-list">' + cl.map(function(x){ return '<li>' + esc(x.title) + ' <span class="small">· ' + esc(x.clearedAt || "") + ' 消除</span></li>'; }).join("") + '</ul></div>' : "") +
+      '<div class="note mt">这套错题本存在本机浏览器（localStorage），与「我的进度」页里来自 learning.db 的误解记录是两套；这里专管认泵测验与案例判断的 3/1 复习。</div>';
+  };
+
+  /* ----- CASE LIBRARY：脱敏实战案例库 ----- */
+  var CASES = window.PUMP_CASES || { intro:"", tags:[], verdicts:[], risks:[], cases:[] };
+  var CASE_KEY = "pump_cases_v1";
+  var caseFilter = "all", caseOpen = null;
+  function loadCaseProg(){ try { var o = JSON.parse(localStorage.getItem(CASE_KEY) || "null"); if (o && o.cases) return o; } catch(e){} return { cases:{} }; }
+  function saveCaseProg(p){ try { localStorage.setItem(CASE_KEY, JSON.stringify(p)); } catch(e){} }
+  function caseRec(c){ var p = loadCaseProg(); return p.cases[c.id] || { picks:[], scores:[], verdict:"", risk:"", checked:false }; }
+  function caseSet(cid, rec){ var p = loadCaseProg(); p.cases[cid] = rec; saveCaseProg(p); }
+  function caseById(id){ for (var i = 0; i < CASES.cases.length; i++) if (CASES.cases[i].id === id) return CASES.cases[i]; return null; }
+  function caseTagLabel(id){ var t = CASES.tags.filter(function(x){ return x.id === id; })[0]; return t ? t.label : id; }
+  function caseTotal(c, rec){ var s = 0; (rec.scores || []).forEach(function(v){ s += (+v || 0); }); return s; }
+  function caseScoreDone(c, rec){ return (rec.scores || []).length === c.score.items.length && (rec.scores || []).every(function(v){ return v !== null && v !== undefined && v !== ""; }); }
+  function caseVerdictOk(c, rec){ return rec.verdict === c.truth.verdict; }
+  function caseRiskOk(c, rec){ return rec.risk === c.truth.risk; }
+
+  VIEWS.cases = function(){
+    if (caseOpen){
+      var c = caseById(caseOpen);
+      if (c) return caseDetail(c);
+      caseOpen = null;
+    }
+    var tags = CASES.tags || [];
+    var chips = tags.map(function(t){
+      var n = t.id === "all" ? CASES.cases.length : CASES.cases.filter(function(c){ return c.tags.indexOf(t.id) >= 0; }).length;
+      return '<button class="chip' + (caseFilter === t.id ? " on" : "") + '" data-case-tag="' + t.id + '">' + esc(t.label) + ' <span>' + n + '</span></button>';
+    }).join("");
+    var list = CASES.cases.filter(function(c){ return caseFilter === "all" || c.tags.indexOf(caseFilter) >= 0; });
+    var done = CASES.cases.filter(function(c){ return caseRec(c).checked; }).length;
+    var cards = list.map(function(c){
+      var rec = caseRec(c), cst = rec.checked;
+      var res = "";
+      if (cst){
+        var vOk = caseVerdictOk(c, rec), rOk = caseRiskOk(c, rec);
+        res = '<div class="case-done ' + (vOk && rOk ? "good" : "part") + '">' + (vOk && rOk ? "✓ 判断正确" : (vOk ? "结论对，风险档偏了" : "结论不符")) + (c.score && caseScoreDone(c, rec) ? " · 自评 " + caseTotal(c, rec) + " / " + (c.score.items.length * c.score.max) : "") + '</div>';
+      }
+      return '<div class="card case-card" data-case-open="' + c.id + '">' +
+        '<div class="row sp"><span class="case-no">' + esc(c.code) + '</span><span class="small">' + esc(c.kind) + '</span></div>' +
+        '<h3>' + esc(c.title) + '</h3>' +
+        '<p class="small case-sum">' + esc(c.summary) + '</p>' +
+        '<div class="case-tags">' + c.tags.map(function(t){ return '<span class="badge b-n">' + esc(caseTagLabel(t)) + '</span>'; }).join("") + (c.photos && c.photos.length ? '<span class="badge b-b">' + c.photos.length + ' 张现场照片</span>' : '<span class="badge b-n">无照片 · 桌面研判</span>') + '</div>' +
+        res +
+        '<div class="row mt"><button class="btn primary small" data-case-open="' + c.id + '">' + (cst ? "再看一遍 / 重做" : "开始做题 →") + '</button>' + (cst ? '<span class="small">高频误判：' + esc(c.mis.title) + '</span>' : "") + '</div></div>';
+    }).join("");
+    return '<div class="card"><div class="row sp"><div><h2 style="margin:0 0 4px">🧰 实战案例库 <span class="small" style="font-weight:400">· 已脱敏</span></h2><span class="small">' + esc(CASES.intro) + '</span></div><div style="text-align:right"><div class="badge b-g">已完成 ' + done + ' / ' + CASES.cases.length + '</div></div></div>' +
+      '<div class="case-steps mt"><span>① 看照片/记录找设备、找红旗</span><span>② 自己打分/判断</span><span>③ 对照真实记录</span><span>④ 记住 1 个高频误判 + 采购动作</span></div>' +
+      '<div class="chip-row mt"><span class="small">按现象索引：</span>' + chips + '</div></div>' +
+      (list.length ? '<div class="grid g2 mt">' + cards + '</div>' : '<div class="card mt"><p class="small">这个现象下暂时没有案例。</p></div>') +
+      '<div class="note mt">案例来自真实供应商考察记录与现场照片；供应商名称、联系人、电话、价格、合同号等信息已隐去，仅供内部学习。判断错了的案例会进「错题本」，按 3/1 间隔复习。</div>';
+  };
+
+  function casePhotosHtml(c){
+    if (c.photos && c.photos.length){
+      return '<div class="case-photos">' + c.photos.map(function(p, i){
+        return '<figure class="case-photo" data-zoom="' + p.src + '" data-cap="' + esc((i + 1) + " · " + p.cap) + '"><img src="' + p.src + '" alt="' + esc(p.cap) + '" loading="lazy"><figcaption>' + (i + 1) + ' · ' + esc(p.cap) + '</figcaption></figure>';
+      }).join("") + '</div>';
+    }
+    var docs = (c.docs || []).map(function(d){ return '<div class="doc-row"><span class="dk">' + esc(d.k) + '</span><span class="dv">' + esc(d.v) + '</span></div>'; }).join("");
+    return '<div class="note">本案没有现场照片，只有考察记录与公开信息 —— 练「桌面研判」。</div><div class="case-docs mt">' + docs + '</div>';
+  }
+
+  function caseDetail(c){
+    var rec = caseRec(c), checked = !!rec.checked;
+    var picks = rec.picks || [], scores = rec.scores || [];
+    var maxTotal = c.score ? c.score.items.length * c.score.max : 0;
+
+    var finds = c.finds.map(function(f, i){
+      var on = picks.indexOf(i) >= 0;
+      var cls = "pick" + (on ? " on" : "");
+      if (checked){
+        if (f.ok && on) cls += " ok";
+        else if (!f.ok && on) cls += " no";
+        else if (f.ok && !on) cls += " miss";
+      }
+      return '<button class="' + cls + '" data-case-pick="' + i + '"><span class="pk">' + (on ? "✓" : "+") + '</span>' + esc(f.t) + (checked && f.ok && !on ? '<em>漏选</em>' : "") + '</button>' +
+        (checked ? '<div class="pnote' + (f.ok === on ? "" : " warn") + '">' + (f.ok ? "✓ " : "✗ ") + esc(f.note) + '</div>' : "");
+    }).join("");
+
+    var scoreHtml = "";
+    if (c.score){
+      var rows = c.score.items.map(function(it, di){
+        var v = scores[di];
+        var btns = "";
+        for (var k = 0; k <= c.score.max; k++){
+          btns += '<button class="sb' + (String(v) === String(k) ? " on" : "") + '" data-case-score="' + di + ':' + k + '">' + k + '</button>';
+        }
+        var realCls = "", realTxt = "";
+        if (checked){
+          var diff = (v == null ? "" : (+v - it.real));
+          realCls = (v != null && +v === it.real) ? "good" : "off";
+          realTxt = '<span class="real-tag ' + realCls + '">真实 ' + it.real + ' / ' + c.score.max + (v != null && +v !== it.real ? " · 你差 " + (diff > 0 ? "+" + diff : diff) : "") + '</span>';
+        }
+        return '<div class="sc-row"><div class="sc-k"><b>' + esc(it.k) + '</b>' + (checked ? '<span class="small">' + esc(it.hint) + '</span>' : "") + '</div><div class="sc-btns">' + btns + '</div>' + realTxt + '</div>';
+      }).join("");
+      scoreHtml = '<div class="card mt"><h3>第 2 步 · 自己打分（每项 0–' + c.score.max + ' 分，共 ' + maxTotal + ' 分）</h3>' +
+        '<p class="small">按《多级泵现场查验》口径：<b>只给照片/记录里拿得到的证据打分</b>；没取证 = 0 分，但标「待补证」。</p>' + rows +
+        '<div class="sc-total">你的总分：<b>' + (caseScoreDone(c, rec) ? caseTotal(c, rec) + " / " + maxTotal : "未打完") + '</b>' + (checked ? ' <span class="small">· 真实：' + c.truth.total + ' / ' + maxTotal + '</span>' : "") + '</div></div>';
+    }
+
+    var vOpts = (CASES.verdicts || []).map(function(v){
+      return '<button class="vb' + (rec.verdict === v ? " on" : "") + (checked ? (v === c.truth.verdict ? " ok" : (rec.verdict === v ? " no" : "")) : "") + '" data-case-verdict="' + esc(v) + '">' + esc(v) + '</button>';
+    }).join("");
+    var rOpts = (CASES.risks || []).map(function(v){
+      return '<button class="vb' + (rec.risk === v ? " on" : "") + (checked ? (v === c.truth.risk ? " ok" : (rec.risk === v ? " no" : "")) : "") + '" data-case-risk="' + esc(v) + '">' + esc(v) + '</button>';
+    }).join("");
+    var judgeHtml = '<div class="card mt"><h3>' + (c.score ? "第 3 步 · 下结论" : "第 2 步 · 下结论") + '</h3>' +
+      '<div class="judge-row"><span class="jl">考察结论</span><div class="jbs">' + vOpts + '</div></div>' +
+      '<div class="judge-row"><span class="jl">风险等级</span><div class="jbs">' + rOpts + '</div></div>' +
+      (checked ? '<div class="truth-box"><div class="tb-row"><b>真实记录</b><span>' + esc(c.truth.verdict) + ' · 风险' + esc(c.truth.risk) + (c.truth.total != null ? ' · ' + c.truth.total + ' / ' + maxTotal + ' 分' : "") + '</span></div>' +
+        (c.truth.band ? '<div class="small">' + esc(c.truth.band) + '</div>' : "") + '<p style="margin:6px 0 0">' + esc(c.truth.note) + '</p></div>' : "") + '</div>';
+
+    var canCheck = true;
+    if (c.score && !caseScoreDone(c, rec)) canCheck = false;
+    if (!rec.verdict || !rec.risk) canCheck = false;
+
+    var resultHtml = "";
+    if (checked){
+      var vOk = caseVerdictOk(c, rec), rOk = caseRiskOk(c, rec);
+      resultHtml = '<div class="card mt mis-card"><div class="row sp"><h3 style="margin:0">⚠️ 这张卡绑定的高频误判</h3><span class="badge b-r">必记</span></div>' +
+        '<h4>' + esc(c.mis.title) + '</h4>' +
+        '<div class="mis-row"><span class="ml bad">错在哪</span><div>' + esc(c.mis.wrong) + '</div></div>' +
+        '<div class="mis-row"><span class="ml good">正解</span><div>' + esc(c.mis.right) + '</div></div>' +
+        '<div class="mis-row"><span class="ml act">采购动作</span><div>' + esc(c.mis.action) + '</div></div>' +
+        (c.clips && c.clips.length ? '<div class="clips">' + c.clips.map(function(x){ return '<div class="clip"><b>' + esc(x.k) + '</b>' + esc(x.v) + '</div>'; }).join("") + '</div>' : "") +
+        '<div class="takeaway">💡 一句话带走：' + esc(c.take) + '</div>' +
+        '<div class="judge-res ' + (vOk && rOk ? "good" : "off") + '">你的判断：' + (rec.verdict || "—") + ' · 风险 ' + (rec.risk || "—") + '　|　真实：' + esc(c.truth.verdict) + ' · 风险 ' + esc(c.truth.risk) + '　→　' + (vOk && rOk ? "判断正确 ✓" : "有偏差，重新对照上面真实记录") + '</div>' +
+        (vOk ? "" : '<div class="small" style="margin-top:6px">结论不符的案例已记入 <a href="#/review" data-go="review">错题本</a>，明天到期。</div>') +
+        '</div>';
+    }
+
+    var nav = '<div class="row mt"><button class="btn line" data-case-back="1">← 返回案例列表</button>' +
+      (!checked ? '<button class="btn primary" data-case-check="1"' + (canCheck ? "" : ' disabled title="先完成打分并选出结论/风险"') + '>' + (canCheck ? "对照真实记录 →" : (c.score && !caseScoreDone(c, rec) ? "先打完分并选结论" : "先选出结论与风险")) + '</button>' : '<button class="btn line" data-case-reset="' + c.id + '">清空本案重做</button>') +
+      '<button class="btn line" data-go="review">去错题本</button></div>';
+
+    return '<div class="case-top"><button class="btn small line" data-case-back="1">← 案例列表</button><span class="case-crumb">' + esc(c.code) + ' · ' + esc(c.kind) + '</span></div>' +
+      '<div class="card"><div class="case-head"><span class="case-no big">' + esc(c.code) + '</span><div><h2 style="margin:0 0 4px">' + esc(c.title) + '</h2><div class="small">' + esc(c.rel || "") + ' · 已脱敏</div></div></div>' +
+      '<p style="margin:10px 0 6px">' + esc(c.summary) + '</p>' +
+      '<div class="case-tags">' + c.tags.map(function(t){ return '<span class="badge b-n">' + esc(caseTagLabel(t)) + '</span>'; }).join("") + '</div>' +
+      casePhotosHtml(c) + '</div>' +
+      '<div class="card mt"><h3>' + esc(c.findTitle) + '</h3><p class="small">' + esc(c.findHint) + (checked ? "（已对照：✓ 应选 · ✗ 不该选 · 漏选 = 应选没选）" : "") + '</p><div class="pick-list">' + finds + '</div></div>' +
+      scoreHtml + judgeHtml + resultHtml +
+      '<div class="note mt">案例均已脱敏：供应商名称、联系人、电话、价格、合同号等已隐去；设备、口径、打分与结论来自真实尽调记录。</div>' +
+      nav;
+  }
 
   /* ----- PROGRESS ----- */
   VIEWS.progress = function(){
@@ -2619,7 +3318,7 @@ window.PUMP_SVG = (function () {
       return '<li><span class="t">' + esc(e.ts) + '</span><span class="kind k-' + esc(e.activity) + '">' + esc(KIND[e.activity] || e.activity) + '</span><span><b>' + esc(e.concept_title) + '</b></span><span class="s">' + e.score.toFixed(2) + '</span></li>';
     }).join("");
     var mis = (D.misconceptions || []).map(function(x){ return '<li><b>' + esc(x.concept_title) + '</b>：' + esc(x.description) + (x.seen_count > 1 ? ' <span class="badge b-r">×' + x.seen_count + '</span>' : '') + '</li>'; }).join("");
-    return courseBlock + '<p class="sec-sub">数据来自 <b>learning.db</b> · 生成于 ' + esc(D.generated_at) + '。每次在对话里收课 / 刷新 dashboard，这里会自动更新。</p>' +
+    return courseBlock + rvBookCard() + '<p class="sec-sub">数据来自 <b>learning.db</b> · 生成于 ' + esc(D.generated_at) + '。每次在对话里收课 / 刷新 dashboard，这里会自动更新。</p>' +
       '<div class="grid g4">' +
         '<div class="stat"><b>' + (c.mastered || 0) + ' / ' + (s.total_concepts || 0) + '</b><span>已掌握</span></div>' +
         '<div class="stat"><b>' + Math.round(s.total_minutes || 0) + '′</b><span>累计学习分钟</span></div>' +
@@ -2635,7 +3334,7 @@ window.PUMP_SVG = (function () {
   };
 
   /* ---------------- router & events ---------------- */
-  var ROUTES = ["home","today","path","atlas","scenes","compare","quiz","progress"];
+  var ROUTES = ["home","today","path","atlas","scenes","compare","quiz","cases","review","progress"];
   var pendingFocus = null;
   function currentRoute(){ var h = (location.hash || "#/home").replace(/^#\/?/, ""); return ROUTES.indexOf(h) >= 0 ? h : "home"; }
   function render(){
@@ -2669,7 +3368,7 @@ window.PUMP_SVG = (function () {
     if (currentRoute() === route){ render(); } else { location.hash = "#/" + route; }
   }
   document.addEventListener("click", function(ev){
-    var t = ev.target.closest ? ev.target.closest("[data-go],[data-filter],[data-g],[data-cpt],[data-quiz],[data-quiz-start],[data-quiz-home],[data-opt],[data-quiz-next],[data-close],[data-close-modal],[data-start-lesson],[data-open-lesson],[data-read-done],[data-lans],[data-lnext],[data-relearn],[data-class-home],[data-zoom],[data-zoom-svg],[data-lb-close],[data-reset-course]") : null;
+    var t = ev.target.closest ? ev.target.closest("[data-go],[data-filter],[data-g],[data-cpt],[data-quiz],[data-quiz-start],[data-quiz-home],[data-opt],[data-quiz-next],[data-close],[data-close-modal],[data-start-lesson],[data-open-lesson],[data-read-done],[data-lans],[data-lnext],[data-relearn],[data-class-home],[data-zoom],[data-zoom-svg],[data-lb-close],[data-reset-course],[data-case-tag],[data-case-open],[data-case-back],[data-case-pick],[data-case-score],[data-case-verdict],[data-case-risk],[data-case-check],[data-case-reset],[data-rv-start],[data-rv-one],[data-rv-opt],[data-rv-self],[data-rv-next]") : null;
     if (!t) return;
     if (t.hasAttribute("data-close-modal")){ $("#modal").classList.remove("on"); }
     if (t.hasAttribute("data-close")){ $("#modal").classList.remove("on"); if (t.getAttribute("data-close") === "1" && !t.hasAttribute("data-go")) return; }
@@ -2704,6 +3403,49 @@ window.PUMP_SVG = (function () {
       $$('[data-g="' + id + '"]').forEach(function(b){ b.classList.toggle("on", b === t); });
       return;
     }
+    if (t.hasAttribute("data-case-tag")){ caseFilter = t.getAttribute("data-case-tag"); caseOpen = null; render(); return; }
+    if (t.hasAttribute("data-case-open")){ caseOpen = t.getAttribute("data-case-open"); render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute("data-case-back")){ caseOpen = null; render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute("data-case-pick")){
+      if (caseOpen){ var cc = caseById(caseOpen), rcp = caseRec(cc), pi = +t.getAttribute("data-case-pick");
+        if (rcp.checked) return;
+        var at = rcp.picks.indexOf(pi); if (at >= 0) rcp.picks.splice(at, 1); else rcp.picks.push(pi);
+        caseSet(cc.id, rcp); render(); }
+      return;
+    }
+    if (t.hasAttribute("data-case-score")){
+      if (caseOpen){ var cc2 = caseById(caseOpen), rcs = caseRec(cc2); if (rcs.checked) return;
+        var pr = t.getAttribute("data-case-score").split(":"); rcs.scores[+pr[0]] = +pr[1]; caseSet(cc2.id, rcs); render(); }
+      return;
+    }
+    if (t.hasAttribute("data-case-verdict")){
+      if (caseOpen){ var cc3 = caseById(caseOpen), rcv = caseRec(cc3); if (rcv.checked) return; rcv.verdict = t.getAttribute("data-case-verdict"); caseSet(cc3.id, rcv); render(); }
+      return;
+    }
+    if (t.hasAttribute("data-case-risk")){
+      if (caseOpen){ var cc4 = caseById(caseOpen), rcr = caseRec(cc4); if (rcr.checked) return; rcr.risk = t.getAttribute("data-case-risk"); caseSet(cc4.id, rcr); render(); }
+      return;
+    }
+    if (t.hasAttribute("data-case-check")){
+      if (caseOpen){ var cc5 = caseById(caseOpen), rc5 = caseRec(cc5);
+        if (cc5.score && !caseScoreDone(cc5, rc5)) return;
+        if (!rc5.verdict || !rc5.risk) return;
+        rc5.checked = true; caseSet(cc5.id, rc5);
+        if (!caseVerdictOk(cc5, rc5)){
+          rvAddWrong({ id:"case:" + cc5.id, kind:"case", title: cc5.title, wrong: "你判断：" + rc5.verdict + " · 风险" + rc5.risk, right: "真实：" + cc5.truth.verdict + " · 风险" + cc5.truth.risk + " —— " + cc5.truth.note, action: cc5.mis.action, payload: { caseId: cc5.id } });
+        }
+        render(); window.scrollTo(0, 0); }
+      return;
+    }
+    if (t.hasAttribute("data-case-reset")){
+      var rid = t.getAttribute("data-case-reset");
+      caseSet(rid, { picks:[], scores:[], verdict:"", risk:"", checked:false }); render(); window.scrollTo(0, 0); return;
+    }
+    if (t.hasAttribute("data-rv-start")){ startReview(null); return; }
+    if (t.hasAttribute("data-rv-one")){ startReview(t.getAttribute("data-rv-one")); return; }
+    if (t.hasAttribute("data-rv-opt")){ rvAnswer(t.getAttribute("data-rv-opt")); render(); return; }
+    if (t.hasAttribute("data-rv-self")){ rvAnswer(t.getAttribute("data-rv-self")); render(); return; }
+    if (t.hasAttribute("data-rv-next")){ rvNext(); return; }
     if (t.hasAttribute("data-cpt")){ openConcept(t.getAttribute("data-cpt")); return; }
     if (t.hasAttribute("data-quiz")){ startQuiz(t.getAttribute("data-quiz")); return; }
     if (t.hasAttribute("data-quiz-start")){ startQuiz(t.getAttribute("data-quiz-start")); return; }
