@@ -1,5 +1,5 @@
 window.PUMP_DATA = {
- "generated_at": "2026-12-26 01:32",
+ "generated_at": "2026-12-26 01:33",
  "meta": {
   "goal_title": "一个月认泵 + 懂市场：看到泵能认出类型、说出区别与需求（自贡工业泵 · 采购）",
   "curriculum": "custom",
