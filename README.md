@@ -31,14 +31,14 @@ python deploy.py "更新说明"   # 提交并推送到 GitHub Pages（令牌从�
 | 路由 | 内容 |
 |---|---|
 | `#/home` 总览 | 今日计划（来自 learning.db）、学习进度、30 秒口诀、公司一瞥（官网图） |
-| `#/today` 今日课堂 | **网站内直接上课**：14 课（读要点 → 看图（可放大）→ 3 题练习 → 即时批改/解析 → 自动记分 + 简版间隔复习 3/1 天）；课程进度存 localStorage。顶栏/首屏「▶ 继续学习」直达。`lessons.js` 存 14 课内容与题库 |
+| `#/today` 今日课堂 | **网站内直接上课**：14 课（读原理 → 看图（2–4 张，逐图带「看什么」图注、可放大）→ 10 题练习（选择 / 判断 / 看图 / 计算 / 场景，每题带解析 + 绑定的采购动作）→ 即时批改 → 答错自动进错题本 → 自动记分 + 简版间隔复习 3/1 天）；课程进度存 localStorage。顶栏/首屏「▶ 继续学习」直达。`lessons.js` 存 14 课内容与题库（由 `lessons_src/*.js` 生成） |
 | `#/path` 学习地图 | 14 个概念 · 4 层 · 前置门控 · 点卡片看目标 / 证据 / 误解 |
 | `#/atlas` 泵型图鉴 | 离心 / 轴流 / 混流 / 渣浆：官网实物照片 + 原创剖视 SVG + 30 秒识别要点 + 子型号 + 自贡型号 |
 | `#/scenes` 实际工况 | 5 个工况：官网案例现场照片 + 原创流程图 + 工况特点 / 谁在干活 / 为什么选它 / 采购问清 |
 | `#/compare` 对比·速查 | 四大泵型对比大表、两套命名（结构 vs 用途）、材质小抄、采购询价 8 问、市场速查（L3 提前看） |
 | `#/quiz` 认泵测验 | 看图认泵 20 题（16 张官网实物 + 4 张剖视示意图）+ 快问快答 10 题，即时判分 + 解析 + 错题回看；最佳成绩存 localStorage |
 | `#/cases` 实战案例库 | 5 个脱敏尽调案例（A–E 厂）：看现场照片找设备/红旗 → 选已见证据 → 25 分制自评 → 下结论/定风险 → 对照真实记录与高频误判（含采购动作）。判断错自动进错题本 |
-| `#/review` 错题本 | 3/1 间隔复习：案例判断与快问快答答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期项出现在「今日课堂」顶部 |
+| `#/review` 错题本 | 3/1 间隔复习：案例判断、认泵测验与课堂练习答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期项出现在「今日课堂」顶部；课堂错题可原题重考（含图片题） |
 | `#/progress` 我的进度 | 已掌握 / 累计分钟 / 连续天数、7 天投入柱状图、到期复习、误解本、概念三分解、最近证据、错题本卡片 |
 
 ## 数据怎么更新
@@ -47,7 +47,8 @@ python deploy.py "更新说明"   # 提交并推送到 GitHub Pages（令牌从�
   - 每次 `mentor close-day` / `mentor dashboard` 会自动刷新 `data.js`；
   - 也可以手动运行 `mentor site`。
 - **`index.html` 是打包产物**：`template.html`（外壳）+ `data.js` + `content.js` + `schematics.js` 内联拼成的单文件；`mentor site` 会自动重新打包（`close-day` / `dashboard` 也会触发）。单文件在桌面预览窗格和双击打开时都能完整运行（预览窗格不加载外部本地脚本，所以必须内联）。
-- 改教学内容：编辑 `content.js`（文案 / 题库）或 `schematics.js`（SVG 示意）或 `template.html`（样式 / 逻辑），然后运行 `mentor site` 重新打包 `index.html`。
+- 改教学内容：编辑 `lessons_src/NN_<id>.js`（每课一个对象：one / figures / sections / mis / questions），运行 `python lessons_src/build_lessons.py` 生成 `lessons.js`（会自检题数、图片是否存在、SVG 是否存在），再 `cd .. && ./mentor site` 重新打包 `index.html`。`content.js`（图鉴 / 工况 / 对比 / 认泵测验题库）与 `schematics.js`（原创 SVG：4 泵型剖视 + 5 工况流程 + 第 1 课扬程构成 `system`）仍可直接改。
+- **课堂数据结构**：`figures: [{ src | svg, cap, look }]`（look = 看图注「看什么」）；`sections: [{ h, p?, list?, table? }]`；`mis: [{ w, r }]`（常见误判）；`questions: [{ tag, q, opts, a, why, act, img?/imgCap?/svg?/svgCap? }]`（act = 绑定的采购动作）。答错的课堂题自动进错题本（`kind:"lesson"`，payload 指向课内原题，可原题重考）。
 - **实战案例库**：`cases.js`（5 个案例数据，已脱敏：供应商称 A–E 厂，无名称/电话/价格）+ `assets/img/cases/`（a1–a5、b1–b5 现场照片，1280×960 webp）。
 - **错题本**：存浏览器 localStorage（键 `pump_review_v1`），与 learning.db 的误解记录是两套。
 - `assets/img/` 来自自贡工业泵官网（产品中心 / 客户案例），仅作个人学习使用。

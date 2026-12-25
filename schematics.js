@@ -354,5 +354,38 @@ window.PUMP_SVG = (function () {
     return svg(640, 376, p, inner);
   }
 
-  return { centrifugal, axial, mixed, slurry, evap, process, fgd, mine, water };
+  /* =============== 第 1 课：装置扬程 H 由哪几段组成 =============== */
+  function system() {
+    const p = "sy" + (++n);
+    const inner = `
+      <!-- suction tank -->
+      ${node(28, 232, 150, 104, "var(--sv-shell)")}
+      <rect x="31" y="268" width="144" height="65" fill="var(--sv-liquid)" opacity=".32"/>
+      <text x="103" y="222" text-anchor="middle" class="sv-t2">吸入池 / 低位槽</text>
+      <text x="103" y="356" text-anchor="middle" class="sv-sub">液面高度 z₁（位能）</text>
+      <!-- pump -->
+      ${pumpIcon(268, 296, 24, "var(--sv-accent)", p, "泵", "电 → 轴功率 → 液体能量")}
+      ${flow(p, "M 178 300 H 242")}
+      <!-- discharge pipe up to tank -->
+      ${flow(p, "M 294 296 H 380 V 98 H 470")}
+      <!-- top tank -->
+      ${node(470, 58, 146, 112, "var(--sv-shell2)")}
+      <rect x="473" y="110" width="140" height="57" fill="var(--sv-liquid)" opacity=".32"/>
+      <text x="543" y="44" text-anchor="middle" class="sv-t2">高位槽 / 塔器 / 换热器</text>
+      <text x="543" y="190" text-anchor="middle" class="sv-sub">液面高度 z₂ · 顶部压力 p₂</text>
+      <!-- Δz arrow -->
+      <line x1="444" y1="110" x2="444" y2="268" stroke="#64748b" stroke-width="2" marker-start="url(#${p}-g)" marker-end="url(#${p}-g)"/>
+      ${label(458, 180, "Δz 高度差", "start")}
+      ${label(458, 198, "（净提升，米）", "start", "sv-sub")}
+      <!-- losses labels -->
+      ${label(40, 330, "吸入管路损失 h_f,吸", "start", "sv-sub")}
+      ${label(308, 122, "排出管路 + 弯头/阀门损失 h_f,排", "start", "sv-sub")}
+      ${label(308, 140, "换热器 / 塔器 / 喷头等设备阻力", "start", "sv-sub")}
+      <!-- formula -->
+      ${label(320, 382, "所需扬程 H = Δz + (p₂−p₁)/(ρg) + h_f,吸 + h_f,排 + 设备阻力 —— 不只是「高度差」", "middle", "sv-cap")}
+    `;
+    return svg(640, 396, p, inner);
+  }
+
+  return { centrifugal, axial, mixed, slurry, evap, process, fgd, mine, water, system };
 })();

@@ -361,8 +361,30 @@
   .lv-svg{padding:4px 6px;background:var(--card)}
   .lv-wide{max-width:640px}
   .lv-wide img{height:auto;max-height:360px}
-  .lv-fig figcaption{padding:7px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .lv-fig figcaption{padding:7px 10px 9px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);display:block}
+  .fcap{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .flook{display:block;margin-top:4px;font-size:12.5px;line-height:1.65;color:var(--ink)}
+  .flook b{color:var(--accent);font-weight:700}
   .zhint{color:var(--accent);white-space:nowrap;font-size:11.5px}
+  .lsn-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:0 0 4px}
+  .lsec p{font-size:16.5px;line-height:1.9;margin:8px 0}
+  .lsec h3{margin-bottom:4px}
+  .ltable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  .ltable th,.ltable td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;line-height:1.65}
+  .ltable th{background:var(--soft);font-weight:700;font-size:12.5px;white-space:nowrap}
+  .ltable td:first-child{font-weight:700;white-space:nowrap}
+  .ltable-wrap{overflow-x:auto}
+  .mis-list{list-style:none;margin:6px 0 0;padding:0}
+  .mis-list li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.75}
+  .mis-list li:last-child{border-bottom:none}
+  .mis-x{color:#b93a2b;font-weight:700}
+  .mis-v{color:#0d8a5a;font-weight:700}
+  html[data-theme="dark"] .mis-x{color:#fca5a5} html[data-theme="dark"] .mis-v{color:#86efac}
+  .qtag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-right:8px;vertical-align:middle;white-space:nowrap}
+  .qact{margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:13.5px;line-height:1.7;color:var(--ink);display:block}
+  .qact b{color:var(--accent);display:inline;margin:0}
+  html.big .lsec p{font-size:19px}
+  html.big .mis-list li{font-size:17.5px}
   .lesson-prog{display:flex;align-items:center;gap:12px;margin:8px 0 16px;font-size:12.5px;color:var(--muted)}
   .bar-track{flex:1;height:9px;border-radius:99px;background:var(--bg2);overflow:hidden}
   .bar-track i{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#0d9488)}
@@ -698,8 +720,9 @@
   var lesson = null;
   function startLesson(id, mode){
     var L = LSN.lessons[id]; if (!L) return;
-    var qs = (L.questions || []).slice();
-    if (mode === "review") qs = shuffled(qs, Date.now() & 0xffff).slice(0, Math.min(2, qs.length));
+    // 保留每题在题库里的原始序号 _i：错题本按它回查题目
+    var qs = (L.questions || []).map(function(q, i){ var c = {}; for (var k in q) c[k] = q[k]; c._i = i; return c; });
+    if (mode === "review") qs = shuffled(qs, Date.now() & 0xffff).slice(0, Math.min(3, qs.length));
     lesson = { id:id, mode: mode || "learn", phase: (mode === "review" ? "quiz" : "read"), quiz: qs, qi:0, picked:null, answered:false, answers:[], startedAt: Date.now(), result:null };
     if (currentRoute() === "today") render(); else location.hash = "#/today";
     window.scrollTo(0, 0);
@@ -709,6 +732,19 @@
     var q = lesson.quiz[lesson.qi]; var ok = String(val) === String(q.a);
     lesson.picked = String(val); lesson.answered = true;
     lesson.answers.push({ ok: ok, q: q.q, val: val });
+    if (!ok){
+      var LL = LSN.lessons[lesson.id] || {};
+      var idx = (q._i == null ? lesson.qi : q._i);
+      rvAddWrong({
+        id: "lsn:" + lesson.id + ":" + idx,
+        kind: "lesson",
+        title: (LL.short || lesson.id) + " · " + (q.tag || "练习") + "：" + String(q.q).slice(0, 46),
+        wrong: "你选了：" + q.opts[val],
+        right: "正确答案：" + q.opts[q.a] + "。" + (q.why || ""),
+        action: q.act || "",
+        payload: { lessonId: lesson.id, qIdx: idx }
+      });
+    }
     render();
   }
   function lessonNext(){
@@ -755,6 +791,46 @@
     }
     return "";
   }
+  /* 多图讲解：figures = [{ src | svg, cap, look }]，每张图带「看什么」图注 */
+  function lessonFigures(L){
+    var fs = L.figures;
+    if (!fs || !fs.length) return lessonVisual(L.visual);
+    return '<div class="lv-grid">' + fs.map(function(f){
+      var look = f.look ? '<span class="flook"><b>👀 看什么：</b>' + esc(f.look) + '</span>' : "";
+      var cap = '<span class="fcap"><span>' + esc(f.cap || "") + '</span><span class="zhint">🔍 点图放大</span></span>';
+      if (f.svg && S[f.svg]){
+        return '<figure class="lv-fig" data-zoom-svg="1"><div class="lv-svg">' + S[f.svg]() + '</div><figcaption>' + cap + look + '</figcaption></figure>';
+      }
+      if (f.src){
+        return '<figure class="lv-fig" data-zoom="' + f.src + '" data-cap="' + esc(f.cap || "") + '"><img src="' + f.src + '" alt="' + esc(f.alt || f.cap || "") + '"><figcaption>' + cap + look + '</figcaption></figure>';
+      }
+      return "";
+    }).join("") + '</div>';
+  }
+  /* 正文分节：sections = [{ h, p?, list?, table? }] */
+  function renderLessonSections(L){
+    if (!L.sections || !L.sections.length){
+      var pts = (L.points || []).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("");
+      return pts ? '<div class="card l-card lsec"><h3>要点</h3><ul class="pts">' + pts + '</ul></div>' : "";
+    }
+    return L.sections.map(function(s){
+      var h = '<h3>' + esc(s.h || "") + '</h3>', body = "";
+      if (s.p){ (Array.isArray(s.p) ? s.p : [s.p]).forEach(function(t){ if (t) body += '<p>' + esc(t) + '</p>'; }); }
+      if (s.list && s.list.length){ body += '<ul class="pts">' + s.list.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>'; }
+      if (s.table && s.table.cols){
+        body += '<div class="ltable-wrap"><table class="ltable"><thead><tr>' + s.table.cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>' +
+          s.table.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+      }
+      return '<div class="card l-card lsec">' + h + body + '</div>';
+    }).join("");
+  }
+  /* 常见误判：mis = [{ w: 误判, r: 正解 }] */
+  function renderLessonMisleads(L){
+    if (!L.mis || !L.mis.length) return "";
+    return '<div class="card l-card lsec"><h3>⚠️ 常见误判（采购最容易在这些地方被带偏）</h3><ul class="mis-list">' +
+      L.mis.map(function(m){ return '<li><div class="mis-x">✗ 误判：' + esc(m.w) + '</div><div class="mis-v">✓ 正解：' + esc(m.r) + '</div></li>'; }).join("") +
+      '</ul></div>';
+  }
   function openLightbox(html){ var lb = $("#lightbox"); if (!lb) return; $("#lbIn").innerHTML = html; lb.classList.add("on"); }
   function closeLightbox(){ var lb = $("#lightbox"); if (lb) lb.classList.remove("on"); }
 
@@ -764,13 +840,16 @@
     var idx = lessonIndex(lesson.id);
     var back = '<div class="cls-top"><button class="btn small line" data-class-home="1">← 今日课堂</button><span class="cls-crumb">' + esc(L.kicker || ("第 " + idx + " 课")) + ' · ' + (lesson.mode === "review" ? "复习" : "第 " + idx + " / " + LSN.course.length + " 课") + '</span></div>';
     if (lesson.phase === "read"){
-      var pts = (L.points || []).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("");
-      var fig = lessonVisual(L.visual);
+      var fig = lessonFigures(L);
+      var nFig = (L.figures || []).length || (L.visual ? 1 : 0);
+      var meta = '<div class="lsn-meta"><span>📚 本课约 ' + (L.mins || 12) + ' 分钟</span><span>🖼 ' + nFig + ' 张图</span><span>✍️ ' + lesson.quiz.length + ' 道题（选择 + 判断 + 看图 + 计算/场景）</span></div>';
       return '<article class="lesson">' + back +
         '<h1 class="l-title">' + esc(L.title || (conceptById(lesson.id) || {}).title || "") + '</h1>' +
+        meta +
         '<div class="bigidea"><span>一句话记住</span><b>' + esc(L.one) + '</b></div>' +
         fig +
-        '<div class="card l-card"><h3>要点</h3><ul class="pts">' + pts + '</ul></div>' +
+        renderLessonSections(L) +
+        renderLessonMisleads(L) +
         (L.confuse ? '<div class="note warn"><b>易混提醒：</b>' + esc(L.confuse) + '</div>' : "") +
         '<div class="cls-actions"><button class="btn go big" data-read-done="1">我读完了 → 练一练（' + lesson.quiz.length + ' 题）</button>' + (L.quizCta ? '<button class="btn line big" data-go="quiz">去认泵测验（20 题）→</button>' : '') + '<button class="btn line" data-class-home="1">先退出</button></div>' +
         '</article>';
@@ -783,15 +862,21 @@
         if (lesson.answered){ if (String(i) === String(q.a)) cls = " correct"; else if (String(i) === String(pick)) cls = " wrong"; }
         return '<button class="opt' + cls + '" ' + (lesson.answered ? "disabled " : "") + 'data-lans="' + i + '"><span class="k">' + "ABCD"[i] + '</span>' + esc(o) + '</button>';
       }).join("");
+      var qmedia = "";
+      if (q.img) qmedia = '<div class="qmedia"><img src="' + q.img + '" alt="' + esc(q.imgCap || "") + '"></div>' + (q.imgCap ? '<p class="small" style="margin:-6px 0 10px">' + esc(q.imgCap) + '</p>' : "");
+      else if (q.svg && S[q.svg]) qmedia = '<div class="qmedia">' + S[q.svg]() + '</div>' + (q.svgCap ? '<p class="small" style="margin:-6px 0 10px">' + esc(q.svgCap) + '</p>' : "");
       var fb = "";
       if (lesson.answered){
         var ok = String(pick) === String(q.a);
-        fb = '<div class="qfb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "答对了 ✓" : "答错了 ✗ · 正确答案 " + "ABCD"[q.a] + "：" + esc(q.opts[q.a])) + '</b>' + esc(q.why || "") + '</div>' +
+        fb = '<div class="qfb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "答对了 ✓" : "答错了 ✗ · 正确答案 " + "ABCD"[q.a] + "：" + esc(q.opts[q.a])) + '</b>' + esc(q.why || "") +
+          (q.act ? '<div class="qact"><b>🧰 采购动作：</b>' + esc(q.act) + '</div>' : "") +
+          (ok ? "" : '<div class="small" style="margin-top:6px">已自动记入错题本，明天会在「今日课堂」顶部和「错题本」里提醒你重做。</div>') + '</div>' +
           '<div class="cls-actions"><button class="btn go big" data-lnext="1">' + (lesson.qi + 1 < lesson.quiz.length ? "下一题 →" : "看结果 →") + '</button></div>';
       }
       return '<article class="lesson">' + back +
         '<div class="lesson-prog"><div class="bar-track"><i style="width:' + Math.round(lesson.qi / lesson.quiz.length * 100) + '%"></i></div><span>' + (lesson.mode === "review" ? "复习" : "练一练") + ' · 第 ' + (lesson.qi + 1) + ' / ' + lesson.quiz.length + ' 题</span></div>' +
-        '<h2 class="lq">' + esc(q.q) + '</h2>' +
+        qmedia +
+        '<h2 class="lq">' + (q.tag ? '<span class="qtag">' + esc(q.tag) + '</span>' : "") + esc(q.q) + '</h2>' +
         '<div class="opts lopts">' + opts + '</div>' + fb + '</article>';
     }
     var r = lesson.result || { best:0, total:0, minutes:1 };
@@ -834,11 +919,11 @@
       heroBtn = '';
     }
     var dueBtn = due.length ? '<button class="btn line big" data-start-lesson="' + due[0] + '" data-mode="review">🔁 到期复习（' + due.length + '）</button>' : '';
-    var hint = '<div class="hint">点「继续学习」直接在网页里上课：读要点 → 看实物图和剖视图（点图可放大）→ 做题 → 自动记分、安排复习。进度保存在本机浏览器。</div>';
+    var hint = '<div class="hint">点「继续学习」直接在网页里上课：读原理 → 看实物图/剖视图/案例照片（点图放大，图注写清看什么）→ 做 10 道题（选择/判断/看图/计算/场景，答错自动进错题本）→ 自动记分、安排复习。进度保存在本机浏览器。</div>';
     var rows = LSN.course.map(function(id, i){
       var L = LSN.lessons[id] || {}; var s = course.concepts[id] || {};
       var badge = s.learned ? (s.best >= s.total && s.total > 0 ? '<span class="badge b-g">已掌握</span>' : '<span class="badge b-a">待巩固</span>') : '<span class="badge b-n">未学</span>';
-      return '<div class="crow" data-open-lesson="' + id + '"><span class="cno">' + (i + 1) + '</span><div class="cmain"><b>' + esc(L.title || id) + '</b><span class="small">' + esc(L.kicker || "") + (s.learned && s.next ? ' · 下次复习 ' + esc(s.next) : '') + '</span></div>' + badge + (s.learned && s.total ? '<span class="small">' + s.best + '/' + s.total + '</span>' : '') + '<span class="cgo">' + (s.learned ? '复习 / 重学 →' : '开始 →') + '</span></div>';
+      return '<div class="crow" data-open-lesson="' + id + '"><span class="cno">' + (i + 1) + '</span><div class="cmain"><b>' + esc(L.title || id) + '</b><span class="small">' + esc(L.kicker || "") + ' · 🖼 ' + ((L.figures || []).length || (L.visual ? 1 : 0)) + ' 图 · ✍️ ' + (L.questions || []).length + ' 题' + (s.learned && s.next ? ' · 下次复习 ' + esc(s.next) : '') + '</span></div>' + badge + (s.learned && s.total ? '<span class="small">' + s.best + '/' + s.total + '</span>' : '') + '<span class="cgo">' + (s.learned ? '复习 / 重学 →' : '开始 →') + '</span></div>';
     }).join("");
     return '<div class="today-hero"><div class="th-l">' + heroInner + '</div><div class="th-r">' + heroBtn + dueBtn + hint + '</div></div>' + rvTodayCard() +
       '<div class="card mt"><div class="row sp"><h3 style="margin:0">📈 课程进度 <span class="small" style="font-weight:400">· 已学完 ' + cs.learned + ' / ' + cs.total + ' · 已掌握 ' + cs.mastered + ' · 网站累计 ' + cs.minutes + ' 分钟</span></h3><span class="small">点圆点或课程行开始</span></div><div class="dots">' + dots + '</div></div>' +
@@ -1156,12 +1241,19 @@
     if (qid.indexOf("svg") === 0){ var k = qid.slice(3); var s = QUIZ_SVG.filter(function(x){ return x.key === k; })[0]; return s ? { type:"svg", qid:qid, svgKey:k, answer:s.answer, why:s.why } : null; }
     return null;
   }
+  /* 课堂练习错题：按 payload 回查课内原题（含图片题） */
+  function rvLessonQ(it){
+    if (!it || it.kind !== "lesson" || !it.payload) return null;
+    var L = LSN.lessons[it.payload.lessonId]; if (!L) return null;
+    var q = (L.questions || [])[it.payload.qIdx]; if (!q) return null;
+    return { type:"lesson", q:q.q, tag:q.tag, opts:q.opts, a:String(q.a), why:q.why, act:q.act, img:q.img, imgCap:q.imgCap, svg:q.svg, svgCap:q.svgCap };
+  }
   function optLabel(key){ var o = QUIZ_OPTS.filter(function(x){ return x[0] === key; })[0]; return o ? o[1] : key; }
   function rvDueBlockHome(){
     var due = rvDue(), open = rvOpenCount(), cl = rvCleared().length;
     return '<div class="card"><h3>🔁 错题本 · 3/1 复习 <span class="small" style="font-weight:400">· 本机</span></h3>' +
       '<div class="row mb"><span class="badge ' + (due.length ? "b-a" : "b-g") + '">今日到期 ' + due.length + '</span><span class="badge b-b">待复习 ' + open + '</span><span class="badge b-g">已消除 ' + cl + '</span></div>' +
-      '<p class="small" style="margin:0 0 10px">认泵测验答错的题、案例判断错了的结论，都会进这里：答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期会出现在「今日课堂」顶部。</p>' +
+      '<p class="small" style="margin:0 0 10px">认泵测验答错的题、课堂练习答错的题、案例判断错了的结论，都会进这里：答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期会出现在「今日课堂」顶部。</p>' +
       '<button class="btn go small" data-go="review">进错题本 / 开始复习 →</button></div>';
   }
   function rvTodayCard(){
@@ -1169,19 +1261,19 @@
     if (!due.length) return "";
     return '<div class="card mt"><div class="row sp"><h3 style="margin:0">🔁 今日到期复习 · ' + due.length + ' 个 <span class="small" style="font-weight:400">· 来自错题本 / 误解本</span></h3><button class="btn go small" data-go="review">开始复习 →</button></div>' +
       '<ul class="today-list">' + due.map(function(x){
-        return '<li><span class="kind k-retrieval">' + (x.kind === "quiz" ? "错题" : "案例") + '</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(x.title) + '</b><div class="why">' + esc(x.wrong || "") + '</div></div></li>';
+        return '<li><span class="kind k-retrieval">' + ((x.kind === "quiz" || x.kind === "lesson") ? "错题" : "案例") + '</span><div style="flex:1;min-width:0"><b style="font-size:13.5px">' + esc(x.title) + '</b><div class="why">' + esc(x.wrong || "") + '</div></div></li>';
       }).join("") + '</ul></div>';
   }
   function rvBookCard(){
     var it = rvItems();
-    if (!it.length) return '<div class="card mt"><h3>🔁 错题本 · 误解本（0）</h3><p class="small">还没有错题。去 <a href="#/quiz" data-go="quiz">认泵测验</a> 或 <a href="#/cases" data-go="cases">实战案例库</a> 做一遍，答错的会记进来，按 3/1 间隔复习。</p></div>';
+    if (!it.length) return '<div class="card mt"><h3>🔁 错题本 · 误解本（0）</h3><p class="small">还没有错题。去 <a href="#/quiz" data-go="quiz">认泵测验</a>、<a href="#/cases" data-go="cases">实战案例库</a> 或 <a href="#/today" data-go="today">今日课堂</a> 做题，答错的会记进来，按 3/1 间隔复习。</p></div>';
     var open = it.filter(function(x){ return !x.cleared; }).sort(function(a, b){ return (a.due || "9999") < (b.due || "9999") ? -1 : 1; });
     var cleared = it.filter(function(x){ return x.cleared; });
     var t = todayStr();
     var rows = open.map(function(x){
       var due = x.due <= t;
       var tag = due ? '<span class="badge b-a">到期</span>' : '<span class="badge b-b">' + esc(x.due) + '</span>';
-      return '<div class="rv-row"><div class="rv-main"><span class="badge ' + (x.kind === "quiz" ? "b-v" : "b-g") + '">' + (x.kind === "quiz" ? "错题" : "案例") + '</span><b>' + esc(x.title) + '</b><div class="small">' + esc(x.wrong || "") + '</div><div class="small">' + esc(x.right || "") + '</div><div class="small"><b>采购动作：</b>' + esc(x.action || "") + '</div></div><div class="rv-side">' + tag + '<span class="small">错 ' + (x.wrongCount || 0) + ' 次 · 第 ' + ((x.stage || 0) + 1) + ' 轮</span><button class="btn small line" data-rv-one="' + esc(x.id) + '">提前复习</button></div></div>';
+      return '<div class="rv-row"><div class="rv-main"><span class="badge ' + ((x.kind === "quiz" || x.kind === "lesson") ? "b-v" : "b-g") + '">' + ((x.kind === "quiz" || x.kind === "lesson") ? "错题" : "案例") + '</span><b>' + esc(x.title) + '</b><div class="small">' + esc(x.wrong || "") + '</div><div class="small">' + esc(x.right || "") + '</div><div class="small"><b>采购动作：</b>' + esc(x.action || "") + '</div></div><div class="rv-side">' + tag + '<span class="small">错 ' + (x.wrongCount || 0) + ' 次 · 第 ' + ((x.stage || 0) + 1) + ' 轮</span><button class="btn small line" data-rv-one="' + esc(x.id) + '">提前复习</button></div></div>';
     }).join("");
     return '<div class="card mt" id="rvBook"><div class="row sp"><h3 style="margin:0">🔁 错题本 · 误解本（' + open.length + ' 待复习 / ' + cleared.length + ' 已消除）</h3><button class="btn go small" data-go="review">去复习 →</button></div>' +
       '<p class="small" style="margin:4px 0 8px">规则：答错 → 1 天后到期；答对 → 3 天后；再答对 → 消除。到期项会出现在「今日课堂」顶部。全部存在本机浏览器。</p>' +
@@ -1199,10 +1291,11 @@
   function rvAnswer(val){
     if (!rvRun || rvRun.answered) return;
     var it = loadRv().items[rvRun.queue[rvRun.i]]; if (!it) return;
-    var q = it.kind === "quiz" ? quizByQid(it.payload && it.payload.qid) : null;
+    var q = it.kind === "quiz" ? quizByQid(it.payload && it.payload.qid) : (it.kind === "lesson" ? rvLessonQ(it) : null);
     var ok;
     if (q){
       if (q.type === "text") ok = String(val) === String(q.answerIdx);
+      else if (q.type === "lesson") ok = String(val) === String(q.a);
       else ok = val === q.answer;
     } else {
       ok = String(val) === "1";
@@ -1220,7 +1313,7 @@
     if (rvRun && rvRun.i < rvRun.queue.length){
       var it = r.items[rvRun.queue[rvRun.i]];
       if (!it){ rvRun.i++; return VIEWS.review(); }
-      var q = it.kind === "quiz" ? quizByQid(it.payload && it.payload.qid) : null;
+      var q = it.kind === "quiz" ? quizByQid(it.payload && it.payload.qid) : (it.kind === "lesson" ? rvLessonQ(it) : null);
       var body = "";
       if (q){
         var media = "", title = "", optsHtml = "";
@@ -1229,6 +1322,15 @@
           optsHtml = q.options.map(function(o, i){
             var cls = "";
             if (rvRun.answered){ if (String(i) === String(q.answerIdx)) cls = " correct"; else if (String(rvRun.picked) === String(i)) cls = " wrong"; }
+            return '<button class="opt' + cls + '" ' + (rvRun.answered ? "disabled " : "") + 'data-rv-opt="' + i + '"><span class="k">' + "ABCD"[i] + '</span>' + esc(o) + '</button>';
+          }).join("");
+        } else if (q.type === "lesson"){
+          title = q.q;
+          if (q.img) media = '<div class="qmedia"><img src="' + q.img + '" alt=""></div>';
+          else if (q.svg && S[q.svg]) media = '<div class="qmedia">' + S[q.svg]() + '</div>';
+          optsHtml = q.opts.map(function(o, i){
+            var cls = "";
+            if (rvRun.answered){ if (String(i) === String(q.a)) cls = " correct"; else if (String(rvRun.picked) === String(i)) cls = " wrong"; }
             return '<button class="opt' + cls + '" ' + (rvRun.answered ? "disabled " : "") + 'data-rv-opt="' + i + '"><span class="k">' + "ABCD"[i] + '</span>' + esc(o) + '</button>';
           }).join("");
         } else {
@@ -1240,7 +1342,7 @@
             return '<button class="opt' + cls + '" ' + (rvRun.answered ? "disabled " : "") + 'data-rv-opt="' + o[0] + '"><span class="k">' + o[1].slice(0, 1) + '</span>' + esc(o[1]) + '</button>';
           }).join("");
         }
-        body = media + '<h3 class="quiz-q">' + esc(title) + '</h3><div class="opts" id="rvOpts">' + optsHtml + '</div>';
+        body = media + '<h3 class="quiz-q">' + (q.tag ? '<span class="qtag">' + esc(q.tag) + '</span>' : "") + esc(title) + '</h3><div class="opts" id="rvOpts">' + optsHtml + '</div>';
       } else {
         body = '<div class="qmedia" style="min-height:0;display:flex;align-items:center;justify-content:center;font-size:38px">🧰</div>' +
           '<h3 class="quiz-q">「' + esc(it.title) + '」<br>高频误判是什么？正确的采购动作是什么？</h3>' +
@@ -1250,7 +1352,7 @@
       var fb = "";
       if (rvRun.answered){
         var after = rvGet(it.id);
-        fb = '<div class="qfb ' + (rvRun.ok ? "ok" : "no") + '"><b>' + (rvRun.ok ? "答对了 ✓" : "又错了 ✗") + (q && q.type !== "text" ? ' · 正确答案：' + esc(optLabel(q.answer)) : (q ? ' · 正确答案：' + "ABCD"[q.answerIdx] + " " + esc(q.options[q.answerIdx]) : "")) + '</b>' + esc(it.right) +
+        fb = '<div class="qfb ' + (rvRun.ok ? "ok" : "no") + '"><b>' + (rvRun.ok ? "答对了 ✓" : "又错了 ✗") + (!q ? "" : (q.type === "text" ? ' · 正确答案：' + "ABCD"[q.answerIdx] + " " + esc(q.options[q.answerIdx]) : (q.type === "lesson" ? ' · 正确答案 ' + "ABCD"[q.a] + "：" + esc(q.opts[+q.a]) : ' · 正确答案：' + esc(optLabel(q.answer))))) + '</b>' + esc(it.right) +
           '<div class="rv-act"><b>采购动作：</b>' + esc(it.action) + '</div>' +
           '<div class="small mt">' + (after && after.cleared ? "已掌握，从错题本消除 ✓" : "下一轮：" + esc((after && after.nextNote) || "")) + '</div></div>' +
           '<div class="row mt"><button class="btn primary" data-rv-next="1">' + (rvRun.i + 1 >= rvRun.queue.length ? "看本轮结果 →" : "下一题 →") + '</button></div>';
@@ -1271,7 +1373,7 @@
     var t = todayStr();
     function row(x){
       var isDue = x.due && x.due <= t;
-      return '<div class="rv-row"><div class="rv-main"><span class="badge ' + (x.kind === "quiz" ? "b-v" : "b-g") + '">' + (x.kind === "quiz" ? "错题" : "案例") + '</span><b>' + esc(x.title) + '</b>' +
+      return '<div class="rv-row"><div class="rv-main"><span class="badge ' + ((x.kind === "quiz" || x.kind === "lesson") ? "b-v" : "b-g") + '">' + ((x.kind === "quiz" || x.kind === "lesson") ? "错题" : "案例") + '</span><b>' + esc(x.title) + '</b>' +
         '<div class="small">' + esc(x.wrong || "") + '</div><div class="small">' + esc(x.right || "") + '</div><div class="small"><b>采购动作：</b>' + esc(x.action || "") + '</div></div>' +
         '<div class="rv-side">' + (isDue ? '<span class="badge b-a">今日到期</span>' : '<span class="badge b-b">' + esc(x.due || "—") + '</span>') + '<span class="small">错 ' + (x.wrongCount || 0) + ' 次 · 第 ' + ((x.stage || 0) + 1) + ' 轮</span>' + (isDue ? "" : '<button class="btn small line" data-rv-one="' + esc(x.id) + '">提前复习</button>') + '</div></div>';
     }
@@ -1281,7 +1383,7 @@
       (later2.length ? '<div class="card mt"><h3>未到期（' + later2.length + '）</h3>' + later2.map(row).join("") + '</div>' : "") +
       (!due.length && !later2.length ? '<div class="card mt"><p class="small">错题本是空的。去 <a href="#/quiz" data-go="quiz">认泵测验</a> 或 <a href="#/cases" data-go="cases">实战案例库</a> 做一遍，答错的会记进来。</p></div>' : "") +
       (cl.length ? '<div class="card mt"><h3>已消除（' + cl.length + '）</h3><ul class="id-list">' + cl.map(function(x){ return '<li>' + esc(x.title) + ' <span class="small">· ' + esc(x.clearedAt || "") + ' 消除</span></li>'; }).join("") + '</ul></div>' : "") +
-      '<div class="note mt">这套错题本存在本机浏览器（localStorage），与「我的进度」页里来自 learning.db 的误解记录是两套；这里专管认泵测验与案例判断的 3/1 复习。</div>';
+      '<div class="note mt">这套错题本存在本机浏览器（localStorage），与「我的进度」页里来自 learning.db 的误解记录是两套；这里专管认泵测验、课堂练习与案例判断的 3/1 复习。</div>';
   };
 
   /* ----- CASE LIBRARY：脱敏实战案例库 ----- */
@@ -1475,7 +1577,7 @@
     if (r === "today"){
       if (lesson){
         var LL = LSN.lessons[lesson.id] || {};
-        $("#tbSub").textContent = "正在上课 · " + (LL.short || LL.title || lesson.id) + " · " + (lesson.phase === "read" ? "读要点" : lesson.phase === "quiz" ? "第 " + (lesson.qi + 1) + " / " + lesson.quiz.length + " 题" : "完成");
+        $("#tbSub").textContent = "正在上课 · " + (LL.short || LL.title || lesson.id) + " · " + (lesson.phase === "read" ? "读原理" : lesson.phase === "quiz" ? "第 " + (lesson.qi + 1) + " / " + lesson.quiz.length + " 题" : "完成");
       } else {
         var cst2 = courseStats();
         $("#tbSub").textContent = "网站内学习 · 已学完 " + cst2.learned + " / " + cst2.total + " 课" + (cst2.due ? " · 到期复习 " + cst2.due : "");
