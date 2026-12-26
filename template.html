@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>泵识学院 · 化工泵识泵 30 天（自贡工业泵 · 采购学习）</title>
 <style>
   :root{
@@ -550,6 +553,38 @@
 <script>/*__LESSONS__*/</script>
 <script>/*__SCHEMATICS__*/</script>
 <script>/*__CASES__*/</script>
+<script>
+/* ---- 版本守卫：检测到站点有新版本时自动强制刷新（防桌面端/缓存跑旧代码） ---- */
+(function(){
+  var V = "/*__APPVER__*/";
+  window.APP_VER = V;
+  try {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        rs.forEach(function(r){ if (r.unregister) r.unregister(); });
+      }).catch(function(){});
+    }
+  } catch(e){}
+  function check(){
+    if (location.protocol === "file:") return;
+    fetch("version.json?t=" + Date.now(), {cache: "no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.v || j.v === V) return;
+        var now = Date.now(), prev = 0;
+        try { prev = +(sessionStorage.getItem("pump_ver_reload") || 0); } catch(e){}
+        if (now - prev < 15000) return;
+        try { sessionStorage.setItem("pump_ver_reload", String(now)); } catch(e){}
+        location.replace(location.pathname + "?v=" + encodeURIComponent(j.v) + location.hash);
+      }).catch(function(){});
+  }
+  check();
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) check(); });
+  window.addEventListener("focus", function(){ check(); });
+  window.addEventListener("pageshow", function(e){ if (e.persisted) check(); });
+  setInterval(function(){ if (!document.hidden) check(); }, 180000);
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -1584,7 +1619,7 @@
       }
     }
     $("#pillDay").textContent = "第 " + (m.day_no || 1) + " / " + (m.cycle_days || 30) + " 天";
-    $("#pillUpd").textContent = "数据更新 " + (D ? D.generated_at : "—");
+    $("#pillUpd").textContent = "数据更新 " + (D ? D.generated_at : "—") + (window.APP_VER ? " · 版 " + window.APP_VER.split("-")[0] : "");
     $("#sideFoot").innerHTML = D ? '<b>' + esc(m.curriculum_title || "化工泵识泵") + '</b><br>第 ' + (m.day_no || 1) + ' / ' + (m.cycle_days || 30) + ' 天 · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟<br>提醒 ' + esc(m.reminder_time || "20:00") + ' · 数据 learning.db' : '等待学习数据';
     $("#view").innerHTML = VIEWS[r] ? VIEWS[r]() : "";
     window.scrollTo(0, 0);
