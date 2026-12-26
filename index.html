@@ -537,7 +537,7 @@
         <button class="tb-go" data-go="today" title="打开今日课堂">▶ 继续学习</button>
         <span class="pill" id="pillDay">第 0 / 30 天</span>
         <span class="pill" id="pillUpd">数据更新 —</span>
-        <span class="pill" id="pillAuto" title="发现新版本自动切换；正在上课/答题时不打断，答完或退出课堂后再刷新，已答内容保留">自动更新 ✓</span>
+        <span class="pill" id="pillAuto" title="发现新版本自动切换；正在上课/答题时不打断，答完或退出课堂后再刷新，已答内容保留">自动更新 · 已启用</span>
         <button class="icon-btn" id="fontBtn" title="切换大字号">A+</button>
         <button class="icon-btn" id="themeBtn" title="切换深浅色">🌙</button>
       </div>
@@ -550,7 +550,7 @@
 <div class="lightbox" id="lightbox"><button class="lb-x" data-lb-close="1">✕</button><div class="lb-in" id="lbIn"></div></div>
 
 <script>window.PUMP_DATA = {
- "generated_at": "2026-12-27 00:21",
+ "generated_at": "2026-12-27 00:26",
  "meta": {
   "goal_title": "一个月认泵 + 懂市场：看到泵能认出类型、说出区别与需求（自贡工业泵 · 采购）",
   "curriculum": "custom",
@@ -3326,7 +3326,7 @@ window.PUMP_CASES = {
 <script>
 /* ---- 版本守卫：检测到站点有新版本时自动强制刷新（防桌面端/缓存跑旧代码） ---- */
 (function(){
-  var V = "20261227.0021-8fa2fb";
+  var V = "20261227.0026-99aada";
   window.APP_VER = V;
   var pending = null, hintShown = false;
   try {
@@ -3744,7 +3744,7 @@ window.PUMP_CASES = {
       heroBtn = '';
     }
     var dueBtn = due.length ? '<button class="btn line big" data-start-lesson="' + due[0] + '" data-mode="review">🔁 到期复习（' + due.length + '）</button>' : '';
-    var hint = '<div class="hint">点「继续学习」直接在网页里上课：读原理 → 看实物图/剖视图/案例照片（点图放大，图注写清看什么）→ 做 10 道题（选择/判断/看图/计算/场景，答错自动进错题本）→ 自动记分、安排复习。进度保存在本机浏览器。</div>';
+    var hint = '<div class="hint">点「继续学习」直接在网页里上课：读原理 → 看实物图/剖视图/案例照片（点图放大，图注写清看什么）→ 做 10 道题（选择/判断/看图/计算/场景，答错自动进错题本）→ 自动记分、安排复习。进度保存在本机浏览器；发现新版会自动切换，上课答题中不打断。</div>';
     var rows = LSN.course.map(function(id, i){
       var L = LSN.lessons[id] || {}; var s = course.concepts[id] || {};
       var badge = s.learned ? (s.best >= s.total && s.total > 0 ? '<span class="badge b-g">已掌握</span>' : '<span class="badge b-a">待巩固</span>') : '<span class="badge b-n">未学</span>';
