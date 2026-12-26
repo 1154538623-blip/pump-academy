@@ -537,6 +537,7 @@
         <button class="tb-go" data-go="today" title="打开今日课堂">▶ 继续学习</button>
         <span class="pill" id="pillDay">第 0 / 30 天</span>
         <span class="pill" id="pillUpd">数据更新 —</span>
+        <span class="pill" id="pillAuto" title="发现新版本自动切换；正在上课/答题时不打断，答完或退出课堂后再刷新，已答内容保留">自动更新 ✓</span>
         <button class="icon-btn" id="fontBtn" title="切换大字号">A+</button>
         <button class="icon-btn" id="themeBtn" title="切换深浅色">🌙</button>
       </div>
@@ -558,6 +559,7 @@
 (function(){
   var V = "/*__APPVER__*/";
   window.APP_VER = V;
+  var pending = null, hintShown = false;
   try {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(rs){
@@ -565,17 +567,36 @@
       }).catch(function(){});
     }
   } catch(e){}
+  window.__pumpVerPending = function(){ return pending; };
+  function doReload(ver){
+    var now = Date.now(), prev = 0;
+    try { prev = +(sessionStorage.getItem("pump_ver_reload") || 0); } catch(e){}
+    if (now - prev < 15000) return;
+    try { sessionStorage.setItem("pump_ver_reload", String(now)); } catch(e){}
+    location.replace(location.pathname + "?v=" + encodeURIComponent(ver) + location.hash);
+  }
+  /* 有新版本时：正在上课/答题不打断，先提示「新版已就绪」；等安全时机（答完、退出课堂、离开课堂页）
+     由主程序 render() 调用 __pumpVerKick 触发刷新。会话已落盘，即便被刷新也能原地恢复。 */
+  function apply(){
+    if (!pending) return;
+    if (window.__pumpBusy && window.__pumpBusy()){
+      if (!hintShown){
+        hintShown = true;
+        try { if (window.__pumpVerHint) window.__pumpVerHint(pending); } catch(e){}
+      }
+      return;
+    }
+    doReload(pending);
+  }
+  window.__pumpVerKick = apply;
   function check(){
     if (location.protocol === "file:") return;
     fetch("version.json?t=" + Date.now(), {cache: "no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){
         if (!j || !j.v || j.v === V) return;
-        var now = Date.now(), prev = 0;
-        try { prev = +(sessionStorage.getItem("pump_ver_reload") || 0); } catch(e){}
-        if (now - prev < 15000) return;
-        try { sessionStorage.setItem("pump_ver_reload", String(now)); } catch(e){}
-        location.replace(location.pathname + "?v=" + encodeURIComponent(j.v) + location.hash);
+        pending = j.v;
+        apply();
       }).catch(function(){});
   }
   check();
@@ -1599,6 +1620,58 @@
       '<footer class="foot">学习目标：' + esc(m.goal_title || "") + ' · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟 · 提醒 ' + esc(m.reminder_time || "20:00") + '</footer>';
   };
 
+  /* ----- SESSION STORE：上课/测验会话落盘（localStorage）-----
+     自动更新刷新（或意外关闭窗口）后原地恢复：同一课同一题、已选/已答与反馈、已答对错统计都在，
+     不会因为页面被刷新而丢掉已答或刚选好还没点「下一题」的答案；只有「完成/退出/重置」才清掉。 */
+  var SESS_KEY = "pump_sess_v1";
+  var SESS_TTL = 24 * 3600 * 1000;
+  function saveSess(){
+    try {
+      var o = { ts: Date.now(), lesson: null, quiz: null };
+      if (lesson && lesson.phase !== "done"){
+        o.lesson = { id: lesson.id, mode: lesson.mode, phase: lesson.phase, qi: lesson.qi,
+          picked: lesson.picked == null ? null : String(lesson.picked), answered: !!lesson.answered,
+          answers: lesson.answers || [], startedAt: lesson.startedAt, result: null,
+          qidx: (lesson.quiz || []).map(function(q){ return q._i == null ? 0 : q._i; }) };
+      }
+      if (quizState){
+        o.quiz = { mode: quizState.mode, i: quizState.i, score: quizState.score, answered: !!quizState.answered,
+          picks: quizState.picks || [], qids: (quizState.queue || []).map(function(q){ return q.qid; }) };
+      }
+      if (!o.lesson && !o.quiz){ localStorage.removeItem(SESS_KEY); return; }
+      localStorage.setItem(SESS_KEY, JSON.stringify(o));
+    } catch(e){}
+  }
+  function clearSess(){ try { localStorage.removeItem(SESS_KEY); } catch(e){} }
+  function restoreSess(){
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(SESS_KEY) || "null"); } catch(e){}
+    if (!o) return;
+    if (!o.ts || Date.now() - o.ts > SESS_TTL){ clearSess(); return; }
+    if (o.lesson && LSN.lessons && LSN.lessons[o.lesson.id]){
+      var ls = o.lesson, L = LSN.lessons[ls.id];
+      var all = (L.questions || []).map(function(q, i){ var c = {}; for (var k in q) c[k] = q[k]; c._i = i; return c; });
+      var qs = (ls.qidx && ls.qidx.length) ? ls.qidx.map(function(i){ return all[i]; }).filter(Boolean) : all;
+      if (!qs.length) qs = all;
+      if (qs.length){
+        var qi = Math.max(0, Math.min(qs.length - 1, +ls.qi || 0));
+        lesson = { id: ls.id, mode: ls.mode || "learn", phase: ls.phase || "read", quiz: qs, qi: qi,
+          picked: ls.picked == null ? null : String(ls.picked), answered: !!ls.answered,
+          answers: ls.answers || [], startedAt: ls.startedAt || Date.now(), result: null };
+        if (lesson.phase !== "quiz") { lesson.phase = "read"; lesson.picked = null; lesson.answered = false; }
+      }
+    }
+    if (o.quiz && (o.quiz.mode === "image" || o.quiz.mode === "text")){
+      var qz = o.quiz, byId = {};
+      buildQueue(qz.mode).forEach(function(x){ byId[x.qid] = x; });
+      var queue = (qz.qids || []).map(function(id){ return byId[id]; }).filter(Boolean);
+      if (queue.length){
+        quizState = { mode: qz.mode, queue: queue, i: Math.max(0, Math.min(queue.length, +qz.i || 0)),
+          score: +qz.score || 0, answered: !!qz.answered, picks: qz.picks || [] };
+      }
+    }
+  }
+
   /* ---------------- router & events ---------------- */
   var ROUTES = ["home","today","path","atlas","scenes","compare","quiz","cases","review","progress"];
   var pendingFocus = null;
@@ -1619,10 +1692,12 @@
       }
     }
     $("#pillDay").textContent = "第 " + (m.day_no || 1) + " / " + (m.cycle_days || 30) + " 天";
-    $("#pillUpd").textContent = "数据更新 " + (D ? D.generated_at : "—") + (window.APP_VER ? " · 版 " + window.APP_VER.split("-")[0] : "");
+    $("#pillUpd").textContent = "数据更新 " + (D ? D.generated_at : "—") + (window.APP_VER ? " · 版 " + window.APP_VER.split("-")[0] : "") + (window.__pumpVerPending && window.__pumpVerPending() ? " · ⬆ 有新版" : "");
     $("#sideFoot").innerHTML = D ? '<b>' + esc(m.curriculum_title || "化工泵识泵") + '</b><br>第 ' + (m.day_no || 1) + ' / ' + (m.cycle_days || 30) + ' 天 · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟<br>提醒 ' + esc(m.reminder_time || "20:00") + ' · 数据 learning.db' : '等待学习数据';
     $("#view").innerHTML = VIEWS[r] ? VIEWS[r]() : "";
     window.scrollTo(0, 0);
+    saveSess();
+    if (window.__pumpVerKick) window.__pumpVerKick();
     if (pendingFocus){
       var el = document.getElementById(pendingFocus);
       if (el) setTimeout(function(){ el.scrollIntoView({ block: "start" }); }, 60);
@@ -1655,7 +1730,7 @@
     if (t.hasAttribute("data-lb-close")){ closeLightbox(); return; }
     if (t.hasAttribute("data-reset-course")){
       if (window.confirm("清空网站课堂进度？已学记录和复习安排都会重置。")){
-        course = { concepts:{}, days:{}, minutes:0, seeded:true }; saveCourse(); lesson = null; render();
+        course = { concepts:{}, days:{}, minutes:0, seeded:true }; saveCourse(); lesson = null; quizState = null; rvRun = null; clearSess(); render();
       }
       return;
     }
@@ -1752,9 +1827,24 @@
     sync();
   })();
 
+  /* 自动更新守卫的协作钩子：busy=正在上课或有未点「下一题」的答案 → 不刷新；安全时机由 render() 触发 __pumpVerKick */
+  window.__pumpBusy = function(){
+    var r = currentRoute();
+    if (r === "today" && lesson) return true;
+    if (r === "quiz" && quizState && quizState.i < quizState.queue.length) return true;
+    if (r === "review" && rvRun && rvRun.i < rvRun.queue.length) return true;
+    return false;
+  };
+  window.__pumpVerHint = function(ver){
+    try { toast("⬆ 发现新版本 " + String(ver).split("-")[0] + "：正在上课/答题，先不打断；答完或退出课堂后自动切到新版，已答内容保留。"); } catch(e){}
+    var pel = document.getElementById("pillUpd");
+    if (pel && pel.textContent.indexOf("⬆ 有新版") < 0) pel.textContent += " · ⬆ 有新版";
+  };
   if (!location.hash) location.hash = "#/home";
+  restoreSess();
   render();
 })();
+
 </script>
 </body>
 </html>

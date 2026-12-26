@@ -1,5 +1,5 @@
 window.PUMP_DATA = {
- "generated_at": "2026-12-26 23:34",
+ "generated_at": "2026-12-27 00:21",
  "meta": {
   "goal_title": "一个月认泵 + 懂市场：看到泵能认出类型、说出区别与需求（自贡工业泵 · 采购）",
   "curriculum": "custom",
@@ -9,7 +9,7 @@ window.PUMP_DATA = {
   "daily_minutes": 30.0,
   "reminder_time": "20:00",
   "start_date": "2026-12-20",
-  "day_no": 7
+  "day_no": 8
  },
  "stats": {
   "counts": {
@@ -25,24 +25,26 @@ window.PUMP_DATA = {
    {
     "id": "pump_families",
     "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系",
-    "overdue_days": 4.01,
+    "overdue_days": 4.04,
     "r": 0.602
    },
    {
     "id": "axial_id",
     "title": "认出轴流泵：长什么样、干什么用",
-    "overdue_days": 4.0,
-    "r": 0.81
+    "overdue_days": 4.03,
+    "r": 0.789
+   },
+   {
+    "id": "pump_what",
+    "title": "泵是干什么的：一句话 + 采购常听到的几个词",
+    "overdue_days": 0.03,
+    "r": 0.904
    }
   ],
   "acc_7d": 0.778,
   "hint_7d": 0.0,
   "brier_7d": 0.545,
   "minutes_7d": [
-   {
-    "date": "2026-12-20",
-    "minutes": 38.0
-   },
    {
     "date": "2026-12-21",
     "minutes": 39.0
@@ -66,12 +68,16 @@ window.PUMP_DATA = {
    {
     "date": "2026-12-26",
     "minutes": 0.0
+   },
+   {
+    "date": "2026-12-27",
+    "minutes": 0.0
    }
   ]
  },
  "today": {
-  "date": "2026-12-26",
-  "state": "planned",
+  "date": "2026-12-27",
+  "state": null,
   "actual_minutes": 0.0,
   "summary": "",
   "plan": [
@@ -79,15 +85,22 @@ window.PUMP_DATA = {
     "kind": "retrieval",
     "concept_id": "pump_families",
     "minutes": 2.0,
-    "reason": "FSRS 到期（逾期 3.9 天，当前检索概率 0.62）；先无提示回忆",
+    "reason": "FSRS 到期（逾期 4.0 天，当前检索概率 0.60）；先无提示回忆",
     "title": "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
    },
    {
     "kind": "retrieval",
     "concept_id": "axial_id",
     "minutes": 2.0,
-    "reason": "FSRS 到期（逾期 3.8 天，当前检索概率 0.81）；先无提示回忆",
+    "reason": "FSRS 到期（逾期 4.0 天，当前检索概率 0.79）；先无提示回忆",
     "title": "认出轴流泵：长什么样、干什么用"
+   },
+   {
+    "kind": "retrieval",
+    "concept_id": "pump_what",
+    "minutes": 2.0,
+    "reason": "FSRS 到期（逾期 0.0 天，当前检索概率 0.90）；先无提示回忆",
+    "title": "泵是干什么的：一句话 + 采购常听到的几个词"
    },
    {
     "kind": "teach",
@@ -105,7 +118,7 @@ window.PUMP_DATA = {
    }
   ],
   "notes": [
-   "还剩 9 分钟缓冲：没有更合适的概念了（不硬凑时长）。"
+   "还剩 7 分钟缓冲：没有更合适的概念了（不硬凑时长）。"
   ]
  },
  "concepts": [
@@ -118,14 +131,14 @@ window.PUMP_DATA = {
    "prereqs": [],
    "prereq_titles": [],
    "p": 0.971,
-   "r": 0.918,
+   "r": 0.904,
    "label": "mastered",
    "transfer": true,
    "attempts": 3,
    "failures_streak": 0,
    "unlocked": true,
    "due": "2026-12-26",
-   "due_flag": false
+   "due_flag": true
   },
   {
    "id": "pump_families",
@@ -184,7 +197,7 @@ window.PUMP_DATA = {
     "先分清两大类：叶片式 vs 容积式；离心 / 轴流 / 混流 / 渣浆的关系"
    ],
    "p": 0.968,
-   "r": 0.81,
+   "r": 0.789,
    "label": "review",
    "transfer": false,
    "attempts": 3,
