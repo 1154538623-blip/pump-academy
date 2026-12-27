@@ -1846,5 +1846,93 @@
 })();
 
 </script>
+<style>
+.guide{position:relative;width:100%;margin:auto;background:white}
+.case-photo .guide img:hover{transform:none}.guide img{display:block!important;width:100%!important;height:auto!important;max-height:none!important}
+.guide button,.parts button,#askPump,#pumpBox button{cursor:pointer;font:600 14px/1.5 system-ui;border:0;border-radius:9px;padding:6px 10px;background:#dcf4f0;color:#075950}
+.guide button{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;background:#064965;color:white;width:26px;height:26px;padding:0;box-shadow:0 1px 5px #0008}
+.guide button.sel,.parts button.sel{background:#ffbd44;color:#172b41}
+.parts{background:#f4fafb;color:#16304a;padding:10px;text-align:left;font:15px/1.65 system-ui;cursor:default}
+.parts button{margin:2px}.parts p{margin:6px 2px}
+#lbIn .guide{width:min(760px,80vw,85vh)}#lbIn .parts{max-width:min(760px,80vw,85vh)}
+#askPump,#pumpBox{position:fixed;right:14px;bottom:84px;z-index:450;box-shadow:0 6px 26px #082f4940}
+#askPump{background:#00695e;color:white;padding:10px 15px;border-radius:24px}
+#pumpBox{background:white;color:#193348;width:min(360px,92vw);padding:16px;border:1px solid #badbd8;border-radius:16px;max-height:72vh;overflow:auto;font:15px/1.6 system-ui}
+#pumpBox textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;margin:8px 0;border:1px solid #96b7bc;border-radius:8px;background:white;color:#193348}
+#pumpBox button{margin:3px}#pumpBox .send{background:#00695e;color:white}
+#pumpBox p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}#pumpBox small{color:#486571}
+</style>
+<button id="askPump">随课提问</button>
+<aside id="pumpBox" hidden aria-label="随课提问"><button style="float:right" id="dismissPump">收起</button><b>随课提问</b>
+<p id="wherePump"></p><small>本地课件答疑 · 不自动发送</small>
+<textarea id="questionPump" maxlength="500" rows="2" placeholder="例如：电机和泵体有什么区别？"></textarea>
+<button class="send" id="replyPump">查看解答</button><button id="savePump">记入疑问本</button>
+<p aria-live="polite" id="feedbackPump"></p><details id="notesPump"><summary>疑问本 · 复制后可发给老师</summary><div></div></details></aside>
+<script>
+(()=>{
+const paths=["assets/img/products/10.webp","assets/img/products/28.jpg","assets/img/products/68.webp","assets/img/products/32.webp","assets/img/products/74.webp","assets/img/scenes/case-wastewater.webp","assets/img/products/43.jpg","assets/img/products/44.jpg","assets/img/products/46.jpg","assets/img/scenes/case-soda.webp","assets/img/products/71.webp","assets/img/scenes/factory-1.webp","assets/img/scenes/factory-2.webp","assets/img/scenes/factory-3.webp","assets/img/cases/a1.webp","assets/img/cases/a4.webp","assets/img/scenes/case-salt-calcium.webp","assets/img/scenes/case-power.webp","assets/img/scenes/case-ethanol.webp","assets/img/cases/a2.webp","assets/img/cases/a3.webp","assets/img/cases/b3.webp","assets/img/cases/a5.webp","assets/img/cases/b5.webp","assets/img/cases/b2.webp","assets/img/cases/b4.webp"], rows=[[["42","62","进口法兰","看蓝色泵壳正面的圆口，液体从这里进入。"],["49","37","出口法兰","看蓝色泵壳向上的短管，液体从这里排出。"],["68","60","联轴器护罩","黄色外罩内的联轴器把电机的转动传给泵轴。"],["77","51","电机","右边灰色带筋的机器提供动力，左边蓝色泵体输送液体。"]],[["41","21","顶部法兰","带孔圆盘用于接管，流向需查箭头。"],["57","44","多级泵体","串联的叶轮在壳内，逐级提高扬程。"],["68","65","底座","下方长条支架固定泵体。"]],[["20","42","大口径法兰","一圈螺栓连接管段。"],["39","50","弯管形泵壳","液体在这里转向，叶轮在内部。"],["80","47","轴系支承","沿水平方向找轴线，右端接驱动装置。"]],[["16","82","接管口","管路接在这里，进出方向要查流向标记。"],["55","39","上泵壳","双吸指液体从叶轮两侧进入，外观不能直接看到。"],["82","73","支脚","下方凸出的安装部位。"]],[["41","24","立式筒体","中心轴线竖直。"],["83","65","侧向接口","红色封盖挡住管口，不能凭颜色判断流向。"]],[["17","72","电机","前排带散热筋的灰色机器驱动泵。"],["34","73","传动护罩","红色罩子遮住旋转连接件。"],["70","68","泵体","连接上方和右侧管路，负责输送液体。"]],[["25","38","渣浆泵壳","圆形厚壳包住过流部件。"],["60","38","传动护罩","红色罩子下是传动连接处。"],["80","32","电机","右侧有散热筋，顶部有接线盒。"]],[["43","46","蜗壳","弯曲壳体汇集叶轮甩出的液体。"],["60","40","吸入口","从正面大圆口看入泵腔。"],["65","17","排出口","上方短管连接排出管道。"]],[["52","37","安装板","横板支承整台液下泵。"],["49","77","泵头","工作时伸入浆池输送浆液。"],["73","59","出液管","把浆液从下方送到安装板上方。"]],[["48","22","上部驱动端","沿竖直中心线向下看。"],["48","61","红色轴段","连接上下设备，具体结构需查装配图。"],["81","59","水平管路","横向白管与蓝色钢支架分开看。"]],[["33","22","电机","黑色带散热筋的部分提供动力。"],["70","54","立式支架","支承上部设备，中间留有观察开口。"]],[["32","76","厂名标识","用于认厂，画面里没有可供辨认的泵。"],["74","86","厂门","不能用门面判断生产能力。"]],[["28","44","厂房","成排屋顶能看出布局，不能据此推算产能。"],["50","66","厂内道路","观察厂房之间的运输通道。"]],[["29","72","运输通道","观察车辆进出空间。"],["77","28","厂房外墙","看不到内部加工设备。"]],[["17","80","传动护罩","橙色罩子位于两台设备之间。"],["77","82","多级泵体","右下绿色长泵体分成多段。"],["43","52","电机","中间蓝色带散热筋的机器提供动力。"]],[["32","76","环形铸件","带孔的圆边用于连接。"],["56","55","成摞中段","观察重复的环形结构，材质需核对记录。"]],[["13","47","泵壳","与上方管道连接，液体在这一端流动。"],["43","45","传动护罩","黄色外罩覆盖传动连接处。"],["83","45","驱动端","蓝色设备向泵轴传递动力。"]],[["26","45","轴承箱区域","位于泵壳与护罩之间，支承转轴。"],["55","49","传动护罩","红色网罩隔开旋转件。"],["83","54","驱动侧","沿轴线向右找动力来源。"]],[["17","49","驱动侧","绿色设备向右传递动力。"],["45","52","传动连接处","连接左右两端的轴。"],["74","52","泵体","黑色圆壳和管路相连。"]],[["33","56","机床立柱","支承加工机构，这是加工设备。"],["66","68","工作台区域","用于放置和定位工件。"]],[["31","72","水池护栏","标出试验区边界。"],["61","73","试验管口","接入试验回路，实际性能需看测试记录。"]],[["44","61","转子组件","多个叶轮沿一根轴排列。"],["77","65","轴端","伸出的圆杆传递转矩。"],["53","26","环形零件","散放的待装件，具体名称需对照图纸。"]],[["30","79","环形毛坯","成叠存放的待加工件。"],["60","65","工件堆放区","看批次是否分开，不能从颜色判断材质。"]],[["38","44","货架","分层存放零件。"],["73","68","盘形件","观察外缘和孔位，型号需查标签。"]],[["22","65","库房通道","留出搬运空间。"],["74","50","零件货架","看分区和标识，画面没有整台泵。"]],[["14","47","长杆件","竖直存放，是否为泵轴需查零件卡。"],["84","59","仓储通道","辨认物料区和作业区。"]]];
+const $=s=>document.querySelector(s),box=$('#pumpBox'),q=$('#questionPump'),out=$('#feedbackPump'),btn=$('#askPump'),key='pump.questions.v1';
+let ctx='',items=[],notes=[];
+try{notes=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+const title=()=>$('.l-title')?.textContent||$('main h1,main h2')?.textContent||location.hash;
+function openAsk(name,list=[],prompt=''){
+ if(q.value.trim()&&q.value!==q.defaultValue&&ctx&&ctx!==name){box.hidden=false;btn.hidden=true;out.textContent='上一个问题还在。请先保存或清空，再切换图片。';return}
+ ctx=name;items=list;$('#wherePump').textContent=name;out.textContent='';q.value=prompt;q.defaultValue=prompt;box.hidden=false;btn.hidden=true;q.focus()
+}
+btn.onclick=()=>{if(q.value&&ctx){box.hidden=false;btn.hidden=true}else openAsk(title())};
+function hide(){box.hidden=true;btn.hidden=false}
+$('#dismissPump').onclick=hide;
+box.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')hide()};
+const faq=[
+[/电机|马达|泵体和泵头/,'电机提供旋转动力，泵体让液体通过。先找有散热筋和接线盒的电机，再沿轴找接粗管的泵体。'],
+[/联轴|护罩/,'联轴器连接电机轴和泵轴，传递转矩。照片中醒目的黄色或红色外壳通常是护罩，连接件藏在里面。'],
+[/法兰/,'法兰是管口边缘带螺栓孔的连接盘。进口和出口都可能有，流向要看箭头或图纸。'],
+[/双吸/,'双吸指液体从叶轮两侧进入。两边的液流可以来自同一根吸入管，不能靠数外部管口判断。'],
+[/多级/,'把几个叶轮串在同一条流路中，每经过一级，扬程就增加一些。外壳分段是线索，级数要核对型号。'],
+[/扬程|流量/,'流量 Q 表示单位时间输送多少液体。扬程 H 表示泵给单位重量液体增加的能量，以米表示，还要考虑管路损失。'],
+[/轴流|混流|离心/,'看液体离开叶轮的方向。轴流沿轴向，离心主要向外径向，混流介于两者之间。外部弯管会改变流向，需结合剖面看。'],
+[/叶轮/,'叶轮是泵壳内随轴旋转、把能量传给液体的部件。完整外观照通常看不见它，可对照第 2 课的剖面。'],
+[/渣浆/,'渣浆泵用来输送含固体颗粒的液体。关注过流件的耐磨性，仅凭壳体颜色无法确定材质。']];
+$('#replyPump').onclick=()=>{
+ const x=q.value.trim();if(!x){out.textContent='请先输入问题。';return}
+ const found=items.filter(a=>x.includes(a[2])||new RegExp('(?:第|图|编号|^)'+(items.indexOf(a)+1)+'(?![0-9])').test(x));
+ let a=found.map(t=>t[2]+' · '+t[3]);
+ if(!a.length&&items.length&&/这是什么|这张图|分别是|哪个是|看不懂/.test(x))a=items.map((t,i)=>(i+1)+' '+t[2]+' · '+t[3]);
+ const f=faq.find(t=>t[0].test(x));if(f)a.push(f[1]);
+ out.textContent=a.length?'课件提示\n'+a.join('\n'):'课件里没有找到可靠解答。请记入疑问本，复制后发给老师。'
+};
+function draw(){
+ const d=$('#notesPump div');d.replaceChildren();
+ for(const n of notes){let p=document.createElement('p');p.textContent=n;let c=document.createElement('button');c.textContent='复制';c.onclick=async()=>{try{await navigator.clipboard.writeText(n);c.textContent='已复制'}catch{c.textContent='请选中文字复制'}};d.append(p,c)}
+}
+draw();$('#savePump').onclick=()=>{
+ if(!q.value.trim()){out.textContent='请先输入问题。';return}
+ try{let next=[ctx+'\n'+q.value.trim(),...notes];localStorage.setItem(key,JSON.stringify(next));notes=next;draw();q.value=q.defaultValue='';out.textContent='已保存在本机，尚未发送。';$('#notesPump').open=true}catch{out.textContent='保存失败，请复制问题。'}
+};
+function button(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();action()};parent.append(b);return b}
+function scan(){
+ for(const row of document.querySelectorAll('.crow[data-open-lesson]:not([data-read])')){
+ row.dataset.read='1';let b=document.createElement('button');b.className='btn small line';b.dataset.relearn=row.dataset.openLesson;b.textContent='读图解';row.insertBefore(b,row.querySelector('.cgo'))
+ }
+ for(const img of document.querySelectorAll('.lv-fig img,.case-photo img,#lbIn img')){
+ const src=img.getAttribute('src'),list=rows[paths.indexOf(src)];if(!list||img.dataset.guide===src)continue;
+ let wrap=img.parentElement;
+ if(wrap.classList.contains('guide')){wrap.nextElementSibling.remove();wrap.replaceWith(img)}
+ img.dataset.guide=src;
+ let fig=img.closest('figure'),cap=fig?.dataset.cap||img.dataset.cap||$('#lbIn .lb-cap')?.textContent||img.alt||src;
+ let w=document.createElement('div'),p=document.createElement('div'),desc=document.createElement('p'),active=0;
+ w.className='guide';p.className='parts';img.replaceWith(w,p);w.append(img);p.onclick=e=>e.stopPropagation();
+ function select(i){active=i;for(let el of [w,p])Array.from(el.querySelectorAll('button')).forEach((b,k)=>b.classList.toggle('sel',k===i));desc.textContent=list[i][2]+' · '+list[i][3]}
+ list.forEach(([x,y,n],i)=>{let b=button(w,i+1,()=>select(i));b.style.left=x+'%';b.style.top=y+'%';b.title=n;b.setAttribute('aria-label',(i+1)+' '+n);button(p,(i+1)+' '+n,()=>select(i))});
+ p.append(desc);let toggle=button(p,'隐藏标注',()=>{let off=!w.children[1].hidden;for(let b of w.querySelectorAll('button'))b.hidden=off;toggle.textContent=off?'显示标注':'隐藏标注'});
+ button(p,'问这张图',()=>openAsk(title()+' · '+cap+' · '+(active+1)+' '+list[active][2],list,list[active][2]+'有什么用？'));select(0)
+ }
+ for(let fig of document.querySelectorAll('.lv-fig[data-zoom-svg]:not([data-ask])')){
+ fig.dataset.ask='1';button(fig.querySelector('figcaption'),'问这张图',()=>openAsk(title()+' · '+fig.querySelector('.fcap span').textContent))
+ }
+}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});scan()
+})();
+</script>
 </body>
 </html>
