@@ -1879,11 +1879,13 @@ function openAsk(name,list=[],prompt=''){
  if(q.value.trim()&&q.value!==q.defaultValue&&ctx&&ctx!==name){box.hidden=false;btn.hidden=true;out.textContent='上一个问题还在。请先保存或清空，再切换图片。';return}
  ctx=name;items=list;$('#wherePump').textContent=name;out.textContent='';q.value=prompt;q.defaultValue=prompt;box.hidden=false;btn.hidden=true;q.focus()
 }
-btn.onclick=()=>{if(q.value&&ctx){box.hidden=false;btn.hidden=true}else openAsk(title())};
+btn.onclick=()=>{if(q.value&&ctx&&ctx.startsWith(title())){box.hidden=false;btn.hidden=true}else openAsk(title())};
 function hide(){box.hidden=true;btn.hidden=false}
 $('#dismissPump').onclick=hide;
 box.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')hide()};
-const faq=[
+const quick=button(box,'本课重点',()=>{q.value=q.defaultValue='本课重点';$('#replyPump').click()});
+ q.before(quick);
+ const faq=[
 [/电机|马达|泵体和泵头/,'电机提供旋转动力，泵体让液体通过。先找有散热筋和接线盒的电机，再沿轴找接粗管的泵体。'],
 [/联轴|护罩/,'联轴器连接电机轴和泵轴，传递转矩。照片中醒目的黄色或红色外壳通常是护罩，连接件藏在里面。'],
 [/法兰/,'法兰是管口边缘带螺栓孔的连接盘。进口和出口都可能有，流向要看箭头或图纸。'],
@@ -1899,7 +1901,20 @@ $('#replyPump').onclick=()=>{
  let a=found.map(t=>t[2]+' · '+t[3]);
  if(!a.length&&items.length&&/这是什么|这张图|分别是|哪个是|看不懂/.test(x))a=items.map((t,i)=>(i+1)+' '+t[2]+' · '+t[3]);
  const f=faq.find(t=>t[0].test(x));if(f)a.push(f[1]);
- out.textContent=a.length?'课件提示\n'+a.join('\n'):'课件里没有找到可靠解答。请记入疑问本，复制后发给老师。'
+ const focus=ctx.startsWith(title())?$('.lesson .bigidea b'):null;
+ const words=x.replace(/有什么用|是什么|为什么|怎么|如何|哪些|本课|什么|区别|作用|解释|一下|可以|哪个/g,' ');
+ const tokens=[...new Set(Array.from(words,(_,i)=>words.slice(i,i+2)).filter(t=>/^[一-龥A-Za-z]{2}$/.test(t)))];
+ const hits=Array.from(document.querySelectorAll('.lesson .lsec p,.lesson .lsec li,.lesson .lsec tr'))
+ .map(el=>({el,n:tokens.filter(t=>el.textContent.includes(t)).length})).sort((l,r)=>r.n-l.n);
+ const source=!focus?null:x==='本课重点'?focus:hits.find(h=>h.n>=Math.max(1,Math.ceil(tokens.length*.4)))?.el;
+ if(source){
+  a.push('《'+title()+'》 · '+(source.closest('.lsec')?.querySelector('h3')?.textContent||'一句话记住')+'\n'+source.innerText);
+ }else if(x==='本课重点')a.push('请先打开一节课。');
+ out.textContent=a.length?'课件提示\n'+a.join('\n'):'课件里没有找到可靠解答。请记入疑问本，复制后发给老师。';
+ if(source)button(out,'回看原文',()=>{
+  if(!source.isConnected){out.textContent='课程已切换，请重新提问。';return}
+  hide();source.scrollIntoView({block:'center'});source.animate([{background:'#ffdf78'},{background:'transparent'}],2200)
+ });
 };
 function draw(){
  const d=$('#notesPump div');d.replaceChildren();
@@ -1910,7 +1925,21 @@ draw();$('#savePump').onclick=()=>{
  try{let next=[ctx+'\n'+q.value.trim(),...notes];localStorage.setItem(key,JSON.stringify(next));notes=next;draw();q.value=q.defaultValue='';out.textContent='已保存在本机，尚未发送。';$('#notesPump').open=true}catch{out.textContent='保存失败，请复制问题。'}
 };
 function button(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=e=>{e.stopPropagation();action()};parent.append(b);return b}
+const terms=[
+ [/^电机$/,'提供旋转动力，通过传动装置驱动泵轴。'],
+ [/轴承箱/,'容纳轴承，支承旋转轴。'],[/蜗壳/,'收集叶轮排出的液体，并把部分速度能转为压力能。'],
+ [/密封/,'限制液体沿轴穿出处泄漏。'],[/叶轮/,'旋转做功，把轴传来的能量传给液体。'],
+ [/泵轴|立式长轴/,'把转矩传给叶轮。'],[/导叶/,'引导出流并减小旋流。'],
+ [/进口|喇叭口/,'引导液体进入泵。'],[/出口|排出管（水/,'将液体引向下游管路。'],
+ [/内衬/,'保护泵壳，磨损后可按设计更换。'],[/皮带轮/,'传递动力并按设计匹配转速。'],
+ [/取水池|吸入池/,'储存或提供泵入口处的液体。'],[/高位槽/,'接收排出液体，液位和压力影响所需扬程。'],
+ [/冷却塔/,'接收循环水，冷却塔散热，管网分配水流。'],
+ [/^泵$|^轴流泵 \//,'给液体增加能量，使它沿系统流动。'],
+ [/高度差/,'两液面标高之差，是静扬程的一部分。'],[/损失|设备阻力/,'流体通过管道或设备时消耗的能量，以液柱高度表示。'],
+ [/^采购价$/,'一次性购买设备的支出。'],[/^5 年电费$/,'按输入功率、运行时间和电价估算。'],[/^5 年易损件/,'累计更换零件和停机造成的成本。']
+];
 function scan(){
+ if(ctx&&!ctx.startsWith(title())&&!box.hidden)hide();
  for(const row of document.querySelectorAll('.crow[data-open-lesson]:not([data-read])')){
  row.dataset.read='1';let b=document.createElement('button');b.className='btn small line';b.dataset.relearn=row.dataset.openLesson;b.textContent='读图解';row.insertBefore(b,row.querySelector('.cgo'))
  }
@@ -1921,14 +1950,39 @@ function scan(){
  img.dataset.guide=src;
  let fig=img.closest('figure'),cap=fig?.dataset.cap||img.dataset.cap||$('#lbIn .lb-cap')?.textContent||img.alt||src;
  let w=document.createElement('div'),p=document.createElement('div'),desc=document.createElement('p'),active=0;
- w.className='guide';p.className='parts';img.replaceWith(w,p);w.append(img);p.onclick=e=>e.stopPropagation();
- function select(i){active=i;for(let el of [w,p])Array.from(el.querySelectorAll('button')).forEach((b,k)=>b.classList.toggle('sel',k===i));desc.textContent=list[i][2]+' · '+list[i][3]}
+ w.className='guide';p.className='parts';img.replaceWith(w,p);w.append(img);
+ let tip=document.createElement('span');w.append(tip);tip.hidden=true;
+ tip.style.cssText='position:absolute;left:3%;right:3%;background:#063848ed;color:white;padding:6px 9px;border-radius:8px;font:14px/1.45 system-ui;pointer-events:none';p.onclick=e=>e.stopPropagation();
+ function select(i,show=true){active=i;
+ tip.hidden=!show||w.querySelector('button').hidden;tip.textContent=(i+1)+' '+list[i][2]+' · '+list[i][3];
+ tip.style.top=+list[i][1]>50?'3%':'auto';tip.style.bottom=+list[i][1]>50?'auto':'3%';
+ w.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));for(let el of [w,p])Array.from(el.querySelectorAll('button')).forEach((b,k)=>b.classList.toggle('sel',k===i));desc.textContent=list[i][2]+' · '+list[i][3]}
  list.forEach(([x,y,n],i)=>{let b=button(w,i+1,()=>select(i));b.style.left=x+'%';b.style.top=y+'%';b.title=n;b.setAttribute('aria-label',(i+1)+' '+n);button(p,(i+1)+' '+n,()=>select(i))});
- p.append(desc);let toggle=button(p,'隐藏标注',()=>{let off=!w.children[1].hidden;for(let b of w.querySelectorAll('button'))b.hidden=off;toggle.textContent=off?'显示标注':'隐藏标注'});
- button(p,'问这张图',()=>openAsk(title()+' · '+cap+' · '+(active+1)+' '+list[active][2],list,list[active][2]+'有什么用？'));select(0)
+ p.append(desc);let toggle=button(p,'隐藏标注',()=>{tip.hidden=true;let off=!w.querySelector('button').hidden;for(let b of w.querySelectorAll('button'))b.hidden=off;toggle.textContent=off?'显示标注':'隐藏标注'});
+ button(p,'问这张图',()=>openAsk(title()+' · '+cap+' · '+(active+1)+' '+list[active][2],list,list[active][2]+'有什么用？'));select(0,false)
  }
  for(let fig of document.querySelectorAll('.lv-fig[data-zoom-svg]:not([data-ask])')){
- fig.dataset.ask='1';button(fig.querySelector('figcaption'),'问这张图',()=>openAsk(title()+' · '+fig.querySelector('.fcap span').textContent))
+ fig.dataset.ask='1';
+ const cap=fig.querySelector('.fcap span,figcaption span')?.textContent||'示意图';
+ const panel=document.createElement('div'),info=document.createElement('p'),list=[];
+ panel.className='parts';panel.onclick=e=>e.stopPropagation();fig.append(panel);
+ let active=-1;
+ for(const t of fig.querySelectorAll('svg text')){
+  const name=t.textContent.trim(),entry=terms.find(([re])=>re.test(name));
+  if(!entry||name.includes('：')||name.length>26)continue;
+  let i=list.findIndex(r=>r[2]===name);
+  if(i<0){
+   i=list.push([0,0,name,entry[1]])-1;
+   button(panel,name,()=>choose(i));
+  }
+  t.style.cursor='pointer';t.onclick=e=>{e.stopPropagation();choose(i)};
+ }
+ function choose(i){
+  active=i;info.textContent=list[i][2]+' · '+list[i][3];
+  panel.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('sel',i===j));
+ }
+ panel.append(info);if(list.length)choose(0);
+ button(panel,'问这张图',()=>openAsk(title()+' · '+cap,list,active<0?'':list[active][2]+'有什么用？'));
  }
 }
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});scan()
