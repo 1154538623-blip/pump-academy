@@ -721,12 +721,142 @@
 
   /* ----- CLASSROOM（网站内学习：读 → 练 → 记分 → 排复习） ----- */
   var LSN = window.PUMP_LESSONS || { lessons:{}, course:[] };
+  const stores = {course:"pump_course_v1", scores:"pump_quiz_best_v1", review:"pump_review_v1", cases:"pump_cases_v1", session:"pump_sess_v1"};
+  const stamp = "pump_saved_at_v1";
+  const blocked = new Set();
+  function warnSave(msg){
+    let el = document.getElementById("saveWarning");
+    if(!el){
+      el = document.createElement("div");
+      el.id="saveWarning"; el.role="alert";
+      el.style.cssText="position:fixed;bottom:12px;left:5%;right:5%;z-index:99999;background:#842524;color:white;padding:12px;border-radius:10px;text-align:center";
+      document.body.append(el);
+    }
+    el.textContent=msg;
+  }
+  function readStore(key){
+    try { return JSON.parse(localStorage.getItem(key)); }
+    catch(e){ blocked.add(key); warnSave("本机记录读取失败，已暂停覆盖该项。请检查浏览器存储。"); return null; }
+  }
+  function showTime(){
+    const el=document.getElementById("savedTime");
+    if(el) el.textContent="最近保存 · "+(readStore(stamp) ? new Date(readStore(stamp)).toLocaleString() : "暂无时间记录（旧版未记录时间）");
+  }
+  function writeRaw(k,v){
+    if(v===null) localStorage.removeItem(k);
+    else localStorage.setItem(k,v);
+  }
+  function commitData(entries,restore=false){
+    const undo=[];
+    try{
+      for(const [k,v] of entries){
+        if(!restore && blocked.has(k)) throw Error("读取异常");
+        const old=localStorage.getItem(k), next=v===null?null:JSON.stringify(v);
+        if(old===next) continue;
+        writeRaw(k,next);
+        undo.push([k,old]);
+      }
+      if(undo.length) writeRaw(stamp,JSON.stringify(new Date().toISOString()));
+    }catch(e){
+      let failed=false;
+      for(const [k,v] of undo.reverse()){
+        try{ writeRaw(k,v); }catch(err){ failed=true; }
+      }
+      warnSave(failed?"恢复原记录失败，请保留备份并检查存储。":"保存失败，修改未写入。请检查浏览器存储权限和剩余空间。");
+      return false;
+    }
+    showTime();
+    return true;
+  }
+  function panel(){
+    return '<section class="card mt"><h3>进度备份</h3><p id="savedTime" class="small"></p><p>含课程、测验成绩、错题与复习日、案例和未完成会话。恢复会覆盖本机这五项记录。</p><button class="btn small" id="backupOut">导出 JSON</button> <button class="btn small line" id="backupIn">导入恢复</button><input type="file" hidden accept=".json,application/json" id="backupFile"><p role="status" id="backupMsg"></p></section>';
+  }
+  // Detect accidental changes even when the JSON still parses.
+  function checksum(b){
+    const raw=JSON.stringify([b.schemaVersion,b.exportedAt,b.appVersion,b.data]);
+    let h=2166136261;
+    for(let i=0;i<raw.length;i++) h=Math.imul(h^raw.charCodeAt(i),16777619);
+    return (h>>>0).toString(16);
+  }
+  function validate(b){
+    const obj=x=>x && typeof x==="object" && !Array.isArray(x);
+    const num=x=>Number.isSafeInteger(x)&&x>=0;
+    const str=x=>typeof x==="string";
+    const bool=x=>typeof x==="boolean";
+    const day=x=>str(x)&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().startsWith(x);
+    const map=(x,f)=>obj(x)&&Object.entries(x).every(([k,v])=>f(v,k));
+    function check(ok){ if(!ok) throw Error("文件损坏或字段无效"); }
+    check(obj(b));
+    if(b.schemaVersion!==1) throw Error("不支持的备份版本");
+    check(str(b.appVersion)&&b.appVersion.length&&str(b.exportedAt)&&Number.isFinite(Date.parse(b.exportedAt)));
+    check(b.checksum===checksum(b));
+    const d=b.data;
+    check(obj(d)&&Object.keys(d).length===5&&Object.keys(stores).every(k=>Object.hasOwn(d,k)&&(d[k]===null||obj(d[k]))));
+    const {course:c,scores:s,review:r,cases:p,session:t}=d;
+    if(c) check(bool(c.seeded)&&num(c.minutes)&&map(c.days,(v,k)=>day(k)&&obj(v)&&num(v.lessons)&&num(v.minutes))&&map(c.concepts,v=>obj(v)&&bool(v.learned)&&num(v.best)&&num(v.total)&&day(v.next)&&(v.last===null||day(v.last))));
+    if(s) check(map(s,(v,k)=>["image","text"].includes(k)&&num(v)&&v<=100));
+    if(r) check(num(r.done)&&map(r.items,(v,k)=>obj(v)&&v.id===k&&["lesson","quiz","case"].includes(v.kind)&&str(v.title)&&str(v.wrong)&&str(v.right)&&obj(v.payload)&&num(v.stage)&&num(v.wrongCount)&&bool(v.cleared)&&(v.cleared?v.due===null:day(v.due))&&day(v.added)));
+    if(p) check(map(p.cases,v=>obj(v)&&Array.isArray(v.picks)&&v.picks.every(num)&&Array.isArray(v.scores)&&v.scores.every(x=>x===null||Number.isFinite(x))&&str(v.verdict)&&str(v.risk)&&bool(v.checked)));
+    if(t){
+      const l=t.lesson,q=t.quiz;
+      check(num(t.ts)&&t.ts>0&&(l||q));
+      if(l!==null) check(obj(l)&&Object.hasOwn(LSN.lessons,l.id)&&["learn","review"].includes(l.mode)&&["read","quiz"].includes(l.phase)&&num(l.qi)&&bool(l.answered)&&num(l.startedAt)&&Array.isArray(l.answers)&&l.answers.every(a=>obj(a)&&bool(a.ok))&&Array.isArray(l.qidx)&&l.qidx.every(i=>num(i)&&LSN.lessons[l.id].questions[i]));
+      if(q!==null) check(obj(q)&&["image","text"].includes(q.mode)&&num(q.i)&&num(q.score)&&bool(q.answered)&&Array.isArray(q.picks)&&q.picks.every(a=>obj(a)&&bool(a.ok))&&Array.isArray(q.qids)&&q.qids.length&&q.qids.every(id=>str(id)&&quizByQid(id))&&q.i<=q.qids.length);
+    }
+  }
+  function parseSafe(raw){
+    return JSON.parse(raw,(k,v)=>{
+      if(["__proto__","constructor","prototype"].includes(k)) throw Error("文件字段无效");
+      return v;
+    });
+  }
+  function bindBackup(){
+    showTime();
+    const file=document.getElementById("backupFile");
+    if(!file) return;
+    const msg=document.getElementById("backupMsg");
+    document.getElementById("backupOut").onclick=()=>{
+      try{
+        const data={};
+        for(const [name,key] of Object.entries(stores)) data[name]=parseSafe(localStorage.getItem(key));
+        const b={schemaVersion:1,exportedAt:new Date().toISOString(),appVersion:window.APP_VER,data};
+        b.checksum=checksum(b);
+        validate(b);
+        const a=document.createElement("a");
+        a.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:"application/json"}));
+        a.download="pump-"+Date.now()+".json"; a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        msg.textContent="已请求下载本机已保存的记录，请检查下载目录。";
+      }catch(e){ msg.textContent="导出失败，请检查本机记录与存储权限。"; }
+    };
+    document.getElementById("backupIn").onclick=()=>file.click();
+    file.onchange=async()=>{
+      const f=file.files[0]; file.value="";
+      if(!f) return;
+      try{
+        const b=parseSafe(await f.text());
+        validate(b);
+        if(!confirm("用 "+new Date(b.exportedAt).toLocaleString()+" 的备份覆盖本机学习进度？")) return;
+        const entries=Object.entries(stores).map(([n,k])=>[k,b.data[n]]);
+        const session=b.data.session;
+        if(session && Date.now()-session.ts>SESS_TTL){
+          const prev=readStore("pump_resume_v1");
+          if(!prev || prev.ts!==session.ts || Date.now()-prev.at>SESS_TTL)
+            entries.push(["pump_resume_v1",{ts:session.ts,at:Date.now()}]);
+        }
+        if(commitData(entries,true)){
+          alert("恢复完成"); location.reload();
+        }else msg.textContent="恢复失败，请检查保存提示。";
+      }catch(e){ msg.textContent="导入失败，"+(e instanceof SyntaxError?"文件损坏":e.message)+"。原数据未改动。"; }
+    };
+  }
+
   var COURSE_KEY = "pump_course_v1";
   function todayStr(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function addDays(s, n){ var p = s.split("-").map(Number); var d = new Date(p[0], p[1] - 1, p[2] + n); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function loadCourse(){
     var st = null;
-    try { st = JSON.parse(localStorage.getItem(COURSE_KEY) || "null"); } catch(e){}
+    st = readStore(COURSE_KEY);
     if (!st || !st.concepts) st = { concepts:{}, days:{}, minutes:0, seeded:false };
     if (!st.seeded){
       st.seeded = true;
@@ -739,7 +869,7 @@
     return st;
   }
   var course = loadCourse();
-  function saveCourse(){ try { localStorage.setItem(COURSE_KEY, JSON.stringify(course)); } catch(e){} }
+  function saveCourse(){ return commitData([[COURSE_KEY,course]]); }
   function dueIds(){ var t = todayStr(); return LSN.course.filter(function(id){ var s = course.concepts[id]; return !!(s && s.learned && s.next && s.next <= t); }); }
   function nextLessonId(){ for (var i = 0; i < LSN.course.length; i++){ var id = LSN.course[i]; if (!(course.concepts[id] && course.concepts[id].learned)) return id; } return null; }
   function lessonIndex(id){ return LSN.course.indexOf(id) + 1; }
@@ -817,7 +947,7 @@
     course.days = course.days || {};
     var dd = course.days[todayStr()] || (course.days[todayStr()] = { minutes:0, lessons:0 });
     dd.minutes = (dd.minutes || 0) + mins; dd.lessons = (dd.lessons || 0) + 1;
-    saveCourse();
+    if(!saveCourse()){ course=loadCourse(); return; }
     lesson.result = { best: best, total: total, minutes: mins };
     lesson.phase = "done";
     render();
@@ -1135,8 +1265,8 @@
     { key:"slurry", answer:"slurry", why:"厚泵壳/内衬 + 大法兰 + 粗轴承箱 + 皮带轮 = 渣浆泵。" }
   ];
   var quizState = null;
-  function bestScores(){ try { return JSON.parse(localStorage.getItem("pump_quiz_best_v1") || "{}"); } catch(e){ return {}; } }
-  function saveBest(mode, pctVal){ var b = bestScores(); if (!b[mode] || pctVal > b[mode]){ b[mode] = pctVal; try { localStorage.setItem("pump_quiz_best_v1", JSON.stringify(b)); } catch(e){} } }
+  function bestScores(){ return readStore(stores.scores) || {}; }
+  function saveBest(mode, pctVal){ var b = bestScores(); if (!b[mode] || pctVal > b[mode]){ b[mode] = pctVal; return commitData([["pump_quiz_best_v1",b]]); } }
   function buildQueue(mode){
     if (mode === "image"){
       var imgs = C.quizImages.map(function(q, i){ return { qid:"img" + i, type:"image", img:q.img, cap:q.cap, answer:q.answer, why:q.why }; });
@@ -1239,8 +1369,8 @@
 
   /* ----- REVIEW STORE：错题本 / 误解本 + 3/1 间隔（本机 localStorage） ----- */
   var RV_KEY = "pump_review_v1";
-  function loadRv(){ try { var o = JSON.parse(localStorage.getItem(RV_KEY) || "null"); if (o && o.items) return o; } catch(e){} return { items:{}, done:0 }; }
-  function saveRv(r){ try { localStorage.setItem(RV_KEY, JSON.stringify(r)); } catch(e){} }
+  function loadRv(){ var o=readStore(RV_KEY); if(o && o.items) return o; return { items:{}, done:0 }; }
+  function saveRv(r){ return commitData([[RV_KEY,r]]); }
   function rvItems(){ var r = loadRv(); return Object.keys(r.items).map(function(k){ return r.items[k]; }); }
   function rvGet(id){ return loadRv().items[id] || null; }
   function rvDue(){ var t = todayStr(); return rvItems().filter(function(x){ return !x.cleared && x.due <= t; }).sort(function(a, b){ return a.due < b.due ? -1 : 1; }); }
@@ -1446,8 +1576,8 @@
   var CASES = window.PUMP_CASES || { intro:"", tags:[], verdicts:[], risks:[], cases:[] };
   var CASE_KEY = "pump_cases_v1";
   var caseFilter = "all", caseOpen = null;
-  function loadCaseProg(){ try { var o = JSON.parse(localStorage.getItem(CASE_KEY) || "null"); if (o && o.cases) return o; } catch(e){} return { cases:{} }; }
-  function saveCaseProg(p){ try { localStorage.setItem(CASE_KEY, JSON.stringify(p)); } catch(e){} }
+  function loadCaseProg(){ var o=readStore(CASE_KEY); if(o && o.cases) return o; return { cases:{} }; }
+  function saveCaseProg(p){ return commitData([[CASE_KEY,p]]); }
   function caseRec(c){ var p = loadCaseProg(); return p.cases[c.id] || { picks:[], scores:[], verdict:"", risk:"", checked:false }; }
   function caseSet(cid, rec){ var p = loadCaseProg(); p.cases[cid] = rec; saveCaseProg(p); }
   function caseById(id){ for (var i = 0; i < CASES.cases.length; i++) if (CASES.cases[i].id === id) return CASES.cases[i]; return null; }
@@ -1605,7 +1735,7 @@
       return '<li><span class="t">' + esc(e.ts) + '</span><span class="kind k-' + esc(e.activity) + '">' + esc(KIND[e.activity] || e.activity) + '</span><span><b>' + esc(e.concept_title) + '</b></span><span class="s">' + e.score.toFixed(2) + '</span></li>';
     }).join("");
     var mis = (D.misconceptions || []).map(function(x){ return '<li><b>' + esc(x.concept_title) + '</b>：' + esc(x.description) + (x.seen_count > 1 ? ' <span class="badge b-r">×' + x.seen_count + '</span>' : '') + '</li>'; }).join("");
-    return courseBlock + rvBookCard() + '<p class="sec-sub">数据来自 <b>learning.db</b> · 生成于 ' + esc(D.generated_at) + '。每次在对话里收课 / 刷新 dashboard，这里会自动更新。</p>' +
+    return panel() + courseBlock + rvBookCard() + '<p class="sec-sub">数据来自 <b>learning.db</b> · 生成于 ' + esc(D.generated_at) + '。每次在对话里收课 / 刷新 dashboard，这里会自动更新。</p>' +
       '<div class="grid g4">' +
         '<div class="stat"><b>' + (c.mastered || 0) + ' / ' + (s.total_concepts || 0) + '</b><span>已掌握</span></div>' +
         '<div class="stat"><b>' + Math.round(s.total_minutes || 0) + '′</b><span>累计学习分钟</span></div>' +
@@ -1638,16 +1768,19 @@
         o.quiz = { mode: quizState.mode, i: quizState.i, score: quizState.score, answered: !!quizState.answered,
           picks: quizState.picks || [], qids: (quizState.queue || []).map(function(q){ return q.qid; }) };
       }
-      if (!o.lesson && !o.quiz){ localStorage.removeItem(SESS_KEY); return; }
-      localStorage.setItem(SESS_KEY, JSON.stringify(o));
-    } catch(e){}
+      const last=readStore(SESS_KEY);
+      if(last && JSON.stringify(last.lesson)===JSON.stringify(o.lesson) && JSON.stringify(last.quiz)===JSON.stringify(o.quiz)) return;
+      commitData([[SESS_KEY,o.lesson||o.quiz?o:null]]);
+    } catch(e){ warnSave("保存失败，请检查浏览器存储。"); }
   }
-  function clearSess(){ try { localStorage.removeItem(SESS_KEY); } catch(e){} }
+  function clearSess(){ commitData([[SESS_KEY,null]]); }
   function restoreSess(){
     var o = null;
-    try { o = JSON.parse(localStorage.getItem(SESS_KEY) || "null"); } catch(e){}
+    o = readStore(SESS_KEY);
     if (!o) return;
-    if (!o.ts || Date.now() - o.ts > SESS_TTL){ clearSess(); return; }
+    const resume=readStore("pump_resume_v1");
+    const activeAt=resume && resume.ts===o.ts ? resume.at : o.ts;
+    if (!activeAt || Date.now() - activeAt > SESS_TTL){ clearSess(); return; }
     if (o.lesson && LSN.lessons && LSN.lessons[o.lesson.id]){
       var ls = o.lesson, L = LSN.lessons[ls.id];
       var all = (L.questions || []).map(function(q, i){ var c = {}; for (var k in q) c[k] = q[k]; c._i = i; return c; });
@@ -1696,7 +1829,7 @@
     $("#sideFoot").innerHTML = D ? '<b>' + esc(m.curriculum_title || "化工泵识泵") + '</b><br>第 ' + (m.day_no || 1) + ' / ' + (m.cycle_days || 30) + ' 天 · 每日 ' + Math.round(m.daily_minutes || 30) + ' 分钟<br>提醒 ' + esc(m.reminder_time || "20:00") + ' · 数据 learning.db' : '等待学习数据';
     $("#view").innerHTML = VIEWS[r] ? VIEWS[r]() : "";
     window.scrollTo(0, 0);
-    saveSess();
+    saveSess(); bindBackup();
     if (window.__pumpVerKick) window.__pumpVerKick();
     if (pendingFocus){
       var el = document.getElementById(pendingFocus);
@@ -1730,7 +1863,7 @@
     if (t.hasAttribute("data-lb-close")){ closeLightbox(); return; }
     if (t.hasAttribute("data-reset-course")){
       if (window.confirm("清空网站课堂进度？已学记录和复习安排都会重置。")){
-        course = { concepts:{}, days:{}, minutes:0, seeded:true }; saveCourse(); lesson = null; quizState = null; rvRun = null; clearSess(); render();
+        course = { concepts:{}, days:{}, minutes:0, seeded:true }; if(!saveCourse()){ course=loadCourse(); return; } lesson = null; quizState = null; rvRun = null; clearSess(); render();
       }
       return;
     }
@@ -1807,7 +1940,7 @@
     btn.addEventListener("click", function(){
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("pump_theme", next); } catch(e){}
+      try { localStorage.setItem("pump_theme", next); } catch(e){ warnSave("主题保存失败，请检查浏览器存储。"); }
       sync();
     });
     sync();
@@ -1821,7 +1954,7 @@
     function sync(){ btn.textContent = document.documentElement.classList.contains("big") ? "A−" : "A+"; }
     btn.addEventListener("click", function(){
       var big = document.documentElement.classList.toggle("big");
-      try { localStorage.setItem("pump_font", big ? "big" : "normal"); } catch(e){}
+      try { localStorage.setItem("pump_font", big ? "big" : "normal"); } catch(e){ warnSave("字号保存失败，请检查浏览器存储。"); }
       sync();
     });
     sync();
